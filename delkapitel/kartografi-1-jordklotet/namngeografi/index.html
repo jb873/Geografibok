@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Öva namngeografi</title>
+<style>
+@font-face{font-family:"EB Garamond";src:url("../../../bokskal/typsnitt/EBGaramond-wght.ttf") format("truetype");font-weight:400 800;font-display:swap}
+@font-face{font-family:"Marcellus SC";src:url("../../../bokskal/typsnitt/MarcellusSC-Regular.ttf") format("truetype");font-display:swap}
+</style>
+<style>
+:root{color-scheme:light;--bg:#efe6cd;--ruta:#f8f2e0;--ink:#1b2a36;--hav:#c4d9e0;--bla:#1e5c7a;--guld:#7a5a17;--linje:#b9a56c;--ratt:#5e7a3e;--fel:#a8321f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.45 "EB Garamond",Georgia,serif;overflow-x:clip}
+button,select,input{font:inherit;color:inherit;min-height:44px;border:1px solid var(--linje);border-radius:6px;background:var(--ruta);padding:6px 14px}
+button{cursor:pointer}button.p{background:var(--bla);border-color:var(--bla);color:#fff}
+:focus-visible{outline:3px solid var(--bla);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{max-width:1240px;margin:auto;padding:14px 16px 24px;display:grid;gap:14px}
+h1{font:400 30px/1.1 "Marcellus SC",Georgia,serif;color:var(--guld);margin:0}
+#val{display:flex;flex-wrap:wrap;gap:8px}#val select{flex:1 1 200px}
+#panel{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;display:grid;gap:8px;align-content:start}
+#fraga{font-size:26px;font-weight:600;line-height:1.2;margin:0}
+#svar{margin:0;min-height:1.45em}#svar.r{color:#46602b}#svar.f{color:var(--fel)}
+#skriv{display:flex;flex-wrap:wrap;gap:8px}#skriv input{flex:1 1 150px;background:#fff}
+#matt{height:8px;border:1px solid var(--linje);border-radius:4px;background:var(--ruta)}#matt i{display:block;height:100%;width:0;background:var(--ratt);transition:width .3s}
+#antal{margin:0;font-size:17px}[hidden]{display:none!important}
+#karta{display:block;width:100%;height:auto;background:var(--hav);border:2px solid var(--ink);touch-action:manipulation}
+@media(min-width:820px){main{grid-template-columns:330px 1fr;grid-template-rows:auto auto 1fr}#kartruta{grid-column:2;grid-row:1/4;text-align:center}#karta{width:min(100%,max(480px,100vh - 38px)*var(--f,1));margin:auto}#val{display:grid}#panel{position:static}#fraga{font-size:32px}}
+.o{fill:#ddd6c0;stroke:#a89f86;stroke-width:.6}.s{fill:var(--hav);pointer-events:none}
+.a{fill:#ecd08a;stroke:#3c362c;stroke-width:1;cursor:pointer}.a.v{fill:#a5cbd8}.a:hover{fill:#e3b64e}.stilla .a,.stilla .b{cursor:default}
+.a.vald,.b.vald{fill:#2f7fa6}.a.ratt,.b.ratt{fill:#7fa24f}.a.fel,.b.fel{fill:#cf5a43}
+.ring{fill:none;stroke:#3c362c;stroke-width:1.4;stroke-dasharray:4 3;pointer-events:none}
+.b{fill:#fff;stroke:var(--ink);stroke-width:4;cursor:pointer}
+.e{font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#fffaf0;stroke-linejoin:round;pointer-events:none}
+</style>
+<main>
+<div><a href="../index.html" style="color:var(--bla);display:inline-block;padding:10px 0">← Jordklotet</a><h1>Öva namngeografi</h1></div>
+<div id="val"><select id="om" aria-label="Omgång"><optgroup label="Hela jorden"><option value="varldsdelar">Världsdelar</option><option value="kontinenter">Kontinenter</option><option value="varldsdelar:st">Världshav</option></optgroup><optgroup label="Norden"><option value="norden">Nordens länder och områden</option><option value="norden:st">Nordens huvudstäder</option></optgroup><optgroup label="Sverige"><option value="landskap">Sveriges landskap</option><option value="stader:st">Sveriges städer</option><option value="sjooar">Sveriges sjöar och öar</option></optgroup></select>
+<select id="satt" aria-label="Sätt att öva"><option value="hitta">Hitta på kartan</option><option value="skriva">Skriv namnet</option></select><select id="langd" aria-label="Omgångens längd"><option value="10">Tio namn i taget</option><option value="0">Alla namn på en gång</option></select></div>
+<section id="panel"><p id="fraga"></p>
+<form id="skriv" hidden><input id="namn" aria-label="Skriv namnet" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="p">Svara</button><button type="button" id="visa">Vet inte</button></form>
+<p id="svar" aria-live="polite"></p>
+<div><button id="nasta" class="p" hidden>Nästa</button> <button id="fler" class="p" hidden>Tio till</button> <button id="svara" hidden>Öva på de svåra</button> <button id="om_igen" hidden>Börja om</button></div>
+<div id="matt"><i></i></div><p id="antal"></p></section>
+<div id="kartruta"><svg id="karta" role="group" aria-label="Karta att öva på"></svg></div>
+</main>
+<script>{
+const D={},$=i=>document.getElementById(i),svg=$('karta'),NS='http://www.w3.org/2000/svg';
+let T,ko,tot,miss,las,tid,rest=[],K,nr=0,klara=new Set;
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const blanda=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const karta=()=>K,stad=()=>$('om').value.endsWith(':st'),hitta=()=>$('satt').value==='hitta';
+function rita(){const k=karta();svg.replaceChildren();svg.setAttribute('viewBox',`0 0 ${k.w} ${k.h}`);svg.style.setProperty('--f',k.w/k.h);T={};
+ el('path',{class:'o',d:k.ovr});
+ for(const r of k.r){const e=el('path',{class:stad()?'o':r.sjo?'a v':'a',d:r.d});if(stad())e.style.fill='#ecd08a';else T[r.n]={e,c:r.c,liten:r.liten,alt:r.alt,sma:r.sma}}
+ el('path',{class:'s',d:k.sjo});
+ if(stad())for(const s of k.st)T[s.n]={e:el('circle',{class:'b',cx:s.c[0],cy:s.c[1],r:Math.min(9,k.w/55)}),c:s.c,liten:true,alt:s.alt,av:s.av};
+ else for(const n in T)if(T[n].liten)el('circle',{class:'ring',cx:T[n].c[0],cy:T[n].c[1],r:13});
+ for(const n in T)T[n].e.dataset.n=n}
+function rensa(){for(const n in T)T[n].e.classList.remove('vald','ratt','fel');svg.querySelectorAll('.e').forEach(e=>e.remove())}
+function etikett(n){const k=karta(),s=k.w/(svg.clientWidth||k.w)*18,[x,y]=T[n].c,w=n.length*s*.27;const e=el('text',{class:'e',x:Math.max(w,Math.min(k.w-w,x)),y:y-(T[n].liten?k.w/50:0)<s?y+s*1.5:y-(T[n].liten?k.w/50:0),'font-size':s,'stroke-width':s*.25});e.textContent=n}
+async function hamta(){const id=$('om').value.split(':')[0],m=++nr;if(!D[id]){$('fraga').textContent='Hämtar kartan …';$('svar').textContent='';try{const s=await fetch(`data/${id}.json`);if(!s.ok)throw 0;D[id]=await s.json()}catch{if(m===nr){$('fraga').textContent='Kartan gick inte att hämta.';$('svar').className='f';$('svar').textContent='Kontrollera nätet och välj omgången igen.'}return false}}if(m!==nr)return false;K=D[id];return true}
+async function starta(lista,kvar){clearTimeout(tid);las=true;if(!await hamta())return;rita();const alla=blanda(lista||Object.keys(T)),n=+$('langd').value||999;ko=alla.length>n+3&&!kvar?alla.splice(0,n):alla.splice(0,kvar?n:999);rest=alla;tot=ko.length;miss=new Set;klara=new Set(ko);stall()}
+function matt(){const k=tot-ko.length;$('matt').firstChild.style.width=100*k/tot+'%';$('antal').textContent=`${k} av ${tot} klara`}
+function stall(){clearTimeout(tid);rensa();las=false;$('svar').textContent='';$('svar').className='';$('fler').hidden=$('nasta').hidden=$('svara').hidden=$('om_igen').hidden=true;matt();
+ svg.classList.toggle('stilla',!hitta());$('skriv').hidden=hitta()||!ko.length;
+ if(!ko.length){las=true;$('fraga').textContent='Klart!';$('svar').textContent=miss.size?`De här var svårast: ${[...miss].join(', ')}.`:'Alla rätt på första försöket.';$('svara').hidden=!miss.size;$('fler').hidden=!rest.length;$('fler').textContent=rest.length>10?`Tio till (${rest.length} kvar)`:`De sista ${rest.length}`;$('om_igen').hidden=false;if(tot<15)for(const n of klara)etikett(n);return}
+ const n=ko[0];$('fraga').textContent=hitta()?`Var ligger ${n}?`:({'varldsdelar:st':'Vad heter världshavet?','stader:st':'Vad heter staden?',landskap:'Vad heter landskapet?',varldsdelar:'Vad heter världsdelen?',kontinenter:'Vad heter kontinenten?',sjooar:'Vad heter sjön eller ön?',norden:'Vad heter landet eller området?'})[$('om').value]||(stad()?'Vad heter huvudstaden?':'Vad heter landet?');
+ if(!hitta()){T[n].e.classList.add('vald');$('namn').value='';$('namn').focus({preventScroll:true});if(innerWidth<820){const b=T[n].e.getBoundingClientRect(),h=visualViewport?.height||innerHeight,o=$('panel').offsetHeight+10;if(b.top<o||b.bottom>h)scrollBy(0,b.top+b.height/2-(o+h)/2)}}}
+function ratt(txt){las=true;const n=ko.shift();rensa();T[n].e.classList.add('ratt');etikett(n);$('svar').className='r';$('svar').textContent=txt||(T[n].av?`Rätt! ${n} är huvudstad i ${T[n].av}.`:`Rätt! ${n}.`);matt();if(txt){$('nasta').hidden=false;$('nasta').focus({preventScroll:true})}else tid=setTimeout(stall,T[n].av?1700:1100)}
+function fel(txt,annan){las=true;const n=ko.shift();miss.add(n);ko.splice(Math.min(3,ko.length),0,n);rensa();T[n].e.classList.add('ratt');etikett(n);if(annan){T[annan].e.classList.add('fel');etikett(annan)}$('svar').className='f';$('svar').textContent=txt;$('nasta').hidden=false;$('nasta').focus({preventScroll:true})}
+svg.addEventListener('click',ev=>{if(las||!hitta())return;const b=svg.getBoundingClientRect(),q=karta().w/b.width,x=ev.clientX-b.left,y=ev.clientY-b.top;let n=ev.target.dataset?.n,m=n?(T[n].sma&&!T[n].liten?0:stad()?0:9):30;
+ for(const k in T)if(T[k].liten){const d=Math.hypot(T[k].c[0]/q-x,T[k].c[1]/q-y);if(d<m){m=d;n=k}}
+ if(!n)return;const r=ko[0];n===r?ratt():fel(`Nej, det där är ${n}. ${r}${T[r].av?` (${T[r].av})`:''} är grönt på kartan.`,n)});
+const lika=s=>s.trim().toLowerCase().normalize('NFC').replace(/\s+/g,' ');
+const enkel=s=>lika(s).replace(/[^a-zåäö ]/g,c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'-]/g,c=>c==='-'?' ':''));
+function avst(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=r[0];r[0]=i;for(let j=1;j<=b.length;j++){const t=r[j];r[j]=Math.min(t+1,r[j-1]+1,p+(a[i-1]!==b[j-1]));p=t}}return r[b.length]}
+$('skriv').addEventListener('submit',e=>{e.preventDefault();if(las)return;const n=ko[0],s=lika($('namn').value),r=lika(n);if(!s){$('svar').className='f';$('svar').textContent='Skriv ett namn först, eller välj Vet inte.';return}
+ const passar=(k,v)=>[k,...(T[k].alt||[])].some(x=>lika(x)===v||enkel(x)===v),annan=Object.keys(T).find(k=>k!==n&&passar(k,s));if(passar(n,s))ratt();else if(!annan&&r.length>4&&avst(s,r)<=(r.length>8?2:1))ratt(`Rätt plats, men det stavas ${n}.`);else fel(`Nej, det är ${n}.`+(annan?` ${annan} är rött på kartan.`:''),annan)});
+$('visa').onclick=()=>{if(!las)fel(`Det är ${ko[0]}${T[ko[0]].av?`, huvudstad i ${T[ko[0]].av}`:''}. Namnet kommer tillbaka snart.`)};
+$('nasta').onclick=stall;$('om_igen').onclick=()=>starta();$('svara').onclick=()=>starta([...miss]);
+$('om').onchange=$('satt').onchange=$('langd').onchange=()=>starta();$('fler').onclick=()=>starta(rest,true);
+const hot=window.claude?.hot,borja=async d=>{if(d?.om){$('om').value=d.om;$('satt').value=d.satt;$('langd').value=d.langd}await starta();if(d?.ko&&T){ko=d.ko;rest=d.rest;tot=d.tot;miss=new Set(d.miss);klara=new Set(d.klara);stall()}};
+hot?.snapshot?.(()=>({om:$('om').value,satt:$('satt').value,langd:$('langd').value,ko,rest,tot,miss:[...(miss||[])],klara:[...klara]}));
+hot?.ready?hot.ready(borja):borja(hot?.data);
+}</script></body></html>

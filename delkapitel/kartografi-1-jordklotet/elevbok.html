@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Elevboken för Jordklotet: plattformens moduler (js/) med frågorna i data/fragor.json. Fliken Elevboken visar sidan inbäddad (?embed=1). -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Elevboken – Jordklotet</title>
+<script>
+  // Inbäddad i fliken: bara innehållet – klassen sätts innan sidan ritas
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('inbaddad');
+</script>
+<link rel="stylesheet" href="../../css/geografi.css">
+<style>
+.inbaddad .hero-banner, .inbaddad .footnote { display: none; }
+.inbaddad .sida { padding-top: 1rem; }
+/* Jordklotet har bara begreppskort: valen för modellkort och stora frågor visas inte */
+.lage-niva2, .lage-niva3 { display: none; }
+</style>
+</head>
+<body>
+<header class="hero-banner">
+  <div class="hero-inner">
+    <nav class="brodsmulor" aria-label="Brödsmulor">
+      <a href="../../index.html">Geografi</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="../kartografi/index.html">Kartografi &amp; vår värld</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="index.html">1. Jordklotet</a><span class="skiljare" aria-hidden="true">›</span>
+      <span class="aktuell" aria-current="page">Elevboken</span>
+    </nav>
+    <span class="avsnitt-label">Avsnitt I</span>
+    <h1>Elevboken</h1>
+    <p class="subtitel">— Jordklotet —</p>
+  </div>
+</header>
+<main class="sida">
+  <div class="elevbok-fragor">
+    <p class="laddar-fragor">Laddar frågor …</p>
+  </div>
+  <p class="footnote">© 2026 Joachim Björkman</p>
+</main>
+<script>
+  const AVSNITT_ID = 'a1_kartografi_jordklotet';
+  const DELKAPITEL_ID = 'geografi-kartografi-1-jordklotet';
+</script>
+<script src="../../js/elevbok.js"></script>
+<script src="../../js/avsnitt.js"></script>
+<script src="../../js/egna-fragor.js" defer></script>
+<script src="../../js/avsnitt-elevbok.js" defer></script>
+</body>
+</html>

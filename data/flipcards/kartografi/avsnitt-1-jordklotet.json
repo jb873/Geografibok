@@ -1,0 +1,338 @@
+{
+  "avsnitt": 1,
+  "titel": "Jordklotet",
+  "delkapitel": "kartografi",
+  "version": "2.0",
+  "kort_totalt": 47,
+  "begreppskort": [
+    {
+      "id": "kart1-b1",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med JORDAXELN?",
+      "svar": "En tänkt linje som går rakt genom jorden från Nordpolen till Sydpolen. Jorden snurrar runt den."
+    },
+    {
+      "id": "kart1-b2",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DYGN?",
+      "svar": "Den tid det tar för jorden att snurra ett varv runt sig själv, 24 timmar."
+    },
+    {
+      "id": "kart1-b3",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÅR?",
+      "svar": "Den tid det tar för jorden att gå ett varv runt solen, ungefär 365 dygn och 6 timmar."
+    },
+    {
+      "id": "kart1-b4",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKOTTÅR?",
+      "svar": "Ett år med 366 dagar. Den extra dagen är den 29 februari."
+    },
+    {
+      "id": "kart1-b5",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MÅNAD?",
+      "svar": "En del av året som är 28 till 31 dagar lång. Ordet kommer från månen. Från en fullmåne till nästa går det ungefär 29,5 dygn."
+    },
+    {
+      "id": "kart1-b6",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÅRSTIDER?",
+      "svar": "Vår, sommar, höst och vinter. De beror på att jordaxeln lutar åt samma håll hela året medan jorden går runt solen."
+    },
+    {
+      "id": "kart1-b7",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med TROPISKT ÅR?",
+      "svar": "Den tid det tar för årstiderna att upprepa sig, ungefär 365 dygn, 5 timmar och 49 minuter."
+    },
+    {
+      "id": "kart1-b8",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med JULIANSKA KALENDERN?",
+      "svar": "Kalendern som Julius Caesar införde i Romarriket, med skottår vart fjärde år. Året blev ungefär 11 minuter för långt."
+    },
+    {
+      "id": "kart1-b9",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med GREGORIANSKA KALENDERN?",
+      "svar": "Kalendern som infördes 1582 och som används i nästan hela världen i dag. Den tar bort tre skottdagar på 400 år."
+    },
+    {
+      "id": "kart1-b10",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med MÅNKALENDER?",
+      "svar": "En kalender som följer månen. Tolv månvarv blir ungefär 354 dygn, omkring 11 dygn kortare än ett solår."
+    },
+    {
+      "id": "kart1-b11",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med POLER?",
+      "svar": "De två punkter där jordaxeln går ut genom jordytan: Nordpolen och Sydpolen."
+    },
+    {
+      "id": "kart1-b12",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med EKVATORN?",
+      "svar": "En tänkt linje runt jorden, mitt emellan polerna. Den delar jorden i två lika stora halvor."
+    },
+    {
+      "id": "kart1-b13",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NORRA HALVKLOTET?",
+      "svar": "Halvan av jorden norr om ekvatorn. Här ligger Sverige."
+    },
+    {
+      "id": "kart1-b14",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SÖDRA HALVKLOTET?",
+      "svar": "Halvan av jorden söder om ekvatorn. Här är årstiderna omvända jämfört med hos oss."
+    },
+    {
+      "id": "kart1-b15",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ZENIT?",
+      "svar": "När solen står rakt ovanför huvudet. En stolpe får då ingen skugga vid sidan av sig."
+    },
+    {
+      "id": "kart1-b16",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med VÄNDKRETSAR?",
+      "svar": "Linjerna ungefär 23,5 grader norr och söder om ekvatorn. Mellan dem kan solen stå i zenit."
+    },
+    {
+      "id": "kart1-b17",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med POLCIRKLAR?",
+      "svar": "Linjerna ungefär 66,5 grader norr och söder om ekvatorn. Innanför dem finns midnattssol och polarnatt."
+    },
+    {
+      "id": "kart1-b18",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SOMMARSOLSTÅND?",
+      "svar": "Omkring den 21 juni, när norra halvklotet har årets längsta dag. Solen står i zenit vid norra vändkretsen."
+    },
+    {
+      "id": "kart1-b19",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med VINTERSOLSTÅND?",
+      "svar": "Omkring den 21 december, när norra halvklotet har årets kortaste dag. Solen står i zenit vid södra vändkretsen."
+    },
+    {
+      "id": "kart1-b20",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DAGJÄMNING?",
+      "svar": "När dag och natt är ungefär lika långa på hela jorden. Det händer två gånger om året, omkring den 20 mars och den 22 september."
+    },
+    {
+      "id": "kart1-b21",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MIDNATTSSOL?",
+      "svar": "När solen inte går ner på hela dygnet. Det händer på sommaren innanför polcirkeln."
+    },
+    {
+      "id": "kart1-b22",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med POLARNATT?",
+      "svar": "När solen inte går upp på hela dygnet. Det händer på vintern innanför polcirkeln."
+    },
+    {
+      "id": "kart1-b23",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med BREDD?",
+      "svar": "Anger hur långt norr eller söder om ekvatorn en plats ligger. Mäts i grader."
+    },
+    {
+      "id": "kart1-b24",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med SOLHÖJD?",
+      "svar": "Hur högt solen står över horisonten. Mäts i grader."
+    },
+    {
+      "id": "kart1-b25",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KONTINENT?",
+      "svar": "Ett mycket stort, sammanhängande landområde som nästan helt omges av hav."
+    },
+    {
+      "id": "kart1-b26",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med VÄRLDSDEL?",
+      "svar": "Ett stort område på jorden där indelningen bygger både på naturen och på människors historia och kultur."
+    },
+    {
+      "id": "kart1-b27",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med EURASIEN?",
+      "svar": "Den största kontinenten. Den består av Europa och Asien, som inte har något hav mellan sig."
+    },
+    {
+      "id": "kart1-b28",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med OCEANIEN?",
+      "svar": "Den minsta världsdelen. Här ingår Australien, Nya Zeeland, Papua Nya Guinea och tusentals öar i Stilla havet."
+    },
+    {
+      "id": "kart1-b29",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med VÄRLDSHAV?",
+      "svar": "De största haven på jorden: Stilla havet, Atlanten, Indiska oceanen, Norra ishavet och Södra oceanen. Alla hänger ihop."
+    },
+    {
+      "id": "kart1-b30",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med TERRITORIELLT ANSPRÅK?",
+      "svar": "När ett land hävdar att ett visst område tillhör det."
+    },
+    {
+      "id": "kart1-b31",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med ANTARKTISFÖRDRAGET?",
+      "svar": "Ett avtal från 1959 som säger att Antarktis bara ska användas för fredliga ändamål och att länderna ska samarbeta om forskning."
+    },
+    {
+      "id": "kart1-b32",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NORDEN?",
+      "svar": "Sverige, Norge, Danmark, Finland och Island samt Grönland, Färöarna och Åland."
+    },
+    {
+      "id": "kart1-b33",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKANDINAVIEN?",
+      "svar": "Sverige, Norge och Danmark, som har språk som liknar varandra och en lång gemensam historia."
+    },
+    {
+      "id": "kart1-b34",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKANDINAVISKA HALVÖN?",
+      "svar": "Halvön där Sverige, Norge och en liten del av norra Finland ligger. Danmark ligger inte där."
+    },
+    {
+      "id": "kart1-b35",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HALVÖ?",
+      "svar": "Ett landområde som nästan helt omges av vatten men som sitter ihop med annat land på någon sida."
+    },
+    {
+      "id": "kart1-b36",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SJÄLVSTYRANDE OMRÅDE?",
+      "svar": "Ett område som bestämmer det mesta själv men ändå hör till ett annat land, till exempel Grönland, Färöarna och Åland."
+    },
+    {
+      "id": "kart1-b37",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med URFOLK?",
+      "svar": "Ett folk som har bott i ett område sedan mycket länge och har eget språk och egen kultur. Samerna är ett urfolk."
+    },
+    {
+      "id": "kart1-b38",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LANDSDEL?",
+      "svar": "En av de tre stora delar som Sverige brukar delas in i: Götaland, Svealand och Norrland."
+    },
+    {
+      "id": "kart1-b39",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LANDSKAP?",
+      "svar": "En gammal indelning av Sverige i 25 delar, till exempel Småland och Dalarna. De har ingen politisk uppgift i dag."
+    },
+    {
+      "id": "kart1-b40",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KOMMUN?",
+      "svar": "Ett område som styr över sådant som ligger nära vardagen, till exempel skola, äldreomsorg och räddningstjänst. Det finns 290 kommuner."
+    },
+    {
+      "id": "kart1-b41",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med REGION?",
+      "svar": "Ett område som framför allt har hand om sjukvård och kollektivtrafik. Det finns 21 regioner. Förr kallades de landsting."
+    },
+    {
+      "id": "kart1-b42",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LÄN?",
+      "svar": "Ett område där en länsstyrelse arbetar för staten. Det finns 21 län."
+    },
+    {
+      "id": "kart1-b43",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LÄNSSTYRELSE?",
+      "svar": "En statlig myndighet i varje län. Den ser till att riksdagens och regeringens beslut följs."
+    },
+    {
+      "id": "kart1-b44",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FJÄLL?",
+      "svar": "Höga berg där det är för kallt för att träd ska kunna växa högst upp."
+    },
+    {
+      "id": "kart1-b45",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SLÄTT?",
+      "svar": "Ett stort, platt område. I Sverige finns den mesta åkermarken på slätterna."
+    },
+    {
+      "id": "kart1-b46",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKÄRGÅRD?",
+      "svar": "Ett område med många små öar nära land."
+    },
+    {
+      "id": "kart1-b47",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÄLV?",
+      "svar": "En stor flod, till exempel Lule älv och Klarälven."
+    }
+  ]
+}

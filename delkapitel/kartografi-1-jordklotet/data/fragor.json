@@ -1,0 +1,63 @@
+{
+  "delkapitel": "geografi-kartografi-1-jordklotet",
+  "_kommentar": "Elevboken för Jordklotet, ur kallor/elevbok.md (godkänd av Joachim 2026-12-27). Id:na är nycklar för elevernas svar – byt dem aldrig.",
+  "avsnitt": [
+    {
+      "id": "a1_kartografi_jordklotet",
+      "nummer": 1,
+      "titel": "Jordklotet",
+      "fragor": [
+        {
+          "id": "q_kart1_a_01",
+          "typ": "grund",
+          "fraga": "Förklara begreppen år, skottår, månad och dygn."
+        },
+        {
+          "id": "q_kart1_a_02",
+          "typ": "grund",
+          "fraga": "Varför har vi årstider? Använd jordaxelns lutning i din förklaring och rita gärna en bild."
+        },
+        {
+          "id": "q_kart1_a_03",
+          "typ": "grund",
+          "fraga": "Varför är det varmare på sommaren än på vintern? Förklara med solens höjd och dagarnas längd."
+        },
+        {
+          "id": "q_kart1_a_04",
+          "typ": "grund",
+          "fraga": "Många tror att det är sommar när jorden är närmast solen. Varför stämmer inte det?"
+        },
+        {
+          "id": "q_kart1_b_01",
+          "typ": "grund",
+          "fraga": "Förklara följande begrepp: ekvator, polcirkel, vändkrets, zenit, sommarsolstånd, vintersolstånd, vårdagjämning och höstdagjämning."
+        },
+        {
+          "id": "q_kart1_b_02",
+          "typ": "grund",
+          "fraga": "Vad är midnattssol och polarnatt, och varför finns de bara i närheten av polerna?"
+        },
+        {
+          "id": "q_kart1_c_01",
+          "typ": "grund",
+          "fraga": "Redogör för begreppen världsdel och kontinent. Du ska även kunna namnge världsdelarna, kontinenterna och världshaven."
+        },
+        {
+          "id": "q_kart1_d_01",
+          "typ": "grund",
+          "fraga": "Vilka länder och självstyrande områden hör till Norden? Du ska kunna ländernas huvudstäder och hitta dem på kartan."
+        },
+        {
+          "id": "q_kart1_d_02",
+          "typ": "grund",
+          "fraga": "Vad är skillnaden mellan Norden, Skandinavien och Skandinaviska halvön?"
+        },
+        {
+          "id": "q_kart1_e_01",
+          "typ": "grund",
+          "fraga": "Du ska kunna namngeografi i Sverige: landskapen, de största städerna, sjöarna och öarna."
+        }
+      ]
+    }
+  ]
+}
