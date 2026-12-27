@@ -43,17 +43,22 @@
   const UPPSLAG_MIN_B = 760, UPPSLAG_MIN_H = 480, UPPSLAG_MIN_KVOT = 1.2;
   const MARGINAL = 88, PAD = 8;               // bredvid boken: pilarna och de tysta reglagen
   const MOBIL = '(max-width: 599px)';         // samma gräns som i bok.css
+  // PILOT (Joachim 2026-12-04, bara Samhälles motorkopia): "Ladda ned PDF" – filerna i bokskal/pdf/, bredvid motorn
+  const MOTOR_BAS = ((document.currentScript && document.currentScript.src) || '').replace(/[^/]*$/, '');
   // Kontrolläget mäter alltid målskärmen, oavsett vilken dator det körs på.
   const MALSKARMAR = [['Chromebook i fönstret', 1366, 633], ['Chromebook i helskärm', 1366, 768]];
   // Ett svep som börjar här bläddrar inte (fält och sådant som eleven drar i). Ett svep över en knapp bläddrar,
   // och klicket som följer på svepet tas bort.
   const INTERAKTIVT = 'input, textarea, select, [contenteditable], [data-ingen-svep]';
-  // Plattformens nivåer och standardhjälpmedel. Delkapitlet kan lägga till (t.ex. djupdykning) och byta namn i data.
+  // Plattformens nivåer och standardhjälpmedel. Delkapitlet kan lägga till en nivå och byta namn i data.
+  // (Djupdykningar är ingen nivå: de är egna böcker på avsnittssidan, se djupdykningar.)
   const NIVAER = [{ id: 'enkel', namn: 'Enkel', ikon: '📗' }, { id: 'standard', namn: 'Standard', ikon: '📘' },
     { id: 'fordjupning', namn: 'Fördjupning', ikon: '📕' }];
+  // Musikvideon (Joachims beslut 2026-11-11): plattformens nya hjälpmedel, i alla ämnen – en musikvideo per avsnitt.
   const HJALPMEDEL = [['forelasning', 'Föreläsning'], ['ova', 'Öva'], ['sjalvskattning', 'Självskattning'],
     ['begreppslista', 'Begreppslista'], ['elevbok', 'Elevbok']];
   // Delkapitelsidans flikar, som i plattformens andra böcker: [flik, namn, hjälpmedlet den visar]. Läs är boken.
+  // Geografin har ingen flik för musikvideo (Fysik och Samhälle har det); inget annat skiljer i flikraden.
   const FLIKAR = [['forelasning', 'Föreläsning', 'forelasning'], ['laes', 'Läs', null], ['ova', 'Öva', 'ova'],
     ['elevboken', 'Elevboken', 'elevbok']];
 
@@ -63,7 +68,7 @@
   // aktuell: brytningen som visas (sidorna för bokens sidmått). plats: läsplatsen, ett block (post-id), 'innehall' eller
   // 'omslag'. nr: sidan som visas – 0 är omslaget.
   // flytt räknas upp när blockens element flyttas mellan sidor (en ny brytning), så att sidorna byggs om.
-  let aktuell = null, plats = null, flytt = 0, typsnittKlara = false, provaRubrikSist = false, provaLangsam = false;
+  let aktuell = null, plats = null, flytt = 0, typsnittKlara = false, provaRubrikSist = false, provaLangsam = false, provaRuta = null, provaExempelHelt = false, provaListaHel = false, provaVidare = false, provaTextlank = false;
   let tillbaka = null, vandning = 'blad', helskarm = true, reglage = 'alltid', vilaTimer = null;
   let fokusEfter = null, panelFran = null, senasteEsc = 0, bildNr = 0, bildFran = null;
   const ui = {};
@@ -91,10 +96,13 @@
   // tusentalsmellanslaget (1 538) blir hårda (U+00A0) när texten ritas, så att raden aldrig bryts där. Källfilerna
   // skrivs med vanliga mellanslag.
   const ENHETER = ['km/h', 'm/s²', 'm/s', 'g/cm³', 'kg/m³', 'kg/dm³', 'kWh', 'cm³', 'dm³', 'm³', 'mm²', 'cm²', 'm²', '°C',
-    'kPa', 'hPa', 'MPa', 'Pa', 'kHz', 'Hz', 'dB', 'kN', 'N', 'kJ', 'MJ', 'J', 'kW', 'MW', 'W', 'kg', 'mg', 'g', 'ton',
+    'kPa', 'hPa', 'MPa', 'Pa', 'kHz', 'Hz', 'dB', 'kN', 'mN', 'N', 'kJ', 'MJ', 'J', 'kW', 'MW', 'W', 'kg', 'mg', 'g', 'ton',
     'km', 'dm', 'cm', 'mm', 'nm', 'm', 'min', 'ms', 'h', 's', 'dl', 'cl', 'ml', 'l', 'K', 'mA', 'A', 'kV', 'V', 'Ω', '%'];
   const TAL_ENHET = new RegExp(`(\\d) (?=(?:${ENHETER.join('|')})(?![\\p{L}\\p{N}]))`, 'gu');
-  const bindTal = s => String(s == null ? '' : s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ').replace(TAL_ENHET, '$1 ');
+  // …och ett intervall (80–90) bryts inte efter tankstrecket: ett ordskarvstecken (U+2060, syns inte) efter strecket
+  // (2026-11-06, Joachims order: "80–" och "90" hamnade på var sin rad i III B Fördjupning)
+  const bindTal = s => String(s == null ? '' : s).replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ').replace(TAL_ENHET, '$1 ')
+    .replace(/(\d)–(?=\d)/g, '$1–\u2060');
 
   // Rubriker, innehållsförteckningen, sidhuvudet och tabellhuvuden sätts i kapitäler (Marcellus SC, all-small-caps), och
   // där blev ett g ett G och kg KG. Bokstavssymboler (g, m, F, v, s, t) och enheter (N, kg, N/kg, m/s, °C, cm³ …) märks
@@ -106,20 +114,28 @@
   const symboler = html => html.split(/(<[^>]*>)/).map((d, i) => i % 2 ? d : d.replace(SYM, x => `<span class="sym">${x}</span>`)).join('');
   const symText = s => h('span', { html: symboler(esc(s)) });
 
+  const BOKLANK_INLINE = /\[([^\][]+)\]\(#([a-z0-9-]+)(?:\/([a-z0-9-]+))?\)/g;
   // Textens enda markering: *begrepp* (betonat, djupblått), *böjd form|grundform* när begreppet står böjt,
   // [[täljare|nämnare]] (bråk) och <sub>/<sup>. Har delkapitlet en begreppslista blir varje begrepp en länk dit.
-  function inline(s, lankar = true) {
-    return esc(bindTal(s))
-      .replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>')
+  // Ett index skrivet med understreck (F_N, μ_vila, ρ_is – Nästa steg, arbetsorder 11) blir nedsänkt: F<sub>N</sub>.
+  // (index = false: understrecket står kvar, som i en webbadress – uppgiftens källtexter, tabeller och källrader, se kallText)
+  function inline(s, lankar = true, index = true) {
+    const t = esc(bindTal(s)).replace(/&lt;(\/?)(sub|sup)&gt;/g, '<$1$2>');
+    return (index ? t.replace(/(\p{L})_([\p{L}\p{N}]+)/gu, '$1<sub>$2</sub>') : t)
       .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g,
         '<span class="brak"><span class="brak-t">$1</span><span class="brak-n">$2</span></span>')
+      // [text](#bok/ankare) – en länk i löptexten till en annan bok på avsnittssidan (2026-11-11: IV B → djupdykningen
+      // om Galileo), som bokref; utan ankare öppnas boken där eleven var. Finns boken inte här blir det text.
+      .replace(BOKLANK_INLINE, (_, text, t, ankare) => lankar && extraFor(t)
+        ? `<a class="bok-lank" href="#${t}/${ankare || 'innehall'}" data-bok="${t}" data-ankare="${ankare || ''}">${text}</a>`
+        : `<span class="bok-lank-text">${text}</span>`)
       .replace(/\*([^*|]+)(?:\|([^*]+))?\*/g, (_, text, grund) => {
         const url = lankar && hjalpmedelUrl('begreppslista', { begrepp: (grund || text).trim().toLowerCase() });
         return url ? `<a class="begrepp" href="${esc(url)}" data-hjalpmedel="begreppslista">${text}</a>`
           : `<strong class="begrepp">${text}</strong>`;
       });
   }
-  const renText = s => String(s || '').replace(/\*([^*|]+)(?:\|[^*]+)?\*/g, '$1').replace(/<\/?su[bp]>/g, '');
+  const renText = s => String(s || '').replace(BOKLANK_INLINE, '$1').replace(/\*([^*|]+)(?:\|[^*]+)?\*/g, '$1').replace(/<\/?su[bp]>/g, '').replace(/(\p{L})_([\p{L}\p{N}]+)/gu, '$1$2');
 
   const lager = {
     hamta(k, standard) {
@@ -131,7 +147,39 @@
   // En bok per text och nivå. Ett delkapitel utan texter har en enda text utan id (''), och då är nycklarna desamma
   // som förut – det eleven sparat ligger kvar.
   const texter = () => info.texter || [{ id: '', titel: info.titel, undertitel: info.undertitel }];
-  const textInfo = t => (t && info.texter && info.texter.find(x => x.id === t)) || { id: '', titel: info.titel, undertitel: info.undertitel };
+  // Djupdykningarna (djupdykningar i delkapitel.js) hör till avsnittssidan, inte till en text: var och en är en egen
+  // bok med en enda nivå, öppnad från avsnittssidans fot. Internt är den en "text" med id djupdykning-<id>, så att
+  // brytning, läsplats och adress fungerar som för texterna – men den står inte bland texterna och har ingen nivåväljare.
+  // Fristående böcker (arbetsorder 11, 2026-11-07) fungerar likadant, i fem slag (repetitionsböckerna sedan 2026-11-22) – listorna i delkapitel.js:
+  //   djupdykningar   "Vill du veta mer?" längst ned i Läs
+  //   nastaSteg       Nästa steg (gymnasiets fysik): ett eget block under djupdykningarna
+  //   ovningsbocker   i fliken Öva
+  //   stodbocker      en stödbok (Matematiken i fysiken): ingen plats på avsnittssidan, bara länkmål – utan omslag
+  //   repetitionsbocker  en repetitionsbok utan nivåer (Samhällskunskap, Inför slutprovet): kortet först i Läs, utan rubrik
+  // Varje post: {id, titel, fil, kort?, boktitel?} (boktitel, Samhälle 2026-12-07: titeln i boken när kortets är en annan). kort: false = inget kort (boken finns bara som mål för länkar från en annan bok,
+  // se bokref). Stödböckerna har inget kort om inte kort: true.
+  const SLAG = [
+    { lista: 'djupdykningar', prefix: 'djupdykning-', niva: { id: 'djupdykning', namn: 'Djupdykning' }, overrad: 'Djupdykning', omslag: true, kort: true },
+    { lista: 'nastaSteg', prefix: 'nasta-', niva: { id: 'nasta-steg', namn: 'Nästa steg' }, overrad: 'Nästa steg', omslag: true, kort: true },
+    { lista: 'ovningsbocker', prefix: 'ovning-', niva: { id: 'ovningsbok', namn: 'Övningsbok' }, overrad: 'Nästa steg', omslag: true, kort: true },
+    { lista: 'stodbocker', prefix: 'stod-', niva: { id: 'stodbok', namn: 'Stödbok' }, overrad: null, omslag: false, kort: false },
+    { lista: 'repetitionsbocker', prefix: 'repetition-', niva: { id: 'repetitionsbok', namn: 'Repetitionsbok' }, overrad: 'Repetition', omslag: true, kort: true }
+  ];
+  const DJUPDYKNING = SLAG[0].niva;
+  let fristaendeLista = null;
+  const fristaende = () => fristaendeLista || (fristaendeLista = SLAG.flatMap(s => (info[s.lista] || []).map(d =>
+    Object.assign({}, d, { slag: s, t: s.prefix + d.id, kort: d.kort === undefined ? s.kort : !!d.kort }))));
+  const djupdykningar = () => info.djupdykningar || [];
+  const ddText = d => 'djupdykning-' + d.id;
+  const extraFor = t => !!t && fristaende().find(d => d.t === t) || null;
+  const ddFor = extraFor;                                   // (en fristående bok, av vilket slag som helst)
+  const nivaerFor = t => extraFor(t) ? [extraFor(t).slag.niva] : info.nivaer;
+  // Alla böcker: varje text på varje nivå, och varje fristående bok
+  const allaBocker = () => (info.nivaer.length ? texter() : []).flatMap(t => info.nivaer.map(n => ({ t: t.id, n, titel: t.titel })))
+    .concat(fristaende().map(d => ({ t: d.t, n: d.slag.niva, titel: d.titel, fil: d.fil })));
+  // (Samhälle, Joachim 2026-12-07) boktitel: titeln i boken, när kortets titel är en annan (kortet "Läsa", boken temats namn)
+  const textInfo = t => ddFor(t) ? { id: t, titel: ddFor(t).boktitel || ddFor(t).titel }
+    : (t && info.texter && info.texter.find(x => x.id === t)) || { id: '', titel: info.titel, undertitel: info.undertitel };
   const bokNyckel = (t, n) => t ? `${t}/${n}` : n;
   // Läsplatsen per bok: ett block (post-id), så att den stämmer på alla sidmått. (Före 2026-11-02: ':sida', ett
   // sidnummer – den nyckeln läses inte längre.)
@@ -151,10 +199,20 @@
   }
   const hjalpmedelNamn = id => (hjalpmedel().find(x => x.id === id) || { namn: id }).namn;
   // {begrepp}, {avsnitt}, {niva} och {text} i adressen fylls i där länken står.
+  // Ett hjälpmedel kan också höra till en text (2026-11-11: föreläsning och musikvideo per avsnitt):
+  // texter: [{id, titel, hjalpmedel: {forelasning: {href}, musikvideo: {href}}}]. Textens adress går före
+  // avsnittssidans; varden.text väljer texten (annars den text som är vald eller öppen).
+  const textHjalpmedel = (t, id) => {
+    const tx = info && info.texter && info.texter.find(x => x.id === t);
+    return tx && tx.hjalpmedel && tx.hjalpmedel[id] && tx.hjalpmedel[id].href ? tx.hjalpmedel[id] : null;
+  };
+  // Har sidan hjälpmedlet alls – på avsnittssidan eller i någon text?
+  const harHjalpmedel = id => !!(info && ((info.hjalpmedel && info.hjalpmedel[id] && info.hjalpmedel[id].href) ||
+    (info.texter || []).some(t => textHjalpmedel(t.id, id))));
   function hjalpmedelUrl(id, varden = {}) {
-    const hm = info && info.hjalpmedel && info.hjalpmedel[id];
-    if (!hm || !hm.href) return null;
     const v = Object.assign({ niva: nivaId, text: textId }, varden);
+    const hm = textHjalpmedel(v.text, id) || (info && info.hjalpmedel && info.hjalpmedel[id]);
+    if (!hm || !hm.href) return null;
     return hm.href.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(v[k] == null ? '' : v[k]));
   }
   // Inifrån boken öppnas hjälpmedlet inbäddat (plattformens ?embed=1), så att eleven behåller sidan och helskärmen.
@@ -165,6 +223,28 @@
 
   /* ---------- Blocktyper ---------- */
 
+  // Ett formeluttrycks ungefärliga bredd i em (EB Garamond) – lite i överkant, så att det alltid ryms på en rad
+  // (bok.css: .b-formel-rad). Index (_N, ₀) och exponenter (², ᵐ) är smala; grinden mäter att inget går utanför.
+  function formelBredd(s) {
+    let b = 0, index = false;
+    for (const c of String(s).replace(/<\/?su[bp]>/g, '')) {
+      if (c === '_') { index = true; continue; }
+      if (index && !/[\p{L}\p{N}]/u.test(c)) index = false;
+      const w = c === ' ' ? 0.26 : /[·.,:;'’]/.test(c) ? 0.26 : /[=+−\-≤≥≈<>×/]/.test(c) ? 0.58 : /[()[\]|]/.test(c) ? 0.33
+        : /[₀-₉⁰-⁹ᵃ-ᶻ⁺⁻ⁿ¹²³]/u.test(c) ? 0.34 : /[√ΔΣ]/.test(c) ? 0.66 : /\d/.test(c) ? 0.5 : /\p{Lu}/u.test(c) ? 0.68 : 0.48;
+      b += index ? w * 0.72 : w;
+    }
+    return (Math.ceil(b * 1.08 * 100) / 100 + 0.4).toFixed(2);
+  }
+  // En länk till en annan bok på samma avsnittssida (en fristående bok, se fristaende): öppnar den vid avsnittet.
+  // Finns boken inte här står titeln som text (och kontrolläget säger till).
+  function bokLank(t, ankare, text, pil = false) {
+    const ex = t && extraFor(t), titel = text || (ex && ex.titel) || t || '';
+    if (!ex) return h('span', { class: 'bok-lank-text', html: inline(titel, false) });
+    return h('a', { class: 'bok-lank', href: '#' + t + '/' + (ankare || 'innehall'), 'data-bok': t, 'data-ankare': ankare || '' },
+      h('span', { html: inline(titel, false) }), pil && h('span', { class: 'lank-pil', 'aria-hidden': 'true' }, ' →'));
+  }
+
   const lista = p => h('ul', { class: 'b-punkter' }, p.map(x => h('li', { html: inline(x) })));
 
   blocktyper.text = d => h('p', { class: 'b-text', html: inline(d.text) });
@@ -174,6 +254,10 @@
   blocktyper.underrubrik = d => h('h3', { class: 'b-rubrik', html: symboler(inline(d.text)) });
   blocktyper.punkter = d => lista(d.punkter);
   // fundera (Geografibok, order 15): en fråga att tänka på, kursiv och sist i rutan (bildguiden i Enkel)
+  // en punkt ur en punktlista som brytningen får dela (normalisera): en egen lista med en punkt
+  blocktyper.punktdel = d => h('ul', { class: 'b-punkter b-punktdel' + (d.sista ? ' pd-sista' : '') }, h('li', { html: inline(d.punkt) }));
+  // en rad ur rader i följd (arbetsorder 21, normalisera): en egen b-rader med en rad – samma utseende och höjd som hela
+  blocktyper.raddel = d => h('div', { class: 'b-rader b-raddel' + (d.sista ? ' rd-sista' : '') }, h('div', { class: 'b-rad', html: inline(d.text) }));
   blocktyper.ruta = d => h('aside', { class: 'b-ruta' + (d.stil ? ' b-ruta-' + d.stil : '') },
     d.rubrik && h('h4', { html: symboler(inline(d.rubrik)) }),
     d.text && h('p', { html: inline(d.text) }),
@@ -181,14 +265,48 @@
     d.fundera && h('p', { class: 'b-ruta-fundera', html: inline(d.fundera) }));
   blocktyper.jamforelse = d => h('div', { class: 'b-jamforelse' },
     d.kolumner.map(k => h('section', null, h('h4', { html: symboler(inline(k.rubrik)) }), lista(k.punkter))));
-  blocktyper.formel = d => h('div', { class: 'b-formel' },
-    h('div', { class: 'formel-uttryck', html: inline(d.uttryck) }),
-    d.forklaring && h('dl', null, d.forklaring.map(([t, f]) => [h('dt', { html: inline(t) }), h('dd', { html: inline(f) })])));
+  // formel: uttrycket stort och centrerat. forklaring som lista [[tecken, betydelse], …] står bredvid; som text
+  // (Nästa steg: "[FORMEL: uttryck – förklaring]", arbetsorder 11) under, i mindre stil. Uttrycket bryts aldrig: det
+  // står på en rad och krymper i stället när spalten är smal (--b: uttryckets ungefärliga bredd i em, se formelBredd).
+  blocktyper.formel = d => typeof d.forklaring === 'string' || !d.forklaring
+    ? h('div', { class: 'b-formel b-formel-rad' },
+      h('div', { class: 'formel-uttryck', style: `--b: ${formelBredd(d.uttryck)}`, html: inline(d.uttryck) }),
+      d.forklaring && h('p', { class: 'formel-forklaring', html: inline(d.forklaring) }))
+    : h('div', { class: 'b-formel' },
+      h('div', { class: 'formel-uttryck', html: inline(d.uttryck) }),
+      h('dl', null, d.forklaring.map(([t, f]) => [h('dt', { html: inline(t) }), h('dd', { html: inline(f) })])));
   blocktyper.exempel = d => h('div', { class: 'b-exempel' },
     h('h4', null, symText(d.rubrik || 'Exempel')), d.rader.map(r => h('p', { html: inline(r) })));
   // kolumner (Geografibok, order 17): valfritt, en post per kolumn – {smal: true} gör kolumnen så smal som innehållet,
   // {mitt: true} centrerar den (t.ex. ett årtal: [{}, {smal: true, mitt: true}, {}])
   const kolKlass = (d, i) => { const k = d.kolumner && d.kolumner[i]; return k ? [k.smal && 'kol-smal', k.mitt && 'kol-mitt'].filter(Boolean).join(' ') || null : null; };
+  // Rutorna EXEMPEL och PROVA (Nästa steg, arbetsorder 11) i rader: varje rad i källan är en egen post (normalisera),
+  // så att ett exempel som är högre än sidan kan brytas mellan raderna. Den första raden bär rubriken. ny: en tom rad
+  // före i källan (ett nytt stycke i rutan); utan den står raden tätt under den förra (ett mellanled).
+  // I exemplen står orden Givet, Sökt, Lösning och Svar i fetstil.
+  const EX_ORD = /(^|\. )(Givet|Sökt|Lösning|Svar):/g;
+  blocktyper.rutarad = d => h('div', { class: `b-rutarad rr-${d.slag}` + (d.forsta ? ' rr-forsta' : '') + (d.sista ? ' rr-sista' : '') + (d.ny ? ' rr-ny' : ''),
+    'data-ruta': d.ruta, 'data-rad': d.rad, 'data-svar': d.svar ? '' : null },
+    d.forsta && h('h4', null, symText(d.slag === 'exempel' ? `Exempel: ${d.rubrik}` : 'Prova själv')),
+    h('p', { html: d.slag === 'exempel' ? inline(d.text).replace(EX_ORD, '$1<strong class="ex-ord">$2:</strong>') : inline(d.text) }));
+  // rader: rader i följd i källan utan tom rad emellan (mellanled), var och en på sin rad – mellanrummen står kvar
+  blocktyper.rader = d => h('div', { class: 'b-rader' }, d.rader.map(r => h('div', { class: 'b-rad', html: inline(r) })));
+  blocktyper.numrerad = d => h('ol', { class: 'b-numrerad' }, d.punkter.map(x => h('li', { html: inline(x) })));
+  // Länkar till en annan bok på samma avsnittssida (Nästa steg: "Matematik du behöver:" och "Används i Nästa steg:",
+  // arbetsorder 11): {typ: 'bokref', etikett, lankar: [{text, bok, ankare}]}. En post utan bok är text utan länk.
+  blocktyper.bokref = d => h('p', { class: 'b-bokref' }, h('span', { class: 'bokref-etikett' }, d.etikett), ' ',
+    d.lankar.map((l, i) => [i ? ' · ' : '', bokLank(l.bok, l.ankare, l.text)]));
+  // {typ: 'boklank', bok}: en länk till en annan bok med dess titel (textboken → övningsboken)
+  blocktyper.boklank = d => h('p', { class: 'b-boklank' }, bokLank(d.bok, null, null, true));
+  // Rutan "Vill du gå vidare?" sist i en Fördjupningsbok (arbetsorder 13, 2026-11-08): {typ: 'vidare', lankar: [{text, bok,
+  // ankare}]}. Rubriken och inledningen är motorns, inte källtextens; länkarna öppnar Nästa steg-textboken vid avsnittet,
+  // och texten är avsnittets nummer och titel (kontrolläget prövar det). Länkarna skrivs av verktyg/vidare-rutor.js.
+  const VIDARE_RUBRIK = 'Vill du gå vidare?', VIDARE_TEXT = 'Läs mer i Nästa steg – gymnasiets kraft och rörelse:';
+  // (arbetsorder 33) En länk kan också gå till en annan sida, {text, href} (Repetitionen VI A → kapitel 2), och rutan kan
+  // ha en egen inledning (inledning). Länken öppnar sidan, och adressen (#text/ankare) öppnar boken där.
+  blocktyper.vidare = d => h('aside', { class: 'b-ruta b-vidare' }, h('h4', null, VIDARE_RUBRIK), h('p', null, d.inledning || VIDARE_TEXT),
+    h('ul', { class: 'b-punkter vidare-lankar' }, d.lankar.map(l => h('li', null, l.href
+      ? h('a', { class: 'bok-lank-sida', href: l.href, html: inline(l.text, false) }) : bokLank(l.bok, l.ankare, l.text)))));
   blocktyper.tabell = d => h('div', { class: 'b-tabell' },
     h('table', { class: d.kolumner ? 'med-kolumner' : null },
       d.rubriker && h('thead', null, h('tr', null, d.rubriker.map((r, i) => h('th', { scope: 'col', class: kolKlass(d, i), html: symboler(inline(r)) })))),
@@ -219,12 +337,303 @@
   };
   // Länken ut till plattformens hjälpmedel, t.ex. i slutet av ett avsnitt: {typ: 'lank', till: ['ova', 'sjalvskattning']}.
   // Den står alltid på sin plats, så att sidan rymmer den redan innan hjälpmedlet finns; utan adress är den tonad.
-  blocktyper.lank = (d, ctx) => h('nav', { class: 'b-lank', 'aria-label': 'Hjälpmedel' }, [].concat(d.till || []).map(id => {
+  const lankTill = d => { return [].concat(d.till || []); };
+  blocktyper.lank = (d, ctx) => h('nav', { class: 'b-lank', 'aria-label': 'Hjälpmedel' }, lankTill(d).map(id => {
     const namn = hjalpmedelNamn(id), url = hjalpmedelUrl(id, { avsnitt: ctx.avsnitt });
     return url
       ? h('a', { class: 'lank-post', href: url, 'data-hjalpmedel': id }, namn, h('span', { class: 'lank-pil', 'aria-hidden': 'true' }, ' →'))
       : h('span', { class: 'lank-post kommer', 'aria-disabled': 'true' }, namn, h('span', { class: 'kommer-chip' }, 'kommer'));
   }));
+
+  /* ---------- Övningar: {typ: 'uppgift'} (arbetsorder 2026-11-23, Samhällskunskap; delad läsebokskomponent) ----------
+   *   slag 'kryss'     kolumn-kryss (arbetsorder 2026-11-24, ersätter tvåvalet): kolumner: [2 eller fler namn – fler än tre
+   *                    sedan 2026-11-25, Samhälles kopia: Skola/Kommun/Riksdag/EU], rader: [{text, etikett?,
+   *                    svar: kolumnens index}], ogiltigSammaKolumn? – eller flera block med egna kolumner och en egen text
+   *                    före raderna: delar: [{text?: [rader], kolumner, rader}]. Ja/Nej, Stämmer/Stämmer inte, demokrati/
+   *                    diktatur/varken, monarki/republik … Ett kryss per rad. Rätta räknar alla block tillsammans.
+   *                    staplad?: true (på uppgiften eller ett block, Joachim 2026-11-26, Samhälles kopia): långa
+   *                    kolumnnamn (flera ord, en mening) står under påståendet, ett per rad med en kryssruta framför –
+   *                    en staplad kryssruta, som flervalets alternativ. Korta namn, och gränsfall, står sida vid sida.
+   *   slag 'lucktext'  ordbank: [...], rader: [{fore, efter, svar: [godkända svar, …], olika?}]   olika: luckor med samma
+   *                    nyckel får svaren i valfri ordning men inte samma begrepp två gånger (Samhälles kopia, 2026-11-25)
+   *   slag 'flerval'   rader: [{etikett?, text, alternativ: [2 eller fler], svar: alternativets index}]   ett kryss per rad
+   *                    bland radens egna alternativ, som NP:s "kryssa för den förklaring som passar bäst" (2018 A3).
+   *                    Rättas som kolumn-krysset. (Joachims beslut 2026-11-25: byggd i Samhälles kopia av motorn,
+   *                    infälls i Fysiks kanoniska motor senare.)
+   *   slag 'urval'     alternativ: [...], svar: [de rätta alternativens index], hogst?   "kryssa i de fyra korrekta
+   *                    alternativen" (2016 A10): en rad per alternativ med en kryssruta, valfritt många kryss. Rätta: ✓ eller
+   *                    ✗ vid varje markerat alternativ och antal rätt av de rätta; fler kryss än hogst är ogiltigt, som på NP.
+   *   slag 'matchning' alternativ: [begreppen], rader: [{etikett?, text, svar: begreppets index, exempel?}]   "para ihop
+   *                    förklaringarna med det begrepp som passar bäst" (2018 A6): begreppen står före gruppen (som lucktextens,
+   *                    valda tonas) och varje förklaring har en lista att välja begreppet ur. En exempelrad står med sitt
+   *                    begrepp ifyllt och räknas inte. Samma begrepp vid två förklaringar är fel på båda (två bokstäver vid
+   *                    ett begrepp på provet). (urvalet, matchningen och kolumn-kryss med fler än tre kolumner: Joachims
+   *                    beslut 2026-11-25, tema IV; byggda i Samhälles kopia av motorn, infälls i Fysik senare.)
+   *   slag 'oppen'     skrivmodell?: [{rubrik, vad?, punkter: [{text, under?: [...]}]}], prompt, platshallare, hjalp?, ettFalt?
+   *                    Svaret står över hela uppslaget (Joachims order 2026-11-29): två skrivfält, ett per sida, som
+   *                    tillsammans är ett svar. Vänsterfältet under "Ditt svar", högerfältet med markören "forts." och
+   *                    knappen och hjälpen under sig; båda fyller sin sida. "Kopiera till AI-återkoppling" fogar ihop
+   *                    fälten (är högerfältet tomt bara vänster). Utan uppslag (mobilen) ett fält, som förut. ettFalt:
+   *                    true ger ett fält också på uppslaget – en uppgift vars svar börjar på en högersida (texten längre än
+   *                    en sida). (Byggt i Samhälles kopia av motorn, en ändring i uppgiftskomponenten.)
+   *   slag 'citat'     rubrik?, rader: [stycken], kalla?   en citerad ingång (ett påstående, en nyhetsnotis, en källtext), där
+   *                    den står i uppgiften. Ett stycke som är en lista ([punkter]) blir en punktlista i citatet. Rubriken
+   *                    ("Text 1", "Källa 3") står med det första stycket och källraden med det sista. Ett citat som är högre
+   *                    än sidan delas mellan styckena, minst två på varje sida; ett som ryms står helt på en sida.
+   *   slag 'tabell'    rubrik?, text?: [stycken], rubriker?: [kolumnernas namn], rader: [[celler]], kalla?   en tabell som
+   *                    hör till uppgiften (statistiken, källan), där den står i uppgiften: rubriken, texten före, tabellen
+   *                    och källraden är en enhet som aldrig delas, som uppgiftens bild.
+   *                    (citatets rubrik och listor, delningen och tabellen: Joachims beslut 2026-11-25, Media; byggda i
+   *                    Samhälles kopia av motorn, infälls i Fysiks kanoniska motor senare.) I citatet och tabellen blir ett
+   *                    understreck aldrig ett index (friends_n_trapport_2013 står rakt, se kallText).
+   *   slag 'bild'      bild: {fil, bredd, hojd, beskrivning, kalla}   uppgiftens bild (kartan, diagrammet), där den står i
+   *                    uppgiften – ingen figur: följer inte figurens uppslagsregel, och en bok med till får ha den
+   *                    (arbetsorder 2026-11-24). Måtten i data: höjden är känd innan bilden laddats, så brytningen blir
+   *                    densamma i kontrolläget och för eleven. Högst 45 % av sidhöjden, som fotona.
+   * De slutna delas i en post per rad (normalisera) och hålls ihop som en grupp, som en punktlista: hela på en sida om de
+   * ryms, annars delade mellan raderna med minst två rader på varje sida; Rätta följer den sista. Lucktextens begrepp
+   * står före gruppen. Eleven ser rätt eller fel per rad och antalet rätt – aldrig facit (det står i data, eftersom rättningen sker här).
+   * Svaren sparas per elev (ctx.spara), rättningen inte. Den öppna har skrivmodellen och en svarsruta: knappen kopierar
+   * prompten med elevens svar i stället för platshållaren. Id:t är nyckeln för elevens svar – byt det aldrig. */
+  const normSvar = s => String(s == null ? '' : s).normalize('NFC').toLowerCase().replace(/[.,!?;:"”“'’()]/g, ' ').replace(/\s+/g, ' ').trim();
+  const UPG_SLUTNA = ['kryss', 'lucktext', 'flerval', 'urval', 'matchning'];   // de som rättas: en grupp med rader och Rätta
+  const uppgiftRattning = {
+    // en rad: 'ratt' | 'fel' | 'tomt' (lucktexten: stora och små bokstäver, mellanslag och skiljetecken spelar ingen roll)
+    // (urvalet: ett markerat alternativ är 'ratt' eller 'fel', ett omarkerat har ingen markering, null)
+    rad: (d, svar) => d.slag === 'urval' ? (svar === true ? (d.ratt ? 'ratt' : 'fel') : null)
+      : d.slag === 'kryss' || d.slag === 'flerval' || d.slag === 'matchning' ? (Number.isInteger(svar) ? (svar === d.svar ? 'ratt' : 'fel') : 'tomt')
+      : !normSvar(svar) ? 'tomt' : [].concat(d.svar).some(x => normSvar(x) === normSvar(svar)) ? 'ratt' : 'fel',
+    // en uppgift: status per rad, antalet rätt, och om kryssen är ogiltiga (som på NP: alla kryss i samma kolumn, eller i
+    // urvalet fler kryss än uppgiften tillåter: ogiltig 'kolumn' eller 'antal')
+    uppgift(rader, svar, ogiltigSammaKolumn) {
+      const status = rader.map((d, k) => uppgiftRattning.rad(d, svar[k]));
+      if (rader[0] && rader[0].slag === 'urval') {
+        // urvalet (2026-11-25, tema IV 2016 A10): antal rätt av de rätta alternativen; fler kryss än hogst är ogiltigt
+        const hogst = rader[0].uppgift && rader[0].uppgift.hogst, kryss = svar.filter(x => x === true).length;
+        return { status, ratt: status.filter(s => s === 'ratt').length, tomma: 0, antal: rader.filter(d => d.ratt).length,
+          ogiltig: Number.isInteger(hogst) && kryss > hogst ? 'antal' : false, hogst };
+      }
+      // matchningen (2026-11-25, tema IV 2018 A6): samma begrepp vid två förklaringar är som två bokstäver vid ett begrepp
+      // på provet – ogiltigt, alltså fel på båda
+      if (rader[0] && rader[0].slag === 'matchning') svar.forEach((v, k) => {
+        if (Number.isInteger(v) && svar.filter(x => x === v).length > 1) status[k] = 'fel';
+      });
+      // luckor i valfri ordning (lucktextens olika, 2026-11-25: "fängelse eller dagsböter"): samma begrepp två gånger
+      // räknas rätt bara första gången. Begreppet är det i begreppsrutan som svaret är eller börjar med (som tonandet).
+      const ord = ((rader[0] && rader[0].uppgift && rader[0].uppgift.ordbank) || []).map(normSvar), sedda = new Set();
+      rader.forEach((d, k) => {
+        if (!d.olika || status[k] !== 'ratt') return;
+        const s = normSvar(svar[k]), n = `${d.olika}|${ord.find(o => s === o || s.startsWith(o)) || s}`;
+        if (sedda.has(n)) status[k] = 'fel'; else sedda.add(n);
+      });
+      const givna = svar.filter(Number.isInteger);
+      return { status, ratt: status.filter(s => s === 'ratt').length, tomma: status.filter(s => s === 'tomt').length, antal: rader.length,
+        ogiltig: !!ogiltigSammaKolumn && givna.length > 1 && givna.every(v => v === givna[0]) ? 'kolumn' : false };
+    },
+    text: (prompt, platshallare, svar) => String(svar || '').trim() ? prompt.replace(platshallare, () => String(svar).trim()) : prompt
+  };
+  const UPG_MARK = { ratt: ['✓', 'Rätt'], fel: ['✗', 'Fel'], tomt: ['–', 'Inget svar'] };
+  const ANTAL_ORD = [null, 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio'];
+  const upgMarkering = () => {
+    const el = h('span', { class: 'upg-markering' });
+    el.satt = s => { el.className = 'upg-markering' + (s ? ' ' + s : ''); el.textContent = s ? UPG_MARK[s][0] : '';
+      if (s) el.setAttribute('aria-label', UPG_MARK[s][1]); else el.removeAttribute('aria-label'); };
+    return el;
+  };
+  const upgAndrad = g => { if (g.ordbank) g.ordbank(); if (g.nollstall) g.nollstall(); };
+  // en rad: kolumn-kryssets knappar, en per kolumn (ett klick till på samma tar bort krysset), eller lucktextens fält
+  blocktyper.uppgiftsrad = (d, ctx) => {
+    const g = d.grupp, mark = upgMarkering();
+    if (d.slag === 'kryss' && d.staplad) {
+      // staplad kryssruta (Joachim 2026-11-26, Samhälles kopia): ett block med långa kolumnnamn (staplad: true) har
+      // kolumnerna under påståendet, en per rad med en ruta framför, som flervalets alternativ; en markerad ruta har ett
+      // kryss. Ett kryss per rad (ett klick till på samma tar bort det), rättat som kolumn-krysset.
+      let val = ctx.hamta('svar', null);
+      const knappar = d.kolumner.map((namn, i) => h('button', { type: 'button', class: 'upg-alt', 'aria-pressed': String(val === i) },
+        h('span', { class: 'upg-alt-ruta', 'aria-hidden': 'true' }), h('span', { html: inline(namn) })));
+      const visa = () => knappar.forEach((x, j) => x.setAttribute('aria-pressed', String(val === j)));
+      knappar.forEach((k, i) => k.addEventListener('click', () => { val = val === i ? null : i; visa(); ctx.spara('svar', val); mark.satt(null); upgAndrad(g); }));
+      g.rader[d.nr - 1] = { d, svar: () => val, markera: mark.satt, rensa: () => { val = null; visa(); ctx.spara('svar', null); mark.satt(null); } };
+      return h('div', { class: 'upg-flerval upg-staplad' + (d.sista ? ' upg-sista' : ''), role: 'group', 'aria-label': renText(`${d.etikett || d.nr + '.'} ${d.text}`) },
+        h('p', { class: 'upg-flerval-fraga' }, d.etikett && h('span', { class: 'upg-etikett' }, d.etikett), h('span', { class: 'upg-text', html: inline(d.text) }), mark),
+        h('div', { class: 'upg-alternativ' }, knappar));
+    }
+    if (d.slag === 'kryss') {
+      let val = ctx.hamta('svar', null);
+      const knappar = d.kolumner.map((namn, i) => h('button', { type: 'button', class: 'upg-knapp', 'aria-pressed': String(val === i) }, namn));
+      const visa = () => knappar.forEach((x, j) => x.setAttribute('aria-pressed', String(val === j)));
+      knappar.forEach((k, i) => k.addEventListener('click', () => { val = val === i ? null : i; visa(); ctx.spara('svar', val); mark.satt(null); upgAndrad(g); }));
+      g.rader[d.nr - 1] = { d, svar: () => val, markera: mark.satt, rensa: () => { val = null; visa(); ctx.spara('svar', null); mark.satt(null); } };
+      // (tre eller fler kolumner, 2026-11-25: knapparna står på en egen rad, och markeringen med dem – annars hamnar ✓ eller
+      // ✗ på en rad till efter Rätta, och raden blir högre än när sidan bröts)
+      const tre = d.kolumner.length > 2;
+      return h('div', { class: 'upg-rad' + (d.sista ? ' upg-sista' : ''), role: 'group', 'aria-label': renText(`${d.etikett || d.nr + '.'} ${d.text}`) },
+        d.etikett && h('span', { class: 'upg-etikett' }, d.etikett), h('span', { class: 'upg-text', html: inline(d.text) }),
+        h('span', { class: 'upg-val' + (tre ? ' upg-tre' : '') }, knappar, tre && mark), !tre && mark);
+    }
+    if (d.slag === 'flerval') {
+      // flervalet: begreppet och, under det, radens alternativ – ett kryss (ett klick till på samma tar bort det)
+      let val = ctx.hamta('svar', null);
+      const knappar = d.alternativ.map((alt, i) => h('button', { type: 'button', class: 'upg-alt', 'aria-pressed': String(val === i) },
+        h('span', { class: 'upg-alt-ruta', 'aria-hidden': 'true' }), h('span', { html: inline(alt) })));
+      const visa = () => knappar.forEach((x, j) => x.setAttribute('aria-pressed', String(val === j)));
+      knappar.forEach((k, i) => k.addEventListener('click', () => { val = val === i ? null : i; visa(); ctx.spara('svar', val); mark.satt(null); upgAndrad(g); }));
+      g.rader[d.nr - 1] = { d, svar: () => val, markera: mark.satt, rensa: () => { val = null; visa(); ctx.spara('svar', null); mark.satt(null); } };
+      return h('div', { class: 'upg-flerval' + (d.sista ? ' upg-sista' : ''), role: 'group', 'aria-label': renText(`${d.etikett || d.nr + '.'} ${d.text}`) },
+        h('p', { class: 'upg-flerval-fraga' }, d.etikett && h('span', { class: 'upg-etikett' }, d.etikett), h('span', { class: 'upg-text', html: inline(d.text) }), mark),
+        h('div', { class: 'upg-alternativ' }, knappar));
+    }
+    if (d.slag === 'urval') {
+      // urvalet: ett alternativ med en kryssruta – markerat eller inte (ett klick till tar bort krysset)
+      let val = ctx.hamta('svar', null) === true;
+      const knapp = h('button', { type: 'button', class: 'upg-alt', 'aria-pressed': String(val) },
+        h('span', { class: 'upg-alt-ruta', 'aria-hidden': 'true' }), h('span', { html: inline(d.text) }));
+      knapp.addEventListener('click', () => { val = !val; knapp.setAttribute('aria-pressed', String(val)); ctx.spara('svar', val || null); mark.satt(null); upgAndrad(g); });
+      g.rader[d.nr - 1] = { d, svar: () => val, markera: mark.satt, rensa: () => { val = false; knapp.setAttribute('aria-pressed', 'false'); ctx.spara('svar', null); mark.satt(null); } };
+      return h('div', { class: 'upg-urval' + (d.sista ? ' upg-sista' : '') }, knapp, mark);
+    }
+    if (d.slag === 'matchning') {
+      // matchningen: förklaringen och en lista att välja begreppet ur (begreppen i uppgiftens ordning, utan exemplens)
+      let val = ctx.hamta('svar', null);
+      const fasta = d.uppgift.rader.filter(r => r.exempel).map(r => r.svar);
+      const lista = h('select', { class: 'upg-valj', 'aria-label': `Begrepp till ${d.etikett || d.nr}` },
+        h('option', { value: '' }, 'Välj begrepp'),
+        d.uppgift.alternativ.map((alt, i) => fasta.includes(i) ? null : h('option', { value: String(i) }, alt)));
+      lista.value = Number.isInteger(val) ? String(val) : '';
+      lista.addEventListener('change', () => { val = lista.value === '' ? null : +lista.value; ctx.spara('svar', val); mark.satt(null); upgAndrad(g); });
+      g.rader[d.nr - 1] = { d, svar: () => val, ord: () => Number.isInteger(val) ? d.uppgift.alternativ[val] : '', markera: mark.satt,
+        rensa: () => { val = null; lista.value = ''; ctx.spara('svar', null); mark.satt(null); } };
+      return h('div', { class: 'upg-rad upg-match' + (d.sista ? ' upg-sista' : '') },
+        d.etikett && h('span', { class: 'upg-etikett' }, d.etikett), h('span', { class: 'upg-text', html: inline(d.text) }),
+        // (markeringen i samma enhet som listan: de bryts ihop, så att raden inte blir högre när Rätta sätter ✓ eller ✗)
+        h('span', { class: 'upg-val' }, lista, mark));
+    }
+    const falt = h('input', { type: 'text', class: 'upg-falt', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false', 'aria-label': `Lucka ${d.nr}` });
+    falt.value = ctx.hamta('svar', '') || '';
+    falt.addEventListener('input', () => { ctx.spara('svar', falt.value); mark.satt(null); upgAndrad(g); });
+    g.rader[d.nr - 1] = { d, svar: () => falt.value, markera: mark.satt, rensa: () => { falt.value = ''; ctx.spara('svar', ''); mark.satt(null); } };
+    // mellanslag runt luckan som i källan ("ett ______."), men inte före ett skiljetecken
+    return h('p', { class: 'upg-lucka' }, h('span', { class: 'upg-nr' }, d.nr + '.'), ' ', d.fore && h('span', { html: inline(d.fore) }), d.fore && ' ', falt,
+      d.efter && !/^[.,!?;:]/.test(d.efter) && ' ', d.efter && h('span', { html: inline(d.efter) }), ' ', mark);
+  };
+  // lucktextens begrepp: ett begrepp som redan står i en lucka tonas
+  // (matchningen, 2026-11-25: begreppen som valts i listorna tonas, och exemplens begrepp är alltid tonade – fasta)
+  blocktyper.uppgiftsord = (d, ctx) => {
+    const g = d.grupp, ord = d.ord.map(o => h('span', { class: 'upg-ord' }, o)), fasta = (d.fasta || []).map(normSvar);
+    g.ordbank = () => {
+      const givna = g.rader.filter(Boolean).map(r => normSvar(r.ord ? r.ord() : r.svar())).filter(Boolean).concat(fasta);
+      ord.forEach((el, i) => { const o = normSvar(d.ord[i]); el.classList.toggle('anvant', givna.some(x => x === o || x.startsWith(o))); });
+    };
+    ctx.vidVisning(g.ordbank);
+    return h('aside', { class: 'b-ruta upg-ordbank' }, h('h4', null, 'Begrepp'), h('div', { class: 'upg-orden' }, ord));
+  };
+  // matchningens exempelrad (exempel: true): förklaringen och begreppet ifyllt, som på provet – ingen lista, räknas inte
+  blocktyper.uppgiftsexempel = d => h('div', { class: 'upg-rad upg-match upg-exempelrad' },
+    d.etikett && h('span', { class: 'upg-etikett' }, d.etikett), h('span', { class: 'upg-text', html: inline(d.text) }),
+    h('span', { class: 'upg-val' }, h('span', { class: 'upg-exempel-svar' }, d.uppgift.alternativ[d.svar])));
+  // ett blocks text i kolumn-krysset (delar[].text): står med blockets rader
+  blocktyper.uppgiftsdel = d => h('div', { class: 'upg-del' }, d.text.map(t => h('p', { html: inline(t) })));
+  // Uppgiftens källtexter, tabeller och källrader (2026-11-25): som löptexten, men ett understreck står kvar (en webbadress)
+  const kallText = s => inline(s, true, false);
+  const stimRubrik = t => t && h('p', { class: 'upg-stim-rubrik', html: kallText(t) });
+  // en citerad ingång (slag 'citat'), med källan under. Ett citat med flera stycken är en post per stycke (forsta/sista:
+  // rubriken med det första, källan med det sista); delarna fortsätter samma ruta, med samma höjd som det hela (bok.css).
+  blocktyper.uppgiftscitat = d => {
+    const ruta = h('blockquote', { class: 'upg-citat' + (d.forsta === false ? ' uc-fortsatt' : '') + (d.sista === false ? ' uc-mer' : '') },
+      d.rader.map(t => Array.isArray(t) ? h('ul', { class: 'b-punkter' }, t.map(x => h('li', { html: kallText(x) }))) : h('p', { html: kallText(t) })),
+      d.kalla && h('p', { class: 'upg-citat-kalla', html: kallText(d.kalla) }));
+    return d.rubrik ? h('div', { class: 'upg-citat-ram' }, stimRubrik(d.rubrik), ruta) : ruta;
+  };
+  // uppgiftens tabell (slag 'tabell'): rubriken, texten före, tabellen och källraden – en enhet
+  blocktyper.uppgiftstabell = d => h('div', { class: 'upg-tabell' }, stimRubrik(d.rubrik),
+    [].concat(d.text || []).map(t => h('p', { class: 'upg-tabell-text', html: kallText(t) })),
+    h('div', { class: 'b-tabell' }, h('table', null,
+      d.rubriker && h('thead', null, h('tr', null, d.rubriker.map(r => h('th', { scope: 'col', html: symboler(kallText(r)) })))),
+      h('tbody', null, d.rader.map(rad => h('tr', null, rad.map((c, i) => h(i ? 'td' : 'th', { scope: i ? null : 'row', html: kallText(c) }))))))),
+    d.kalla && h('p', { class: 'upg-citat-kalla', html: kallText(d.kalla) }));
+  blocktyper.uppgiftsratta = d => {
+    const g = d.grupp, resultat = h('p', { class: 'upg-resultat', 'aria-live': 'polite' });
+    const ratta = h('button', { type: 'button', class: 'upg-ratta-knapp' }, 'Rätta'), om = h('button', { type: 'button', class: 'upg-om' }, 'Börja om');
+    ratta.addEventListener('click', () => {
+      const rader = g.rader.filter(Boolean), r = uppgiftRattning.uppgift(rader.map(x => x.d), rader.map(x => x.svar()), d.ogiltigSammaKolumn);
+      if (r.ogiltig) {
+        rader.forEach(x => x.markera(null));
+        resultat.textContent = r.ogiltig === 'antal' ? `Du har satt fler än ${ANTAL_ORD[r.hogst] || r.hogst} kryss. På provet räknas svaret då som ogiltigt.`
+          : 'Alla kryss står i samma kolumn. På provet räknas uppgiften då som ogiltig.';
+        return;
+      }
+      rader.forEach((x, k) => x.markera(r.status[k]));
+      resultat.textContent = `${r.ratt} av ${r.antal} rätt.` + (r.tomma ? ` ${r.tomma} utan svar.` : '');
+    });
+    om.addEventListener('click', () => { g.rader.filter(Boolean).forEach(x => x.rensa()); upgAndrad(g); });
+    g.nollstall = () => { resultat.textContent = ''; };
+    return h('div', { class: 'upg-ratta' }, ratta, om, resultat);
+  };
+  blocktyper.uppgiftsmodell = d => {
+    const lista = p => h('ul', { class: 'b-punkter' }, p.map(x => h('li', null, h('span', { html: inline(x.text) }), x.under && x.under.length && lista(x.under.map(text => ({ text }))))));
+    return h('aside', { class: 'b-ruta upg-skrivmodell' }, h('h4', null, 'Skrivmodell'),
+      d.delar.map(del => [h('p', { class: 'upg-modell-del' }, h('strong', null, del.rubrik), del.vad ? ` (${del.vad})` : ''), lista(del.punkter)]));
+  };
+  // En bild i texten (Joachim 2026-12-05, Samhälles motorkopia): en bildfil (webp, svg …) med bildtext, ingen ritlogik –
+  // {typ: 'bild', fil, bredd, hojd, beskrivning, bildtext?}. Figurens regler: står på samma sida och samma uppslag som
+  // blocket före (MED_STYCKET, MED_UPPSLAG), delas aldrig och tar högst 45 % av sidhöjden; bredden räknas ur sidhöjden
+  // och måtten, så att höjden är känd utan att bilden laddats (som uppgiftens bild). beskrivning är bildens alt-text.
+  // guide (Joachim 2026-12-05, beslut 1): punkterna "👁 Titta efter", överst i blocket direkt ovanför bilden, med
+  // bildguidens utseende (b-ruta-bildguide). Bara Enkel-nivåns data har guide; guiden och bilden är ett block, så de
+  // följer stycket före med figurens regler.
+  blocktyper.bild = d => h('figure', { class: 'b-figur b-bild', style: `--kvot: ${(d.bredd / d.hojd).toFixed(4)}` },
+    d.guide && d.guide.length && h('aside', { class: 'b-ruta b-ruta-bildguide b-bild-guide' },
+      h('h4', { html: symboler(inline('👁 Titta efter')) }), lista(d.guide)),
+    h('img', { src: d.fil, width: d.bredd, height: d.hojd, alt: d.beskrivning || '', decoding: 'async',
+      onerror: () => anmal(`bilden ”${d.fil}” finns inte`) }),
+    d.bildtext && h('figcaption', { html: inline(d.bildtext) }));
+  // uppgiftens bild (slag 'bild'): bredden räknas ur sidhöjden och måtten, så att höjden är känd utan att bilden laddats
+  blocktyper.uppgiftsbild = d => h('figure', { class: 'upg-bild', style: `--kvot: ${(d.bild.bredd / d.bild.hojd).toFixed(4)}` },
+    h('img', { src: d.bild.fil, width: d.bild.bredd, height: d.bild.hojd, alt: d.bild.beskrivning, decoding: 'async',
+      onerror: () => anmal(`uppgiftens bild ”${d.bild.fil}” finns inte`) }),
+    d.bild.kalla && h('figcaption', { class: 'upg-bild-kalla', html: inline(d.bild.kalla) }));
+  // Hela svaret ur de två fälten (svaret över uppslaget): vänster, och höger på raden efter om det inte är tomt
+  const helaSvaret = f => {
+    const v1 = f[1] ? f[1].value : '', v2 = f[2] ? f[2].value : '';
+    if (!v2.trim()) return v1;
+    return v1.trim() ? v1.replace(/\s+$/, '') + '\n' + v2.replace(/^\s+/, '') : v2;
+  };
+  // AI-återkopplingen: mallen med elevens svar i platshållarens ställe, kopierad till urklippet (med en reserv där
+  // urklippet inte går att nå). Svarar true om det gick. Samma funktion för den öppna uppgiftens knapp och – PILOT
+  // (Joachim 2026-12-04, bara Samhälles motorkopia) – elevbokens "✦ AI-hjälp" (Bok.kopieraTillAI, js/elevbok-bok.js).
+  async function kopieraTillAI(prompt, platshallare, svar) {
+    const text = uppgiftRattning.text(prompt, platshallare, svar);
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }); t.value = text; document.body.append(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    return ok;
+  }
+  blocktyper.uppgiftssvar = (d, ctx) => {
+    const del = d.svarsdel || 0;
+    const fid = 'upg-svar-' + ctx.blockId, svar = h('textarea', { class: 'upg-svar', id: fid, rows: '7', spellcheck: 'true' });
+    svar.value = ctx.hamta('svar', '') || '';
+    svar.addEventListener('input', () => ctx.spara('svar', svar.value));
+    if (d.falt) d.falt[del] = svar;
+    // vänsterfältet (svaret över uppslaget): rubriken och fältet
+    if (del === 1) return h('div', { class: 'upg-ai upg-svardel upg-svardel-1' }, h('label', { class: 'upg-ai-etikett', for: fid }, 'Ditt svar'), svar);
+    const kvitto = h('span', { class: 'upg-kopierat', 'aria-live': 'polite' }), knapp = h('button', { type: 'button', class: 'upg-kopiera' }, 'Kopiera till AI-återkoppling');
+    knapp.addEventListener('click', async () => {
+      const ok = await kopieraTillAI(d.prompt, d.platshallare, del === 2 ? helaSvaret(d.falt) : svar.value);
+      kvitto.textContent = ok ? 'Kopierat ✓' : 'Det gick inte att kopiera.'; kvitto.classList.toggle('fel', !ok);
+      setTimeout(() => { kvitto.textContent = ''; }, 2500);
+    });
+    // högerfältet (svaret över uppslaget): markören, fältet, och knappen och hjälpen under (utan uppslag bara knappen och hjälpen)
+    if (del === 2) {
+      svar.setAttribute('aria-label', 'Ditt svar, fortsättning');
+      return h('div', { class: 'upg-ai upg-svardel upg-svardel-2' }, h('label', { class: 'upg-forts', for: fid, 'aria-hidden': 'true' }, 'forts.'), svar,
+        h('div', { class: 'upg-ai-rad' }, knapp, kvitto), d.hjalp && h('p', { class: 'upg-ai-hjalp', html: inline(d.hjalp) }));
+    }
+    return h('div', { class: 'upg-ai' }, h('label', { class: 'upg-ai-etikett', for: fid }, 'Ditt svar'), svar,
+      h('div', { class: 'upg-ai-rad' }, knapp, kvitto), d.hjalp && h('p', { class: 'upg-ai-hjalp', html: inline(d.hjalp) }));
+  };
 
   // Ett blocks element byggs en gång per bok och flyttas sedan mellan sidorna när de bryts om (nytt sidmått), så det
   // som eleven gör i ett block ligger kvar; hamta/spara behåller det också mellan lektionerna.
@@ -263,22 +672,152 @@
    *           rubrik, sidor i följd med samma titel (en tät sida som delats för hand) slås ihop, och {typ: 'rubrik'}
    *           inne på en sida är en underrubrik. Blockens id blir desamma som förut (det eleven sparat i ett block). */
 
-  const nivaFil = (t, id) => `innehall/${t ? t + '/' : ''}${id}.js`;
+  const nivaFil = (t, id) => ddFor(t) ? ddFor(t).fil : `innehall/${t ? t + '/' : ''}${id}.js`;
   const RUBRIKER = ['avsnittsstart', 'rubrik', 'underrubrik'];      // står aldrig sist på en sida
-  const MED_STYCKET = ['figur', 'formel', 'exempel'];               // står på samma sida som stycket före
+  const MED_STYCKET = ['figur', 'bild', 'formel', 'exempel'];       // står på samma sida som stycket före (bild: 2026-12-05)
+  // En rad i ett EXEMPEL som hör ihop med raden före och inte får börja en ny sida när ett exempel som ryms delas
+  // (40 %-regeln, arbetsorder 13): raden Svar, och ett mellanled – en rad i samma stycke (utan tom rad före) som är en
+  // uträkning (börjar inte med versal, eller börjar som "x = …") eller som följer en rad som slutar med kolon.
+  const RAKNING = /^(?!\p{Lu})|^\S{1,15} [=≈<>≤≥]/u;
+  const bundenRad = (p, fore) => !!p.b.svar || (!p.b.ny && (/:\s*$/.test(fore.b.text) || RAKNING.test(p.b.text)));
+  const MED_UPPSLAG = ['figur', 'bild', 'formel'];                  // uppslagsregeln: på samma uppslag som stycket (order 8, 11; bild 2026-12-05)
+  // En övning (arbetsorder 2026-11-23) får delas före post k i sin grupp bara före en rad, och bara med minst två rader
+  // före och två efter: Rätta följer den sista raden och räknas inte som en rad.
+  // (kolumn-kryss med block: före ett blocks text får den också delas, men aldrig mellan texten och blockets första rad)
+  // (flervalet, 2026-11-25: en rad är en hel delfråga med sina alternativ, så det räcker med en rad på varje sida)
+  const upgMinst = p => p.b.slag === 'flerval' ? 1 : 2;
+  const upgDelbar = (rader, k) => (rader[k].b.rad ? !(rader[k - 1] && rader[k - 1].typ === 'uppgiftsdel') : rader[k].typ === 'uppgiftsdel') &&
+    rader.slice(0, k).filter(p => p.b.rad).length >= upgMinst(rader[k]) && rader.slice(k).filter(p => p.b.rad).length >= upgMinst(rader[k]);
   const INNEHALL = { id: 'innehall', titel: 'Innehåll', nummer: null };
 
   function normalisera(id, data, fil) {
     if (!data || !Array.isArray(data.avsnitt)) throw new Error(`${fil}: Bok.niva('${id}', {avsnitt: [...]}) saknar avsnitt`);
     let n = 0;
+    // En bok från ett annat delkapitel (fil: '../rorelse_och_kraft/innehall/…', t.ex. djupdykningen om Galileo på IV,
+    // 2026-11-11): ett fotos adress (bildpilar: bild) är skriven från bokens egen avsnittssida och räknas om därifrån.
+    const bas = /^\.\.\//.test(fil || '') && fil.includes('innehall/') ? fil.slice(0, fil.indexOf('innehall/')) : '';
+    const omBild = b => bas && b && b.typ === 'figur' && typeof b.bild === 'string' && !/^([a-z]+:|\/|\.\.\/)/i.test(b.bild)
+      ? Object.assign({}, b, { bild: bas + b.bild }) : b;
     data.avsnitt.forEach((a, i) => {
       if (!a.id) a.id = 'avsnitt-' + (i + 1);
+      if (bas && Array.isArray(a.block)) a.block = a.block.map(omBild);
+      if (bas && Array.isArray(a.sidor)) a.sidor.forEach(s => { if (Array.isArray(s.block)) s.block = s.block.map(omBild); });
       a.nummer = a.numrerad === false ? null : ++n;
       const post = (b, pid) => ({ typ: b.typ, b, id: b.id || pid, avsnitt: a, fot: b.typ === 'lank' });
       const poster = a.nummer ? [{ typ: 'avsnittsstart', id: a.id + '-start', avsnitt: a }] : [];
       // Blockens id i strömformatet: avsnitt-id-b<n>. Rubrikernas adresser är avsnitt-id-<n> (byggBok), och en
       // läsplats slås upp bland adresserna först – utan b skulle block 7 vara samma namn som rubrik 7.
-      if (Array.isArray(a.block)) a.block.forEach((b, j) => poster.push(post(b, `${a.id}-b${j + 1}`)));
+      // Provkrok för grindens negativa prov (bara med ?kontroll&prova=vidare-fel, arbetsorder 13): den första länken i
+      // rutan "Vill du gå vidare?" får ett avsnitt som inte finns
+      if (provaVidare && Array.isArray(a.block)) a.block = a.block.map(b => b.typ === 'vidare' && b.lankar.length
+        ? Object.assign({}, b, { lankar: [Object.assign({}, b.lankar[0], { ankare: 'finns-inte' }), ...b.lankar.slice(1)] }) : b);
+      // (?kontroll&prova=textlank-fel, 2026-11-11: en länk i löptexten går till en bok som inte finns på avsnittssidan)
+      if (provaTextlank && Array.isArray(a.block)) a.block = a.block.map(b => b.typ === 'text' && new RegExp(BOKLANK_INLINE.source).test(b.text)
+        ? Object.assign({}, b, { text: b.text.replace(BOKLANK_INLINE, '[$1](#djupdykning-finns-inte)') }) : b);
+      if (Array.isArray(a.block)) a.block.forEach((b, j) => {
+        // EXEMPEL ({typ: 'exempel', rubrik, stycken: [[rad, …], …]}) och PROVA ({typ: 'prova', rader}): en post per rad
+        // (blocktyper.rutarad). Raderna hålls ihop i brytningen (enheter, paginera).
+        const pid = b.id || `${a.id}-b${j + 1}`;
+        if ((b.typ === 'exempel' && Array.isArray(b.stycken)) || b.typ === 'prova') {
+          const rader = b.typ === 'prova' ? b.rader.map(text => ({ text, ny: false }))
+            : b.stycken.flatMap((st, si) => st.map((text, ri) => ({ text, ny: si > 0 && ri === 0 })));
+          const ruta = { id: pid, slag: b.typ, antal: rader.length };
+          rader.forEach((r, k) => poster.push(Object.assign(post({ typ: 'rutarad', slag: b.typ, ruta: pid, rad: k + 1, rubrik: b.rubrik,
+            text: r.text, ny: r.ny, forsta: k === 0, sista: k === rader.length - 1, svar: b.typ === 'exempel' && /^Svar:/.test(r.text) }, `${pid}-r${k + 1}`), { ruta })));
+        } else if (b.typ === 'uppgift' && UPG_SLUTNA.includes(b.slag) &&
+          (b.slag === 'kryss' && Array.isArray(b.delar) ? b.delar.length : b.slag === 'urval' ? Array.isArray(b.alternativ) && b.alternativ.length
+            : Array.isArray(b.rader) && b.rader.length)) {
+          // En övning (arbetsorder 2026-11-23): en post per rad och Rätta, hållna ihop som en grupp (slag 'uppgift', som en
+          // punktlista: se paginera och regelkoll). Lucktextens begrepp står före gruppen, en egen post (som en ruta): på
+          // datorn på samma uppslag som meningarna, på mobilen ibland sidan före. Den första raden behåller blockets id,
+          // de andra heter …-r2, …-r3 (eller radens eget id), och elevens svar sparas på dem.
+          // (kolumn-kryss med flera block, delar: varje blocks text är en egen post i gruppen, …-text1, …-text2; den står
+          // med blockets rader och aldrig sist på en sida, se upgDelbar. Raderna numreras genom alla block.)
+          // (urvalet, 2026-11-25: en rad per alternativ. Matchningen: begreppen före gruppen, som lucktextens, och en rad per
+          // förklaring; en exempelrad (exempel: true) står bland raderna med sitt svar ifyllt och räknas inte.)
+          const grupp = { rader: [] }, delar = [];
+          if (b.slag === 'lucktext' || b.slag === 'matchning') poster.push(post({ typ: 'uppgiftsord', ord: (b.slag === 'lucktext' ? b.ordbank : b.alternativ) || [],
+            fasta: b.slag === 'matchning' ? b.rader.filter(r => r.exempel).map(r => b.alternativ[r.svar]) : [], grupp, uppgift: b }, `${pid}-begrepp`));
+          const block = b.slag === 'kryss' && Array.isArray(b.delar) ? b.delar
+            : b.slag === 'urval' ? [{ rader: b.alternativ.map((text, i) => ({ text, ratt: (b.svar || []).includes(i) })) }] : [{ kolumner: b.kolumner, staplad: b.staplad, rader: b.rader }];
+          const alla = block.reduce((n, del) => n + (del.rader || []).filter(r => !r.exempel).length, 0);
+          let nr = 0, texter = 0, exempel = 0;
+          block.forEach(del => {
+            if (del.text && [].concat(del.text).length) delar.push({ typ: 'uppgiftsdel', text: [].concat(del.text), n: ++texter });
+            (del.rader || []).forEach(r => {
+              if (r.exempel) { delar.push(Object.assign({}, r, { typ: 'uppgiftsexempel', n: ++exempel })); return; }
+              nr++; delar.push(Object.assign({}, r, { typ: 'uppgiftsrad', nr, rad: true, kolumner: del.kolumner, sista: nr === alla },
+                del.staplad === true ? { staplad: true } : {}));   // (staplad kryssruta, 2026-11-26: per block)
+            });
+          });
+          delar.push({ typ: 'uppgiftsratta', ogiltigSammaKolumn: !!b.ogiltigSammaKolumn });
+          const ruta = { id: pid, slag: 'uppgift', antal: delar.length, uppgift: b };
+          delar.forEach((x, k) => poster.push(Object.assign(post(Object.assign(x, { slag: b.slag, grupp, uppgift: b }),
+            k === 0 ? pid : x.typ === 'uppgiftsrad' ? x.id || `${pid}-r${x.nr}` : x.typ === 'uppgiftsdel' ? `${pid}-text${x.n}`
+              : x.typ === 'uppgiftsexempel' ? `${pid}-exempel${x.n}` : `${pid}-ratta`), { ruta })));
+        } else if (b.typ === 'uppgift' && b.slag === 'citat' && Array.isArray(b.rader) && b.rader.length) {
+          // En citerad ingång (arbetsorder 2026-11-24): en post där den står i uppgiften. Med flera stycken (2026-11-25,
+          // Media): en post per stycke, hållna ihop som en grupp (slag 'citat') – helt på en sida om citatet ryms, annars
+          // delat mellan styckena med minst två på varje sida (paginera, som en punktlista som inte ryms; regelkoll).
+          // Rubriken står med det första stycket och källan med det sista. Det första behåller blockets id, de andra …-s2, …-s3.
+          const n = b.rader.length;
+          if (n < 2) poster.push(post({ typ: 'uppgiftscitat', rubrik: b.rubrik, rader: b.rader, kalla: b.kalla, uppgift: b }, pid));
+          else {
+            const ruta = { id: pid, slag: 'citat', antal: n };
+            b.rader.forEach((x, k) => poster.push(Object.assign(post({ typ: 'uppgiftscitat', rubrik: k ? null : b.rubrik, rader: [x],
+              kalla: k === n - 1 ? b.kalla : null, forsta: k === 0, sista: k === n - 1, uppgift: b }, k ? `${pid}-s${k + 1}` : pid), { ruta })));
+          }
+        } else if (b.typ === 'uppgift' && b.slag === 'tabell' && Array.isArray(b.rader) && b.rader.length) {
+          // Uppgiftens tabell (2026-11-25, Media): en post där den står i uppgiften – rubriken, texten, tabellen och
+          // källraden delas aldrig (som uppgiftens bild)
+          poster.push(post({ typ: 'uppgiftstabell', rubrik: b.rubrik, text: b.text, rubriker: b.rubriker, rader: b.rader, kalla: b.kalla, uppgift: b }, pid));
+        } else if (b.typ === 'uppgift' && b.slag === 'bild' && b.bild) {
+          // Uppgiftens bild (arbetsorder 2026-11-24): en post där den står i uppgiften, som texten runt den
+          poster.push(post({ typ: 'uppgiftsbild', bild: b.bild, uppgift: b }, pid));
+        } else if (b.typ === 'uppgift' && b.slag === 'oppen') {
+          // En öppen uppgift: skrivmodellen och svarsrutan, två poster (blockets id är svarsrutans – elevens svar); båda
+          // hela block, som aldrig delas. Uppslaget (väg 3), till:
+          //   'uppslag' (Joachims layout 2026-11-25, standard för öppna uppgifter): uppgiftstexten börjar på en vänstersida
+          //     (avsnittets till), skrivmodellen flödar direkt efter – utan sidbrytning, så det står aldrig en tom sida
+          //     mellan text och modell – och hamnar på högersidan bredvid, och svarsrutan börjar på ny sida: efter
+          //     modellen på högersidan är det nästa uppslag; är texten längre än en sida och modellen hamnar på en
+          //     vänstersida står svarsrutan på högersidan bredvid den. Efter svarsrutan kan en utfyllnadssida bli kvar.
+          //   {skrivmodell, svar} ('vanster' eller 'hoger'): var och en börjar på ny sida, på den sidan av uppslaget.
+          const till = b.till === 'uppslag' ? { svar: true } : b.till || {};
+          const bryt = (x, n) => x && poster.push(post(Object.assign({ typ: 'sidbrytning' }, x === true ? {} : { till: x }), `${pid}-till-${n}`));
+          if (b.till === 'uppslag' && !a.till) a.till = 'vanster';
+          if (Array.isArray(b.skrivmodell) && b.skrivmodell.length) {
+            bryt(till.skrivmodell, 'modell');
+            poster.push(post({ typ: 'uppgiftsmodell', delar: b.skrivmodell, uppgift: b }, `${pid}-modell`));
+          }
+          bryt(till.svar, 'svar');
+          // Svaret över uppslaget (2026-11-29): två poster, vänsterfältet (blockets id – det eleven redan skrivit) och
+          // högerfältet med knappen (…-forts). Fälten är så höga (bok.css, efter sidans höjd) att de inte ryms på samma
+          // sida, så högerfältet står alltid på sidan efter; utan uppslag är högerfältet dolt och båda står ihop, som förut.
+          if (b.ettFalt) poster.push(post(Object.assign({}, b, { typ: 'uppgiftssvar', uppgift: b }), pid));
+          else {
+            const falt = {};
+            poster.push(post(Object.assign({}, b, { typ: 'uppgiftssvar', uppgift: b, svarsdel: 1, falt }), pid));
+            poster.push(post(Object.assign({}, b, { typ: 'uppgiftssvar', uppgift: b, svarsdel: 2, falt, id: `${b.id || pid}-forts` }), `${pid}-forts`));
+          }
+        } else if (b.typ === 'punkter' && Array.isArray(b.punkter) && b.punkter.length > 1) {
+          // En punktlista (arbetsorder 16, 2026-11-11): en post per punkt, hållna ihop som en grupp – listan står hel på
+          // en sida om den ryms, och delas bara mellan två punkter om den är högre än sidan (IV C: Sammanfattningens
+          // "Det viktigaste" ryms inte). Den första punkten behåller listans id (läsplatsen), de andra heter …-p2, …-p3.
+          // Marginalerna är desamma som i en hel lista (bok.css), så att höjden och brytningen inte ändras.
+          const ruta = { id: pid, slag: 'punkter', antal: b.punkter.length };
+          b.punkter.forEach((x, k) => poster.push(Object.assign(post({ typ: 'punktdel', punkt: x, forsta: k === 0,
+            sista: k === b.punkter.length - 1 }, k ? `${pid}-p${k + 1}` : pid), { ruta })));
+        } else if (b.typ === 'rader' && Array.isArray(b.rader) && b.rader.length > 1) {
+          // Rader i följd (arbetsorder 21, 2026-11-12): en post per rad, hållna ihop som en grupp – som ett exempel får
+          // de delas mellan raderna bara enligt 40 %-regeln (sidan före blir annars tunn), aldrig mitt i ett mellanled
+          // (bundenRad: en uträkning hör till raden före). V A Fördjupning: stycket om klacken och elefanten. Den första
+          // raden behåller blockets id (läsplatsen), de andra heter …-r2, …-r3. Marginalen bara under den sista (bok.css).
+          const ruta = { id: pid, slag: 'rader', antal: b.rader.length };
+          b.rader.forEach((x, k) => poster.push(Object.assign(post({ typ: 'raddel', text: x, ny: false, forsta: k === 0,
+            sista: k === b.rader.length - 1 }, k ? `${pid}-r${k + 1}` : pid), { ruta })));
+        } else poster.push(post(b, pid));
+      });
       else (a.sidor || []).forEach((s, si) => {
         if (s.titel && (!si || s.titel !== a.sidor[si - 1].titel)) poster.push(post({ typ: 'rubrik', text: s.titel }, `${a.id}-${si + 1}-0`));
         (s.block || []).forEach((b, bi) => poster.push(post(b.typ === 'rubrik' ? Object.assign({}, b, { typ: 'underrubrik' }) : b, `${a.id}-${si + 1}-${bi + 1}`)));
@@ -289,9 +828,9 @@
     return data;
   }
   const harInnehall = (id, t = textId) => { const d = nivadata[bokNyckel(t, id)]; return !!(d && d.avsnitt.length); };
-  const nivaNamn = id => (info.nivaer.find(n => n.id === id) || { namn: id }).namn;
+  const nivaNamn = id => (info.nivaer.concat(SLAG.map(s => s.niva)).find(n => n.id === id) || { namn: id }).namn;
   // Nivån som en text öppnas på: den valda om texten har den, annars standardnivån eller den första med innehåll.
-  const nivaFor = t => [nivaId, info.standardniva, ...info.nivaer.map(n => n.id)].find(x => x && harInnehall(x, t)) || null;
+  const nivaFor = t => [nivaId, info.standardniva, ...nivaerFor(t).map(n => n.id)].find(x => x && harInnehall(x, t)) || null;
 
   function byggBok(id, t = textId) {
     const nyck = bokNyckel(t, id);
@@ -323,7 +862,12 @@
       const u = { poster: [], brytFore: bryt, rubrik: poster[i].typ === 'rubrik', delVid: null };
       bryt = false;
       while (i < poster.length && RUBRIKER.includes(poster[i].typ)) u.poster.push(poster[i++]);
-      if (i < poster.length && iFlodet(poster[i]) && poster[i].typ !== 'upphov') {
+      if (i < poster.length && poster[i].ruta) {
+        // en EXEMPEL- eller PROVA-ruta: alla dess rader i en grupp (en grupp som är högre än sidan delas i paginera)
+        const r = poster[i].ruta;
+        u.ruta = r;
+        while (i < poster.length && poster[i].ruta === r) u.poster.push(poster[i++]);
+      } else if (i < poster.length && iFlodet(poster[i]) && poster[i].typ !== 'upphov') {
         const forsta = poster[i++];
         u.poster.push(forsta);
         if (forsta.typ === 'text' && i < poster.length && MED_STYCKET.includes(poster[i].typ)) {
@@ -340,7 +884,7 @@
   function satsNiva(id) {
     nivaId = id;
     aktuell = null; sidor = [];                  // bryts när boken visas (layout), efter sidmåttet
-    lager.spara(nyckel('niva'), id);
+    if (!ddFor(textId)) lager.spara(nyckel('niva'), id);   // en djupdykning ändrar inte elevens nivå
   }
 
   // Sidhuvudets text: avsnittets nummer och namn. Numret sätts i Garamond (span.nr), där 1 inte liknar ett I.
@@ -410,15 +954,15 @@
   const OMSLAG = { band: '#162040', koppar: '#ce8250', kopparLjus: '#f4be8e', kopparMork: '#040816', ljusbla: '#96c4ec', text: '#e8ecf2' };
   const OMSLAGET = { typ: 'omslag', nr: 0, ankare: 'omslag', poster: [] };
   let omslagNr = 0, matDuk = null;
-  const harOmslag = () => !!kapitel;
+  // (en stödbok har inget omslag: den hör inte till kapitlet)
+  const harOmslag = (t = textId) => !!kapitel && !(extraFor(t) && !extraFor(t).slag.omslag);
   const forstaSida = () => harOmslag() ? 0 : 1;
   const sida = n => n === 0 ? OMSLAGET : sidor[n - 1];
-  // En nivå utöver plattformens tre (Djupdykning) står på omslaget: "Rörelse – djupdykning"
-  const egenNiva = n => n && !NIVAER.some(x => x.id === n);
+  // En fristående bok: överraden efter slaget ("Djupdykning", "Nästa steg") och bokens titel som undertitel
   function omslagsdata(t = textId) {
-    const mall = (info.omslag && info.omslag.undertitel) || '{text}';
-    const niva = egenNiva(nivaId) ? ' – ' + nivaNamn(nivaId).toLowerCase() : '';
-    return { overrad: kapitel.overrad, titel: kapitel.titel, undertitel: mall.replace('{text}', textInfo(t).titel) + niva,
+    const mall = (info.omslag && info.omslag.undertitel) || '{text}', dd = ddFor(t);
+    return { overrad: dd ? dd.slag.overrad : kapitel.overrad, titel: kapitel.titel,
+      undertitel: dd ? (dd.boktitel || dd.titel) : mall.replace('{text}', textInfo(t).titel),
       illustration: kapitel.illustration, upphov: kapitel.upphov || info.upphov };
   }
   // Textens bredd i omslagets enheter, med filmens spärrning (tracking: lika mycket efter varje tecken utom det sista)
@@ -451,7 +995,7 @@
 
   function omslagElement() {
     const g = aktuell.g, d = omslagsdata();
-    const nyck = [geoNyckel(g), textId, nivaId, typsnittKlara, d.undertitel].join('|');
+    const nyck = [geoNyckel(g), textId, typsnittKlara, d.overrad, d.undertitel].join('|');
     if (OMSLAGET.el && OMSLAGET.nyckel === nyck) return OMSLAGET.el;
     const H = OMSLAG_H, W = Math.round(H * g.sb / g.sh), id = 'omslag' + (++omslagNr), o = OMSLAG;
     const r1 = v => Math.round(v * 10) / 10;
@@ -532,6 +1076,7 @@
     return { sb, sh, fs, uppslag: upp };
   }
   function sattStorlek(el, g) {
+    el.classList.toggle('g-uppslag', !!g.uppslag);     // (bok.css: det öppna svaret över uppslaget, 2026-11-29)
     el.style.setProperty('--sb', g.sb.toFixed(1) + 'px');
     el.style.setProperty('--sh', g.sh.toFixed(1) + 'px');
     el.style.setProperty('--fs', g.fs.toFixed(2) + 'px');
@@ -551,6 +1096,7 @@
     sattBildB(b.bildB);                            // bildfigurernas bredd för det här sidmåttet (bildMatt)
     if (b !== aktuell) {
       aktuell = b;
+      flytt++;            // en sparad brytning (ett annat sidmått) tas fram: dess sidor byggs om, blockens element flyttas dit
       sidor = b.sidor;
       tillbaka = null;
       byggRemsa();
@@ -583,8 +1129,9 @@
    * Sammanfattning (varje avsnitt) börjar på ny sida; en rubrik börjar ny sida om mindre än en tredjedel av sidan är
    * kvar (den mjuka idéregeln); {typ: 'sidbrytning'} ger ny sida. Textstorleken ändras aldrig för att få plats.
    * Blir en sida mitt i ett avsnitt tunn tar den sista gruppen från sidan före, om den ryms där (balansen).
-   * Alla block mäts i en spalt i ett enda layoutvarv; sedan packas grupperna med räkning, och varje sida provas en
-   * gång i en riktig sida (ryms den inte går den sista gruppen vidare). Brytningen sparas per sidmått. */
+   * Alla block mäts i en spalt i ett enda layoutvarv; sedan packas grupperna med räkning. Nära 40 %-gränsen avgör en
+   * riktig sida; i kontrolläget provas varje sida i en riktig sida (ryms den inte går den sista gruppen vidare), och den
+   * brytningen ska vara densamma som elevens. Brytningen sparas per sidmått. */
 
   /* Bildfigurens storlek i texten: högst BILD_ANDEL av sidhöjden tillsammans med bildtexten, högst spaltens bredd, i
    * bildens proportioner (bredd och hojd i data). Räknas ur data och sidmåttet – inte ur den laddade bilden – så att
@@ -611,7 +1158,7 @@
   function sattBildB(m) { if (m) m.forEach((b, e) => e.style.setProperty('--bild-b', b + 'px')); }
 
   const TUNN = 0.4;                                   // en sida som är mindre fylld än så är tunn
-  const NARA = 24;                                    // px: en sida så nära full provas i en riktig sida
+  const NARA = 24;                                    // px: så nära 40 %-gränsen avgör en riktig sida
   const geoNyckel = g => `${g.sb.toFixed(1)}x${g.sh.toFixed(1)}x${g.fs.toFixed(2)}`;
   function bryt(bok, g) {
     const k = geoNyckel(g);
@@ -621,7 +1168,58 @@
     return r;
   }
 
-  // strikt (kontrolläget): varje sida provas i en riktig sida, inte bara de nästan fulla
+  /* ---------- Vänster- och högersidor: efterpasset (väg 3, Joachims order 2026-11-24) ----------
+   * En sida kan behöva börja på en viss sida av uppslaget: ett avsnitt med till ('vanster' eller 'hoger') och
+   * {typ: 'sidbrytning', till} (övningskomponenten lägger dem mellan skrivmodell och svarsruta). Efterpasset körs när
+   * sidorna är färdigbrutna, bara i en bok som har till och bara när uppslag visas (paginera, sist). Det flyttar inget
+   * innehåll: hamnar en sida på fel sida av uppslaget läggs en utfyllnadssida före den, som bara bär "Fortsätter på
+   * nästa sida" och räknas till sidan före (avsnittet före i innehållsförteckningen). Och på en högersida där avsnittet
+   * fortsätter på nästa uppslag står samma rad längst ned. Sid-utjämningen (packningen, balansen, 40 %-regeln,
+   * exempelregeln, uppslagsregeln och grupperingen) är orörd: ett block med till står alltid efter en sidbrytning, och
+   * en sådan grupp flyttar utjämningen redan aldrig. Gränsen: en utfyllnadssida flyttar sidorna efter den ett steg, så
+   * en bok med till får inte ha figurer eller formler (uppslagsregeln) – strukturkoll stoppar det. */
+  const FORTSATTER = 'Fortsätter på nästa sida';
+  const harTill = bok => bok.harTill !== undefined ? bok.harTill
+    : (bok.harTill = bok.avsnitt.some(a => a.till) || bok.poster.some(p => p.typ === 'sidbrytning' && p.b && p.b.till));
+  // den sida av uppslaget som sidan s ska börja på: avsnittets till på dess första sida, annars sidbrytningen före sidan
+  const tillFor = (bok, s) => {
+    if (s.typ === 'innehall' || s.utfyllnad) return null;
+    if (s.forsta && s.avsnitt.till) return s.avsnitt.till;
+    const d = bok.delar.find(dd => dd.avsnitt === s.avsnitt), p0 = s.poster.find(iFlodet), fore = d && p0 && d.poster[d.poster.indexOf(p0) - 1];
+    return fore && fore.typ === 'sidbrytning' && fore.b && fore.b.till || null;
+  };
+  const tillagdPost = (typ, avsnitt, id) => ({ typ, b: { typ }, id, avsnitt, tillagd: true, vidVisning: [] });
+  function uppslagsstyrning(bok, sidor, postSida) {
+    // (provkrok för grindens negativa prov, bara med ?kontroll&prova=till-fel: den första utfyllnadssidan läggs inte in)
+    let hoppa = kontroll && /[?&]prova=till-fel(&|$)/.test(location.search);
+    for (let j = 1; j < sidor.length; j++) {
+      const s = sidor[j], till = tillFor(bok, s);
+      if (!till || (till === 'vanster') === ((j + 1) % 2 === 1)) continue;       // udda sidnummer: vänstersida
+      if (hoppa) { hoppa = false; continue; }
+      const P = sidor[j - 1], n = sidor.filter(x => x.utfyllnad && x.avsnitt === P.avsnitt).length + 1;
+      const post = tillagdPost('utfyllnad', P.avsnitt, `${P.avsnitt.id}-utfyllnad-${n}`);
+      sidor.splice(j, 0, { bok, avsnitt: P.avsnitt, poster: [post], enheter: [{ poster: [post] }], utfyllnad: true, sist: true });   // (sist: får vara kort)
+      j++;
+    }
+    // "Fortsätter på nästa sida" längst ned på en högersida, när avsnittet (uppgiften) fortsätter på nästa uppslag
+    sidor.forEach((s, j) => {
+      const n = sidor[j + 1];
+      if ((j + 1) % 2 || !n || s.utfyllnad || n.utfyllnad || s.typ === 'innehall' || n.avsnitt !== s.avsnitt) return;
+      s.poster = s.poster.concat(tillagdPost('fortsatter', s.avsnitt, `${s.avsnitt.id}-fortsatter-${j + 1}`));
+    });
+    // Sidnummer, sidan för varje post och adresserna räknas om: en utfyllnadssida har adressen från sidan före
+    postSida.clear();
+    sidor.forEach((x, j) => {
+      x.nr = j + 1;
+      x.poster.forEach(p => postSida.set(p, x));
+      if (x.utfyllnad) x.ankare = sidor[j - 1].ankare;
+    });
+  }
+  blocktyper.utfyllnad = () => h('p', { class: 'b-utfyllnad' }, FORTSATTER);
+  // (längst ned på sidan, i luften under texten: tar ingen höjd från sidan, se bok.css)
+  blocktyper.fortsatter = () => h('p', { class: 'b-fortsatter' }, FORTSATTER);
+
+  // strikt (kontrolläget): varje sida provas i en riktig sida
   function paginera(bok, g, strikt = kontroll) {
     const t0 = performance.now();
     flytt++;
@@ -629,29 +1227,40 @@
     sattStorlek(vard, g);
     document.body.append(vard);
     const pad = el => { const cs = getComputedStyle(el); return parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom); };
-    // Sidans plats för text, utan och med fot (länken till hjälpmedlen)
-    const lankProv = bok.poster.find(p => p.fot);
-    const skal = medFot => {
+    // Sidans plats för text, utan och med fot (länken till hjälpmedlen). Foten mäts med just den länkrad som står på
+    // sidan (2026-11-11): Sammanfattningens rad (Öva · Självskattning · Elevbok · Musikvideo) kan vara två rader hög,
+    // det sista numrerade avsnittets (Öva · Självskattning) en. Förut mättes alla fötter med bokens första rad.
+    const skal = fotPost => {
       const inne = h('div', { class: 'sidinnehall' });
-      const el = h('article', { class: 'sida' + (medFot ? ' har-fot' : '') },
+      const el = h('article', { class: 'sida' + (fotPost ? ' har-fot' : '') },
         h('header', { class: 'sidhuvud' }, h('span', { class: 'sh-namn' }, 'X'), h('span', { class: 'sh-folio' }, '1')), inne,
-        medFot && h('footer', { class: 'sidfot' }, postElement(lankProv, bok).cloneNode(true)));
+        fotPost && h('footer', { class: 'sidfot' }, postElement(fotPost, bok).cloneNode(true)));
       vard.append(el);
       return inne.clientHeight - pad(inne);
     };
-    const kap0 = skal(false), kapFot = lankProv ? skal(true) : kap0;
+    const kap0 = skal(null), kapAvFot = new Map();
+    const fotNyckel = p => p.typ === 'lank' ? lankTill(p.b).join(',') : p.id;          // samma rad: samma mått
+    const kapPerPost = new Map();                      // (svaret sparas per post: kap anropas mycket ofta i brytningen)
+    const kapForFot = p => { let v = kapPerPost.get(p); if (v !== undefined) return v;
+      const k = fotNyckel(p); if (!kapAvFot.has(k)) kapAvFot.set(k, skal(p)); v = kapAvFot.get(k); kapPerPost.set(p, v); return v; };
+    const fotPoster = bok.poster.filter(p => p.fot);
+    const kapFot = fotPoster.length ? Math.min(...fotPoster.map(kapForFot)) : kap0;    // (den minsta: rapporten nedan)
     // Spalten: alla block i sidans bredd, mätta i ett varv
+    // (spalten fylls innan den sätts in, så att blocken läggs in i ett svep)
     const kinne = h('div', { class: 'sidinnehall', style: 'flex: none; overflow: visible' });
-    vard.append(h('article', { class: 'sida', style: 'height: auto' }, kinne));
     const flode = bok.poster.filter(iFlodet);
-    flode.forEach(p => kinne.append(postElement(p, bok)));
-    // Bildfigurernas bredd för det här sidmåttet (bildMatt), innan blocken mäts
-    const bildB = bildMatt(flode.map(p => p.el).filter(e => e && e.classList.contains('b-bild')), g);
+    kinne.append(...flode.map(p => postElement(p, bok)));
+    vard.append(h('article', { class: 'sida', style: 'height: auto' }, kinne));
+    // Bildfigurernas bredd för det här sidmåttet (bildMatt, Geografibok), innan blocken mäts
+    const bildB = bildMatt(flode.map(p => p.el).filter(e => e && e.classList.contains('b-bild') && e.dataset.bredd), g);
     const bas = kinne.getBoundingClientRect().top, matt = new Map();
     flode.forEach(p => { const rr = p.el.getBoundingClientRect(); matt.set(p, { top: rr.top - bas, bottom: rr.bottom - bas }); });
+    // Spalten behövs inte mer (måtten är sparade): utan den lägger webbläsaren bara ut den sida som provas, inte hela
+    // bokens spalt varje gång (2026-11-08: det mesta av brytningens tid). Blocken flyttas ut till sidorna som förut.
+    kinne.parentNode.remove();
     // Höjden för block i följd på en sida: från det första till det sista (det sista har ingen marginal under, bok.css)
     const hojd = ps => { const f = ps.filter(p => matt.has(p)); if (!f.length) return 0; return matt.get(f[f.length - 1]).bottom - matt.get(f[0]).top; };
-    const kap = ps => ps.some(p => p.fot) ? kapFot : kap0;
+    const kap = ps => { for (let i = ps.length - 1; i >= 0; i--) if (ps[i].fot) return kapForFot(ps[i]); return kap0; };   // foten står sist
     // En sida provas i en riktig sida: får den plats, och hur fylld blir den?
     const prova = s => {
       const el = sidElement(s); vard.append(el);
@@ -663,57 +1272,104 @@
       return s.over;
     };
 
-    // En stängd sida: provas i en riktig sida om den är nästan full (alltid i kontrolläget), annars räknas fyllnaden
+    // En stängd sida: provas i en riktig sida i kontrolläget, annars räknas fyllnaden. (Före 2026-11-08 provades också
+    // en nästan full sida i elevens brytning. Det ändrade aldrig sidindelningen: i 10 202 provade sidor i alla böcker och
+    // lägen var räkningen och den riktiga sidan överens om vad som får plats – och en nästan full sidas fyllnad används
+    // inte i elevens brytning. Kontrolläget provar varje sida och kräver att elevens brytning blir densamma. Det var en
+    // fjärdedel av brytningens tid.)
     const mat = s => {
-      if (strikt || hojd(s.poster) > kap(s.poster) - NARA) return prova(s);
+      if (strikt) return prova(s);
       s.over = 0; s.fyll = hojd(s.poster) / kap(s.poster); return 0;
     };
 
     const sidor = [{ typ: 'innehall', bok, avsnitt: INNEHALL, poster: [] }];
-    for (const d of bok.delar) {
-      const E = d.enheter.map(u => Object.assign({}, u));
+    const packa = (d, villkor, delaEx) => {
+      const E = d.enheter.map(u => Object.assign({}, u, { folj: villkor.has(u.poster[0]) }));
       const ny = forsta => { const s = { bok, avsnitt: d.avsnitt, poster: [], enheter: [], forsta }; sidor.push(s); return s; };
       const fran = sidor.length;
       let s = ny(true), i = 0;
+      // Är sidan s utan nästa grupp tunn (under 40 %)? Nära gränsen (inom NARA) avgör en riktig sida, som i kontrollen
+      // av tunna sidor; mätningen sparas (fyllFore), så att regelkontrollen kan se att en delning var tillåten.
+      const tunnUtan = () => {
+        const hh = hojd(s.poster), k = kap(s.poster);
+        if (hh < TUNN * k) return true;
+        if (hh >= TUNN * k + NARA) return false;
+        prova(s); s.fyllFore = s.fyll; return s.fyll < TUNN;
+      };
       for (;;) {
         if (i < E.length) {
           let u = E[i];
+          // Ett EXEMPEL som inte ryms på en sida (arbetsorder 11) får brytas – bara mellan raderna: en grupp per rad, och
+          // den sista raden (Svar) i samma grupp som raden före, så att den aldrig står ensam på en ny sida. Rubrikerna
+          // före exemplet följer den första raden. Ett exempel som ryms står helt på en sida; en PROVA-ruta delas aldrig.
+          // (En punktlista som inte ryms delas likadant, mellan punkterna, arbetsorder 16.)
+          if (u.ruta && ['exempel', 'punkter', 'uppgift', 'citat'].includes(u.ruta.slag) && !u.radvis && hojd(u.poster) > kap(u.poster)) {
+            const f = u.poster.findIndex(p => p.ruta), l = u.poster.map(p => !!p.ruta).lastIndexOf(true), rader = u.poster.slice(f, l + 1), delar = [];
+            // (en punktlista: också de två första punkterna ihop – minst två punkter på varje sida, arbetsorder 31)
+            // (ett citat som en punktlista: mellan styckena, minst två på varje sida – 2026-11-25, Media)
+            // (en övning, arbetsorder 2026-11-23: bara där övningen får delas, se upgDelbar)
+            if (u.ruta.slag === 'uppgift') rader.forEach((p, k) => { if (k && !upgDelbar(rader, k)) delar[delar.length - 1].push(p); else delar.push([p]); });
+            else rader.forEach((p, k) => { if ((k === rader.length - 1 || (k === 1 && ['punkter', 'citat'].includes(u.ruta.slag))) && delar.length) delar[delar.length - 1].push(p); else delar.push([p]); });
+            delar[0].unshift(...u.poster.slice(0, f));
+            delar[delar.length - 1].push(...u.poster.slice(l + 1));          // länken i foten, upphovet
+            E.splice(i, 1, ...delar.map((ps, k) => Object.assign({}, u, { poster: ps, radvis: true, brytFore: k ? false : u.brytFore, rubrik: k ? false : u.rubrik, delVid: null })));
+            u = E[i];
+          }
+          // 40 %-regeln väger tyngre än att hålla ett EXEMPEL helt (arbetsorder 13, 2026-11-08): ett exempel som ryms på
+          // en sida men inte efter det som redan står på sidan, och som annars lämnar sidan under 40 %, delas mellan
+          // raderna – så många rader som ryms här, resten först på nästa sida. Bara före en rad som inte hör ihop med
+          // raden före (bundenRad: aldrig före Svar, aldrig mitt i ett mellanled). Finns ingen sådan plats står
+          // exemplet helt på nästa sida, som förut.
+          // (Bara ett exempel i delaEx: en sida som står kvar tunn efter balansen, se nedan – annars packas allt som förut.)
+          // (Rader i följd delas likadant, arbetsorder 21.)
+          // (En punktlista likadant, arbetsorder 31: bara mellan två punkter, och minst två punkter på varje sida.)
+          if (u.ruta && ['exempel', 'rader', 'punkter', 'uppgift'].includes(u.ruta.slag) && !u.radvis && !u.folj && s.enheter.length && !u.brytFore && delaEx.has(u.ruta.id) &&
+            hojd(s.poster.concat(u.poster)) > kap(s.poster.concat(u.poster)) && tunnUtan()) {
+            const f = u.poster.findIndex(p => p.ruta), rader = u.poster.filter(p => p.ruta), lista = u.ruta.slag === 'punkter';
+            let vid = -1;
+            for (let k = 1; k < rader.length; k++) {
+              if (u.ruta.slag === 'uppgift' ? !upgDelbar(rader, k) : lista ? k < 2 || rader.length - k < 2 : bundenRad(rader[k], rader[k - 1])) continue;
+              const fore = s.poster.concat(u.poster.slice(0, f + k));
+              if (hojd(fore) <= kap(fore)) vid = f + k; else break;
+            }
+            if (vid > 0) {
+              E.splice(i, 1, Object.assign({}, u, { poster: u.poster.slice(0, vid), radvis: true, delVid: null }),
+                Object.assign({}, u, { poster: u.poster.slice(vid), radvis: true, brytFore: true, delad: true, rubrik: false, delVid: null }));
+              u = E[i];
+            }
+          }
           // Regelkonflikten: ryms inte stycket och figuren på en tom sida delas gruppen – figuren börjar nästa sida.
           // Står flera figurer efter stycket stannar så många som ryms med det; gruppen delas före den första som
           // inte ryms (två foton efter ett stycke: stycket och det första fotot ihop, det andra på nästa sida).
-          if (u.delVid !== null && hojd(u.poster) > kap(u.poster)) {
+          const hoger = g.uppslag && sidor.length % 2 === 0;        // sidan s är en högersida (nr = sidor.length)
+          if (u.delVid !== null && hojd(u.poster) > kap(u.poster) && !(u.folj && hoger && s.enheter.length)) {
             let vid = u.delVid;
             while (vid + 1 < u.poster.length && MED_STYCKET.includes(u.poster[vid + 1].typ) &&
               hojd(u.poster.slice(0, vid + 1)) <= kap(u.poster.slice(0, vid + 1))) vid++;
             // (står det kvar figurer med stycket får den delen fortfarande delas enligt 40 %-regeln nedan; resten
             // behöver då ingen egen sida – den ryms ändå inte med stycket, men får följa en figur som flyttats fram)
             E.splice(i, 1, Object.assign({}, u, { poster: u.poster.slice(0, vid), delVid: vid > u.delVid ? u.delVid : null }),
-              { poster: u.poster.slice(vid), brytFore: vid === u.delVid, rubrik: false, delVid: null });
+              { poster: u.poster.slice(vid), brytFore: vid === u.delVid, delad: vid === u.delVid, skild: true, rubrik: false, delVid: null });
             u = E[i];
           }
           // …och om sidan annars skulle bli under 40 % fylld: då stannar stycket här och figuren börjar nästa sida.
           // Nära gränsen (inom NARA) avgör en riktig sida, som i kontrollen av tunna sidor; mätningen sparas
           // (fyllFore), så att regelkontrollen kan se att delningen var tillåten.
           const forDel = u.delVid !== null && u.poster.slice(0, u.delVid);
-          const tunnUtan = () => {
-            const hh = hojd(s.poster), k = kap(s.poster);
-            if (hh < TUNN * k) return true;
-            if (hh >= TUNN * k + NARA) return false;
-            prova(s); s.fyllFore = s.fyll; return s.fyll < TUNN;
-          };
-          if (forDel && s.enheter.length && !u.brytFore && hojd(s.poster.concat(u.poster)) > kap(s.poster.concat(u.poster)) &&
+          if (forDel && !u.folj && s.enheter.length && !u.brytFore && hojd(s.poster.concat(u.poster)) > kap(s.poster.concat(u.poster)) &&
             hojd(s.poster.concat(forDel)) <= kap(s.poster.concat(forDel)) && tunnUtan()) {
             E.splice(i, 1, Object.assign({}, u, { poster: forDel, delVid: null }),
-              { poster: u.poster.slice(u.delVid), brytFore: true, rubrik: false, delVid: null });
+              { poster: u.poster.slice(u.delVid), brytFore: true, delad: true, skild: true, fyrtio: true, rubrik: false, delVid: null });
             u = E[i];
           }
           const med = s.poster.concat(u.poster);
           const nySida = s.enheter.length && (u.brytFore || hojd(med) > kap(med) ||
             (u.rubrik && kap(s.poster) - hojd(s.poster) < kap(s.poster) / 3));
           if (!nySida) { s.enheter.push(u); s.poster.push(...u.poster); i++; continue; }
+          if (u.folj) s.forFigur = true;              // sidan blir kvar när stycket följer figuren: får vara tunn
         }
-        // Sidan stängs. Räkningen är exakt (samma bredd, sista blockets marginal är borttagen), så bara en nästan full
-        // sida provas i en riktig sida; ryms den inte där går de sista grupperna vidare (minst en blir kvar).
+        // Sidan stängs. Räkningen är exakt (samma bredd, sista blockets marginal är borttagen); i kontrolläget provas sidan
+        // i en riktig sida, och ryms den inte där går de sista grupperna vidare (minst en blir kvar).
         while (mat(s) && s.enheter.length > 1) { const u = s.enheter.pop(); s.poster.length -= u.poster.length; i--; }
         if (i >= E.length) break;
         s = ny(false);
@@ -734,9 +1390,11 @@
         const prov = { bok, avsnitt: d.avsnitt, poster: ps };
         prova(prov); return prov.fyll < TUNN;
       };
+      // Sidan före en sidbrytning får vara tunn och lämnas; sidan före en figur som delats från sitt stycke balanseras
+      // (2026-11-05, III D Djupdykning på mobilen: hissarna staplade är 63 % av sidan, så stycket före stod ensamt, 32 %).
       for (let j = fran + 1; j < sidor.length; j++) {
         const t = sidor[j], P = sidor[j - 1], nasta = sidor[j + 1];
-        if (t.sist || !tunn(t.poster) || (nasta && nasta.avsnitt === t.avsnitt && nasta.enheter[0].brytFore)) continue;
+        if (t.sist || !tunn(t.poster) || (nasta && nasta.avsnitt === t.avsnitt && nasta.enheter[0].brytFore && !nasta.enheter[0].delad)) continue;
         const u = P.enheter[P.enheter.length - 1];
         if (P.enheter.length < 2 || u.brytFore || t.enheter[0].brytFore) continue;
         const ihop = u.poster.concat(t.poster), kvar = P.poster.slice(0, P.poster.length - u.poster.length);
@@ -745,13 +1403,109 @@
         if (mat(t) || mat(P)) {                       // ryms inte i en riktig sida: tillbaka
           t.enheter.shift(); t.poster = t.poster.slice(u.poster.length); P.enheter.push(u); P.poster = P.poster.concat(u.poster);
           mat(t); mat(P);
+          continue;
         }
+        aterforena(t, sidor[j + 1]);
       }
+      // (också där ingen balans behövdes: en 40 %-delning vars sida före stycket inte är tunn)
+      for (let j = fran; j < sidor.length - 1; j++) aterforena(sidor[j], sidor[j + 1]);
+    };
+    // Stycket sist på sidan t och dess figur först på sidan n (delad av 40 %-regeln): är t utan stycket inte tunn, och
+    // ryms stycket med det som står på n, flyttas stycket till n. Ryms det inte i en riktig sida: tillbaka.
+    const aterforena = (t, n) => {
+      if (!n || n.avsnitt !== t.avsnitt || !n.enheter[0] || !n.enheter[0].fyrtio || t.enheter.length < 2) return;
+      const st = t.enheter[t.enheter.length - 1], kvar = t.poster.slice(0, t.poster.length - st.poster.length), ihop = st.poster.concat(n.poster);
+      const tunnK = ps => { const hh = hojd(ps), k = kap(ps); if (hh < TUNN * k) return true; if (hh >= TUNN * k + NARA) return false;
+        const prov = { bok, avsnitt: t.avsnitt, poster: ps }; prova(prov); return prov.fyll < TUNN; };
+      if (hojd(ihop) > kap(ihop) || tunnK(kvar)) return;
+      t.enheter.pop(); t.poster = kvar; n.enheter.unshift(st); n.poster = ihop; n.enheter[1] = Object.assign({}, n.enheter[1], { brytFore: false, fyrtio: false });
+      if (mat(n) || mat(t)) {
+        n.enheter.shift(); n.enheter[0] = Object.assign({}, n.enheter[0], { brytFore: true, fyrtio: true }); n.poster = n.poster.slice(st.poster.length);
+        t.enheter.push(st); t.poster = t.poster.concat(st.poster); mat(n); mat(t);
+      }
+    };
+    // Uppslagsregeln (Joachims order 8, 2026-11-07; bara när två sidor syns samtidigt, dvs. på datorn): en figur står
+    // på samma uppslag som stycket före den – stycket på vänstersidan och figuren på högersidan går bra. Hamnar stycket
+    // på en högersida och figuren först på nästa uppslag följer stycket (och rubrikerna före det) med figuren till nästa
+    // sida: figuren vid stycket går före 40 %-regeln, och balansen får sedan försöka fylla sidan som blev kvar. Står
+    // stycket först på sin sida (det kan inte flyttas utan att sidan blir tom) står det kvar som förut: ett undantag,
+    // som kontrolläget varnar för. Avsnittet packas om tills inget sådant fall återstår. (Ett steg som först krympte
+    // figuren högst 15 % togs bort samma dag: det löste 0 av 15 fall och kunde ge text under 14 px – Joachims beslut.)
+    const undantag = [];
+    const uppslagNr = nr => nr % 2 ? nr : nr - 1;
+    // Är en färdig sida tunn (under 40 %)? Som kontrollen av tunna sidor: nära gränsen (inom NARA) avgör en riktig sida.
+    const tunnSida = t => {
+      const hh = hojd(t.poster), k = kap(t.poster);
+      if (hh < TUNN * k) return true;
+      if (hh >= TUNN * k + NARA) return false;
+      const prov = { bok, avsnitt: t.avsnitt, poster: t.poster }; prova(prov); return prov.fyll < TUNN;
+    };
+    // de delade figurerna i avsnittet som står på ett annat uppslag än stycket: [index för figurens sida, stycket, figuren]
+    // (en FORMEL följer samma regel som en figur, arbetsorder 11)
+    const skilda = fran => sidor.slice(fran + 1).map((T, n) => [fran + 1 + n, T]).filter(([j, T]) => T.enheter[0] && T.enheter[0].skild &&
+      MED_UPPSLAG.includes(T.enheter[0].poster[0].typ) && sidor[j - 1].avsnitt === T.avsnitt && uppslagNr(j) !== uppslagNr(j + 1))
+      .map(([j, T]) => [j, sidor[j - 1].enheter[sidor[j - 1].enheter.length - 1], T.enheter[0]]);
+    for (const d of bok.delar) {
+      const fran = sidor.length, villkor = new Set();      // grupper (första posten) där stycket följer figuren
+      const delaEx = new Set();                                // exempel (rutans id) som får delas enligt 40 %-regeln
+      for (let varv = 0; ; varv++) {
+        sidor.length = fran;
+        packa(d, villkor, delaEx);
+        let nytt = false;
+        // Exempelregeln (arbetsorder 13): står en sida kvar tunn efter balansen, och börjar nästa sida med ett helt EXEMPEL
+        // (inte efter en sidbrytning), packas avsnittet om med det exemplet delbart (packa). Där balansen redan fyllde
+        // sidan hålls exemplet helt. (Rader i följd, arbetsorder 21, och punktlistor, arbetsorder 31, likadant – VI A
+        // Enkel: "Örat och hörseln" började med en sida på 29 %, och listan med sex punkter stod hel på nästa.)
+        if (!provaExempelHelt && varv < 6) for (let j = fran; j < sidor.length - 1; j++) {
+          const t = sidor[j], n = sidor[j + 1], u = n.enheter[0];
+          if (t.sist || t.forFigur || n.avsnitt !== t.avsnitt || !u || !u.ruta || !['exempel', 'rader', 'punkter', 'uppgift'].includes(u.ruta.slag) || u.radvis || u.brytFore || delaEx.has(u.ruta.id)) continue;
+          if (provaListaHel && u.ruta.slag === 'punkter') continue;
+          if (tunnSida(t)) { delaEx.add(u.ruta.id); nytt = true; }
+        }
+        if (g.uppslag) for (const [j, U, F] of skilda(fran)) {
+          const P = sidor[j - 1], fore = P.poster.slice(0, P.poster.length - U.poster.length);
+          if (varv < 6 && fore.some(iFlodet) && !villkor.has(U.poster[0])) { villkor.add(U.poster[0]); nytt = true; }
+        }
+        if (!nytt) break;
+      }
+      // det som står kvar med stycket först på sin sida: undantag (allt annat är ett brott i kontrollen)
+      if (g.uppslag) skilda(fran).forEach(([j, U]) => { const P = sidor[j - 1]; if (!P.poster.slice(0, P.poster.length - U.poster.length).some(iFlodet)) undantag.push(j + 1); });
     }
     // Provkrok för grindens negativa prov (bara med ?kontroll&prova=rubrik-sist): en rubrik flyttas sist på sidan före
     if (provaRubrikSist) {
       const s = sidor.find((x, j) => j > 1 && x.poster[0] && x.poster[0].typ === 'rubrik' && sidor[j - 1].avsnitt === x.avsnitt && x.poster.length > 1);
       if (s) { const fore = sidor[sidor.indexOf(s) - 1]; fore.poster.push(s.poster.shift()); }
+    }
+    // Provkrokar för de nya rutornas regler (arbetsorder 11; bara med ?kontroll&prova=…): en post och det som står efter
+    // den på sidan flyttas först på nästa sida i samma avsnitt – en formel från sitt stycke, halva exemplet, raden Svar
+    // ensam, den sista raden i en PROVA-ruta. Brytningsreglerna (regelkoll) och grinden ska ge rött.
+    if (provaRuta) {
+      const flytta = (s, p) => { const j = sidor.indexOf(s), t = sidor[j + 1], k = s.poster.indexOf(p);
+        if (!t || t.avsnitt !== s.avsnitt || k < 1) return false; t.poster.unshift(...s.poster.splice(k)); return true; };
+      const rader = s => { const m = new Map(); s.poster.forEach(p => { if (p.ruta) { if (!m.has(p.ruta)) m.set(p.ruta, []); m.get(p.ruta).push(p); } }); return [...m]; };
+      const hela = (R, ps) => ps.length === R.antal && ps.length > 1;
+      for (const s of sidor.slice(1)) {
+        let gjort = false;
+        // (en formel vars stycke har minst 40 % av sidan före sig: då är det inte tillåtet att skilja dem, se regelkoll)
+        if (provaRuta === 'formel-skild') { const k = s.poster.findIndex((p, i) => { if (p.typ !== 'formel' || i < 2 || s.poster[i - 1].typ !== 'text') return false;
+          let st = i - 1; while (st > 0 && RUBRIKER.includes(s.poster[st - 1].typ)) st--;
+          return hojd(s.poster.slice(0, st)) >= TUNN * kap(s.poster) + NARA; }); gjort = k > 0 && flytta(s, s.poster[k]); }
+        for (const [R, ps] of rader(s)) {
+          if (gjort || !hela(R, ps)) continue;
+          if (provaRuta === 'exempel-delat' && R.slag === 'exempel') gjort = flytta(s, ps[Math.ceil(ps.length / 2)]);
+          if (provaRuta === 'svar-ensam' && R.slag === 'exempel' && ps[ps.length - 1].b.svar) gjort = flytta(s, ps[ps.length - 1]);
+          if (provaRuta === 'prova-delad' && R.slag === 'prova') gjort = flytta(s, ps[ps.length - 1]);
+          // (arbetsorder 16) en punktlista som ryms delas på mitten
+          if (provaRuta === 'punktlista-delad' && R.slag === 'punkter') gjort = flytta(s, ps[Math.ceil(ps.length / 2)]);
+          // (arbetsorder 31) den sista punkten i en lista ensam på nästa sida
+          if (provaRuta === 'punkt-ensam' && R.slag === 'punkter' && ps.length > 2) gjort = flytta(s, ps[ps.length - 1]);
+          // (arbetsorder 13) ett exempel delat före ett mellanled: raden och det som står efter den börjar nästa sida
+          if (provaRuta === 'exempel-mellanled' && R.slag === 'exempel') { const k = ps.findIndex((p, j) => j > 0 && !p.b.svar && bundenRad(p, ps[j - 1])); if (k > 0) gjort = flytta(s, ps[k]); }
+          // (arbetsorder 21) rader i följd delade före ett mellanled
+          if (provaRuta === 'rader-mellanled' && R.slag === 'rader') { const k = ps.findIndex((p, j) => j > 0 && bundenRad(p, ps[j - 1])); if (k > 0) gjort = flytta(s, ps[k]); }
+        }
+        if (gjort) break;
+      }
     }
     const postSida = new Map();
     sidor.forEach((x, j) => {
@@ -763,12 +1517,17 @@
       const rubrik = d.poster.slice(0, forsta + 1).reverse().find(p => p.ankare);
       x.ankare = rubrik ? rubrik.ankare : x.avsnitt.id;
     });
-    const r = { sidor, postSida, matt, kap: kap0, g, bildB };
+    if (g.uppslag && harTill(bok)) uppslagsstyrning(bok, sidor, postSida);   // vänster- och högersidor (efterpasset, väg 3)
+    const r = { sidor, postSida, matt, kap: kap0, kapFot, g, undantag, bildB };
     sidor[0].brytning = r;
-    // Innehållsförteckningen (sida 1) ska rymmas; den krymper själv sin text (passaInnehall)
-    const toc = sidElement(sidor[0]); vard.append(toc); passaInnehall(toc);
-    const ti = toc.querySelector('.sidinnehall');
-    sidor[0].over = ti.scrollHeight - ti.clientHeight > 1 ? ti.scrollHeight - ti.clientHeight : 0;
+    // Innehållsförteckningen (sida 1) ska rymmas; den krymper själv sin text (passaInnehall). Det prövas bara i den
+    // provade brytningen (kontrolläget): elevens brytning använder inte måttet, och sidan anpassas ändå när den visas
+    // (layout) – 2026-11-08, en tiondel av brytningens tid.
+    if (strikt) {
+      const toc = sidElement(sidor[0]); vard.append(toc); passaInnehall(toc);
+      const ti = toc.querySelector('.sidinnehall');
+      sidor[0].over = ti.scrollHeight - ti.clientHeight > 1 ? ti.scrollHeight - ti.clientHeight : 0;
+    }
     vard.remove();
     // En brytning för ett annat sidmått (kontrolläget, tidsprovet) får inte lämna sina bildbredder kvar i boken som visas
     if (aktuell && aktuell !== r) sattBildB(aktuell.bildB);
@@ -780,11 +1539,14 @@
 
   // Reglerna prövade på en färdig brytning (kontrolläget och grinden): det som bryter mot dem, och sidor som är tunna.
   function regelkoll(r, bok) {
-    const brott = [], tunna = [];
+    const brott = [], tunna = [], varningar = [];
+    const uppslagNr = nr => nr % 2 ? nr : nr - 1;
     const forstaPa = s => s.poster.find(iFlodet);
     r.sidor.forEach((s, j) => {
       if (s.typ === 'innehall') return;
-      const fl = s.poster.filter(p => iFlodet(p) && p.typ !== 'upphov'), sista = fl[fl.length - 1], forsta = fl[0];
+      if (s.utfyllnad) return;                       // en utfyllnadssida (efterpasset, väg 3): prövas nedan
+      // (raden "Fortsätter på nästa sida", som efterpasset lägger längst ned, räknas inte: tillagd)
+      const fl = s.poster.filter(p => iFlodet(p) && p.typ !== 'upphov' && !p.tillagd), sista = fl[fl.length - 1], forsta = fl[0];
       if (sista && RUBRIKER.includes(sista.typ) && fl.length > 1) brott.push(`sida ${s.nr} slutar med en rubrik`);
       const d = bok.delar.find(dd => dd.avsnitt === s.avsnitt);
       if (forsta && MED_STYCKET.includes(forsta.typ)) {
@@ -801,18 +1563,112 @@
           if (ihop <= r.kap && innan >= TUNN * r.kap && !(P.fyllFore < TUNN)) brott.push(`sida ${s.nr}: ${forsta.typ} står skild från stycket före, fast de ryms tillsammans`);
         }
       }
+      // Uppslagsregeln: figuren (och formeln, arbetsorder 11) och stycket före den på samma uppslag (datorn) / sida (mobilen)
+      if (forsta && MED_UPPSLAG.includes(forsta.typ)) {
+        // stycket närmast före: bakåt över figurerna, formlerna och exemplen som står mellan
+        let k = d.poster.indexOf(forsta) - 1; while (k > 0 && MED_STYCKET.includes(d.poster[k].typ)) k--;
+        const fore = d.poster[k], P = fore && fore.typ === 'text' && r.postSida.get(fore);
+        if (P && P !== s && (r.g.uppslag ? uppslagNr(P.nr) !== uppslagNr(s.nr) : true)) {
+          const text = `sida ${s.nr}: ${forsta.typ === 'formel' ? 'formeln' : 'figuren'} står på ${r.g.uppslag ? 'ett annat uppslag' : 'en annan sida'} än stycket före den (sida ${P.nr})`;
+          if (!r.g.uppslag) varningar.push(text + ' – mobilen');
+          else if ((r.undantag || []).includes(s.nr)) varningar.push(text + ' – stycket står först på sin sida (undantag)');
+          else brott.push(text);
+        }
+      }
       if (s.forsta && forsta !== d.poster.find(iFlodet)) brott.push(`sida ${s.nr}: avsnittet ”${s.avsnitt.titel}” börjar inte på ny sida`);
       if (j > 1 && r.sidor[j - 1].avsnitt === s.avsnitt && s.forsta) brott.push(`sida ${s.nr}: avsnittet börjar två gånger`);
       const nasta = r.sidor[j + 1], brytEfter = nasta && nasta.avsnitt === s.avsnitt &&
         d.poster[d.poster.indexOf(forstaPa(nasta)) - 1] && d.poster[d.poster.indexOf(forstaPa(nasta)) - 1].typ === 'sidbrytning';
-      if (!s.sist && !brytEfter && s.fyll < TUNN) tunna.push(`sida ${s.nr} är bara ${Math.round(100 * s.fyll)} % fylld`);
+      // (sidan före en utfyllnadssida får vara kort, som sidan före en sidbrytning)
+      // (och sidan före en sida som börjar med den öppna uppgiftens skrivmodell: modellen rymdes inte efter texten, 2026-11-25)
+      const fn = nasta && forstaPa(nasta);
+      if (!s.sist && !brytEfter && !s.forFigur && !(nasta && nasta.utfyllnad) && !(fn && fn.typ === 'uppgiftsmodell') && s.fyll < TUNN) tunna.push(`sida ${s.nr} är bara ${Math.round(100 * s.fyll)} % fylld`);
+    });
+    // Vänster- och högersidor (efterpasset, väg 3): varje sida med till börjar på rätt sida av uppslaget, och en
+    // utfyllnadssida står bara där den behövs – aldrig utan uppslag, aldrig två i rad, alltid före en sida med till
+    if (harTill(bok)) r.sidor.forEach((s, j) => {
+      const till = tillFor(bok, s);
+      if (r.g.uppslag && till && (till === 'vanster') !== (s.nr % 2 === 1)) brott.push(`sida ${s.nr}: ska börja på en ${till === 'vanster' ? 'vänster' : 'höger'}sida`);
+      if (!s.utfyllnad) return;
+      if (!r.g.uppslag) brott.push(`sida ${s.nr}: en utfyllnadssida utan uppslag`);
+      if (r.sidor[j - 1].utfyllnad) brott.push(`sida ${s.nr}: två utfyllnadssidor i rad`);
+      if (!r.sidor[j + 1] || !tillFor(bok, r.sidor[j + 1])) brott.push(`sida ${s.nr}: en utfyllnadssida som inte behövs`);
     });
     bok.poster.forEach((p, j) => {
       if (p.typ !== 'sidbrytning') return;
       const efter = bok.poster.slice(j + 1).find(iFlodet), s = efter && r.postSida.get(efter);
       if (s && forstaPa(s) !== efter && efter.avsnitt === p.avsnitt) brott.push(`sida ${s.nr}: blocket efter en sidbrytning börjar inte sidan`);
     });
-    return { brott, tunna };
+    // Rutorna (arbetsorder 11): en PROVA-ruta är hel; ett EXEMPEL som ryms på en sida står helt på en sida, och ett som
+    // delas (högre än sidan) delas mellan raderna så att raden Svar aldrig står ensam på en ny sida.
+    const rutor = new Map();
+    bok.poster.forEach(p => { if (p.ruta) { if (!rutor.has(p.ruta)) rutor.set(p.ruta, []); rutor.get(p.ruta).push(p); } });
+    for (const [R, ps] of rutor) {
+      const sid = [...new Set(ps.map(p => r.postSida.get(p)))].filter(Boolean);
+      if (sid.length < 2) continue;
+      // (rader i följd, arbetsorder 21: som ett exempel – "exemplet" i meddelandena blir "raderna")
+      const nrs = sid.map(x => x.nr).join('–'), rubrik = R.slag === 'exempel' ? ` ”${renText(ps[0].b.rubrik)}”` : R.slag === 'rader' ? ` (rader i följd, ${ps[0].id})` : '';
+      if (R.slag === 'prova') { brott.push(`sida ${nrs}: PROVA-rutan är delad`); continue; }
+      // ett citat (2026-11-25, Media) delas bara om det inte ryms på en sida, och då med minst två stycken på varje sida
+      if (R.slag === 'citat') {
+        sid.forEach(x => { if (ps.filter(p => r.postSida.get(p) === x).length < 2) brott.push(`sida ${x.nr}: citatet har bara ett stycke på sidan`); });
+        // (som brytningen: med rubrikerna före citatet, och med sidfotens plats om en fot följer det)
+        let f = bok.poster.indexOf(ps[0]);
+        while (f > 0 && RUBRIKER.includes(bok.poster[f - 1].typ)) f--;
+        const efter = bok.poster.slice(bok.poster.indexOf(ps[ps.length - 1]) + 1).find(p => p.fot || iFlodet(p));
+        if (r.matt.get(ps[ps.length - 1]).bottom - r.matt.get(bok.poster[f]).top <= (efter && efter.fot ? r.kapFot : r.kap)) brott.push(`sida ${nrs}: citatet är delat, fast det ryms på en sida`);
+        continue;
+      }
+      // en punktlista (arbetsorder 16) delas bara om den inte ryms på en sida
+      // (som brytningen: med rubrikerna före listan, och med sidfotens plats om en fot följer listan)
+      // (en övning, arbetsorder 2026-11-23: som en punktlista, men bara raderna räknas – Rätta är ingen rad)
+      if (R.slag === 'punkter' || R.slag === 'uppgift') {
+        const vad = R.slag === 'uppgift' ? 'övningen' : 'punktlistan', raknas = R.slag === 'uppgift' ? p => p.b.rad : () => true;
+        // (arbetsorder 31) minst två punkter på varje sida som listan står på (flervalet: en rad, se upgMinst)
+        const minst = R.slag === 'uppgift' ? upgMinst(ps[0]) : 2;
+        sid.forEach(x => { if (ps.filter(p => r.postSida.get(p) === x && raknas(p)).length < minst) brott.push(`sida ${x.nr}: ${vad} har bara ${R.slag === 'uppgift' ? 'en rad' : 'en punkt'} på sidan`); });
+        // (kolumn-kryss med block: ett blocks text står aldrig sist på en sida, skild från sina rader)
+        if (R.slag === 'uppgift') sid.forEach(x => { const pa = ps.filter(p => r.postSida.get(p) === x);
+          if (pa.length && pa[pa.length - 1].typ === 'uppgiftsdel') brott.push(`sida ${x.nr}: ett blocks text i övningen står sist på sidan`); });
+        let f = bok.poster.indexOf(ps[0]);
+        while (f > 0 && RUBRIKER.includes(bok.poster[f - 1].typ)) f--;
+        const efter = bok.poster.slice(bok.poster.indexOf(ps[ps.length - 1]) + 1).find(p => p.fot || iFlodet(p));
+        // upphovsraden sist i boken följer med gruppen före (grupperna ovan), alltså med listan – räkna den också
+        // (2026-11-12: utan den sa kontrollen "delad fast den ryms" om "Det viktigaste" i III B Enkel, 1366×768)
+        const upph = bok.poster.slice(bok.poster.indexOf(ps[ps.length - 1]) + 1).find(p => !p.fot);
+        const slut = upph && upph.typ === 'upphov' && r.matt.has(upph) ? upph : ps[ps.length - 1];
+        const ihop = r.matt.get(slut).bottom - r.matt.get(bok.poster[f]).top;
+        // Ryms den får den delas bara enligt 40 %-regeln (arbetsorder 31, som ett exempel): det som står före listan och
+        // rubrikerna före den på dess första sida är under 40 % (nära gränsen avgjorde en riktig sida: fyllFore), och
+        // listan ryms inte hel efter det
+        const kapL = efter && efter.fot ? r.kapFot : r.kap;
+        if (ihop <= kapL) {
+          const P = r.postSida.get(ps[0]), fl = P.poster.filter(p => r.matt.has(p));
+          let start = fl.indexOf(ps[0]);
+          while (start > 0 && RUBRIKER.includes(fl[start - 1].typ)) start--;
+          const innan = start > 0 ? r.matt.get(fl[start - 1]).bottom - r.matt.get(fl[0]).top : null;
+          const allt = r.matt.get(slut).bottom - r.matt.get(fl[0]).top;
+          if (innan === null || !(innan < TUNN * r.kap || P.fyllFore < TUNN) || allt <= kapL) brott.push(`sida ${nrs}: ${vad} är delad, fast den ryms på en sida`);
+        }
+        continue;
+      }
+      const ihop = r.matt.get(ps[ps.length - 1]).bottom - r.matt.get(ps[0]).top;
+      if (ihop <= Math.min(r.kap, r.kapFot)) {
+        // Ett exempel som ryms får delas bara enligt 40 %-regeln (arbetsorder 13): det som står före exemplet och
+        // rubrikerna före det på dess första sida är under 40 % (nära gränsen avgjorde en riktig sida: fyllFore) – och
+        // aldrig mitt i ett mellanled eller före raden Svar (bundenRad)
+        const P = r.postSida.get(ps[0]), fl = P.poster.filter(p => r.matt.has(p));
+        let start = fl.indexOf(ps[0]);
+        while (start > 0 && RUBRIKER.includes(fl[start - 1].typ)) start--;
+        const innan = start > 0 ? r.matt.get(fl[start - 1]).bottom - r.matt.get(fl[0]).top : null;
+        if (innan === null || !(innan < TUNN * r.kap || P.fyllFore < TUNN)) brott.push(`sida ${nrs}: exemplet${rubrik} är delat, fast det ryms på en sida`);
+        ps.forEach((p, k) => { if (k && r.postSida.get(p) !== r.postSida.get(ps[k - 1]) && !p.b.svar && bundenRad(p, ps[k - 1]))
+          brott.push(`sida ${r.postSida.get(p).nr}: exemplet${rubrik} är delat mitt i ett mellanled`); });
+      }
+      const sv = ps[ps.length - 1], fore = ps[ps.length - 2];
+      if (sv.b.svar && fore && r.postSida.get(sv) !== r.postSida.get(fore)) brott.push(`sida ${r.postSida.get(sv).nr}: raden Svar i exemplet${rubrik} står ensam på en ny sida`);
+    }
+    return { brott, tunna, varningar };
   }
 
   /* ---------- Visa och bläddra ---------- */
@@ -847,7 +1703,10 @@
     vis.forEach(n => passaEtiketter(sida(n).el));
     if (vand) vandBlad(gamla, u, riktning);
     if (riktning !== null) vis.forEach(n => { const inne = sida(n).el.querySelector('.sidinnehall'); if (inne) inne.scrollTop = 0; });
-    requestAnimationFrame(() => vis.forEach(n => markeraMer(sida(n))));
+    // (sidorna som ritades, inte numren: hinner boken bytas före nästa bildruta – en länk till en annan bok – finns
+    // numren kanske inte längre)
+    const ritade = vis.map(sida);
+    requestAnimationFrame(() => ritade.forEach(s => markeraMer(s)));
     uppdateraLage(vis, riktning !== null);
   }
 
@@ -942,8 +1801,10 @@
     ui.bak.disabled = ui.pilBak.disabled = forsta.nr === forstaSida();
     ui.fram.disabled = ui.pilFram.disabled = sista.nr === sidor.length;
     if (tillbaka && vis.includes(tillbaka)) tillbaka = null;
-    ui.chipar.forEach(c => { c.hidden = !tillbaka; if (tillbaka) c.textContent = `↩ Tillbaka till sida ${tillbaka}`; });
-    ui.position.hidden = !!tillbaka;
+    // efter en länk till en annan bok: "↩ Tillbaka till <boken>" (ett hopp i den nya boken går före)
+    const chip = tillbaka ? `↩ Tillbaka till sida ${tillbaka}` : bokTillbaka ? `↩ Tillbaka till ${renText(bokTillbaka.titel)}` : null;
+    ui.chipar.forEach(c => { c.hidden = !chip; if (chip) c.textContent = chip; });
+    ui.position.hidden = !!chip;
     lager.spara(platsNyckel(textId, nivaId), plats);
     if (nyttLage) {
       ui.meddela.textContent = omslag ? `Omslag. ${[omslagsdata().titel, omslagsdata().undertitel].filter(Boolean).join(' – ')}.`
@@ -954,7 +1815,9 @@
 
   // Läsplatsen är ett block, inte ett sidnummer: sidnumren beror på sidmåttet. platsFor: sidans första block.
   // sidaFor: sidan med ett block, en rubrik (adressen), 'innehall' eller ett sidnummer (#sida-7 från förr).
-  const platsFor = s => s.typ === 'omslag' || s.typ === 'innehall' ? s.typ : (s.poster.find(iFlodet) || {}).id;
+  // (en utfyllnadssida, väg 3: läsplatsen är nästa riktiga block – utfyllnadssidan finns inte i alla lägen, t.ex. mobilen)
+  const platsFor = s => s.utfyllnad && sidor[sidor.indexOf(s) + 1] ? platsFor(sidor[sidor.indexOf(s) + 1])
+    : s.typ === 'omslag' || s.typ === 'innehall' ? s.typ : (s.poster.find(iFlodet) || {}).id;
   function sidaFor(x) {
     if (x === 'omslag') return forstaSida();
     const m = /^sida-(\d+)$/.exec(x || '');
@@ -966,7 +1829,7 @@
 
   // Sidan får inte plats: den kan rullas, och en svag toning och en rad längst ner säger att det finns mer.
   function markeraMer(s) {
-    const inne = s.el && s.el.querySelector('.sidinnehall');
+    const inne = s && s.el && s.el.querySelector('.sidinnehall');
     if (!inne) return;
     s.el.classList.toggle('har-mer', inne.scrollTop + inne.clientHeight < inne.scrollHeight - 4);
   }
@@ -981,18 +1844,24 @@
     if (minnas && efter !== fore && !(fore === 1 && tillbaka)) tillbaka = nr || null;
     nr = n;
     plats = platsFor(sida(n));
-    history.replaceState({ bok: true }, '', adress(sida(n).ankare));
+    history.replaceState({ bok: true, plats }, '', adress(sida(n).ankare));
     rita(Math.sign(efter - fore), !hopp);           // bläddring vänder ett blad, ett hopp gör det inte
   }
   // Medan en bild visas större (visaBild) bläddras inte boken
   const bladdra = steg => { if (bildVisas()) return; const v = synliga(nr); gaTill(steg > 0 ? v[v.length - 1] + 1 : v[0] - 1); };
   // Adressen: #<rubrik>, och med texter #<text>/<rubrik> (#atomen/periodiska-systemet-2), så att en länk öppnar rätt bok
-  const adress = ankare => '#' + (info.texter ? textId + '/' : '') + ankare;
+  // (en fristående bok: #djupdykning-<id>/<rubrik>, #nasta-<id>/<rubrik> …). Bara bokens namn (#nasta-<id>, från
+  // startsidan): boken öppnas där eleven var, annars på omslaget.
+  const adress = ankare => '#' + (info.texter || ddFor(textId) ? textId + '/' : '') + ankare;
   const platsIAdressen = () => { const x = decodeURIComponent(location.hash.slice(1)); return x || null; };
-  // Öppnar boken på en adress: byter först text om adressen säger det
+  const sparadPlats = t => { const ex = extraFor(t), n = ex && ex.slag.niva.id, sp = n && harInnehall(n, t) ? lager.hamta(platsNyckel(t, n), null) : null;
+    return sp && postFor(byggBok(n, t), sp) ? sp : harOmslag(t) && sp !== 'innehall' ? 'omslag' : 'innehall'; };
+  // Öppnar boken på en adress: byter först text (eller fristående bok) om adressen säger det
   function oppnaAdress(x, valfritt) {
-    const i = x.indexOf('/');
-    if (i > 0 && info.texter) { valjText(x.slice(0, i)); x = x.slice(i + 1); }
+    if (extraFor(x)) x = x + '/' + sparadPlats(x);
+    const i = x.indexOf('/'), t = i > 0 ? x.slice(0, i) : null;
+    if (t && ddFor(t)) { valjDjupdykning(t); x = x.slice(i + 1); }
+    else if (t && info.texter) { valjText(t); x = x.slice(i + 1); }
     oppnaBok(x, valfritt);
   }
   const utanHash = () => location.pathname + location.search;
@@ -1009,8 +1878,10 @@
   function byggHubb() {
     const smulor = (info.smulor || []).map(x => typeof x === 'string' ? { text: x } : x);
     // Flikarna: Läs är boken, de andra är plattformens hjälpmedel. Utan adress är fliken tonad och "kommer".
+    // (Öva visar också övningsböckerna: med en övningsbok är fliken inte "kommer")
+    const ovKort = fristaende().some(d => d.slag.lista === 'ovningsbocker' && d.kort);
     ui.flikar = FLIKAR.map(([id, namn, hm]) => {
-      const kommer = !!hm && !hjalpmedelUrl(hm);
+      const kommer = !!hm && !harHjalpmedel(hm) && !(id === 'ova' && ovKort);
       return h('button', { type: 'button', class: 'flik' + (id === 'laes' ? ' aktiv' : ''), 'data-flik': id, role: 'tab',
         'aria-selected': String(id === 'laes'), 'aria-disabled': kommer ? 'true' : null, title: kommer ? `${namn} – kommer` : null,
         onclick: () => { if (!kommer) visaFlik(id); } }, namn);
@@ -1027,8 +1898,37 @@
         h('span', { class: 'fordj-kort-text' },
           h('span', { class: 'fordj-kort-titel' }, k.titel),
           k.sammanfattning && h('span', { class: 'fordj-kort-sammanfattning' }, k.sammanfattning))))));
+    // Djupdykningarna längst ned, som plattformens "Vill du veta mer?" (geografi.css: .vill-veta-mer, .fordj-kort)
+    ui.ddGrid = h('div', { class: 'fordj-kort-grid' });
+    ui.djupdykningar = h('section', { class: 'vill-veta-mer', hidden: !djupdykningar().length },
+      h('h2', null, 'Vill du veta mer?'), ui.ddGrid);
+    // Nästa steg (arbetsorder 11): ett eget block under djupdykningarna, i samma stil. Övningsböckerna står i fliken
+    // Öva, och en stödbok med kort (på sin egen sida, t.ex. Matematiken i fysiken) i Läs utan rubrik.
+    const kortFor = lista => fristaende().filter(d => d.slag.lista === lista && d.kort);
+    ui.kortGrid = {};
+    const kortSektion = (lista, klass, rubrik) => {
+      ui.kortGrid[lista] = h('div', { class: 'fordj-kort-grid' });
+      return h('section', { class: 'vill-veta-mer ' + klass, hidden: !kortFor(lista).length }, rubrik && h('h2', null, rubrik), ui.kortGrid[lista]);
+    };
+    ui.nastaSteg = kortSektion('nastaSteg', 'nasta-steg', 'Nästa steg – gymnasiets fysik');
+    ui.stodbocker = kortSektion('stodbocker', 'stodbocker', null);
+    ui.ovningsbocker = kortSektion('ovningsbocker', 'ovningsbocker', null);
+    ui.repetitionsbocker = kortSektion('repetitionsbocker', 'repetitionsbocker', null);
+    // Inledningen (Samhälle, Joachim 2026-12-07; inte i Fysiks motor än): i Läs direkt efter korten (korten överst), ur inledning i
+    // delkapitel.js – {mening, delar: [{rubrik, block: [{typ: 'text', text} | {typ: 'lista', punkter: [...]}]}]}.
+    // Bara befintliga klasser: meningen som .intro, delarna i ett .vill-veta-mer-block med rubrikerna som dess h2.
+    const inl = info.inledning;
+    ui.inledning = inl && [
+      inl.mening && h('p', { class: 'intro', 'data-inledning': '', html: inline(inl.mening, false) }),   // (inte läslägets .intro)
+      h('section', { class: 'vill-veta-mer' }, (inl.delar || []).map(d => [
+        h('h2', null, d.rubrik),
+        d.block.map(b => b.typ === 'lista'
+          ? h('ul', null, b.punkter.map(p => h('li', { html: inline(p, false) })))
+          : h('p', { html: inline(b.text, false) }))]))];
     ui.flikInnehall = FLIKAR.map(([id, namn]) => h('section', { class: 'flik-innehall' + (id === 'laes' ? '' : ' dold'),
-      'data-flik': id, role: 'tabpanel', 'aria-label': namn }, id === 'laes' && [ui.texter, ui.nivaval, ui.lasLage, villVetaMer]));
+      'data-flik': id, role: 'tabpanel', 'aria-label': namn },
+      id === 'laes' && [ui.repetitionsbocker, ui.inledning, ui.texter, ui.nivaval, ui.lasLage, ui.stodbocker, ui.djupdykningar, villVetaMer, ui.nastaSteg],
+      id === 'ova' && ui.ovningsbocker));
     const hero = h('header', { class: 'hero-banner' },
       h('div', { class: 'hero-inner' },
         h('nav', { class: 'brodsmulor', 'aria-label': 'Brödsmulor' },
@@ -1039,8 +1939,9 @@
         info.nummer && h('span', { class: 'avsnitt-label' }, 'Avsnitt ' + romersk(info.nummer)),
         h('h1', null, info.titel),
         info.undertitel && h('p', { class: 'subtitel' }, `— ${info.undertitel} —`)));
+    // flikar: false i delkapitel.js (en sida för en enda bok, t.ex. Matematiken i fysiken): ingen flikrad, bara Läs
     const sida = h('main', { class: 'sida' },
-      h('div', { class: 'flikar-rad', role: 'tablist' }, ui.flikar),
+      h('div', { class: 'flikar-rad', role: 'tablist', hidden: info.flikar === false }, ui.flikar),
       ui.flikInnehall,
       info.upphov && h('p', { class: 'footnote' }, `© ${info.upphov.ar} ${info.upphov.namn}`));
     ui.hubb = [hero, sida];
@@ -1051,8 +1952,35 @@
   function visaFlik(id) {
     ui.flikar.forEach(f => { const pa = f.dataset.flik === id; f.classList.toggle('aktiv', pa); f.setAttribute('aria-selected', String(pa)); });
     ui.flikInnehall.forEach(s => s.classList.toggle('dold', s.dataset.flik !== id));
+    ritaFlik(id);
+  }
+  // Har texterna egna adresser för hjälpmedlet (föreläsning och musikvideo per avsnitt, 2026-11-11) står texterna
+  // överst i fliken (A, B …) och visar var sin video. Den text eleven läste senast är vald om den har hjälpmedlet,
+  // annars den första som har det; en text utan är tonad ("kommer"). Utan texternas adresser: avsnittssidans, som förut.
+  // (Egen klass flik-text: textvalet i Läs heter underdel-knapp.)
+  function ritaFlik(id) {
     const [, namn, hm] = FLIKAR.find(f => f[0] === id), sek = ui.flikInnehall.find(s => s.dataset.flik === id);
-    if (hm && !sek.querySelector('iframe')) sek.append(h('iframe', { class: 'flik-ram', title: namn, src: medEmbed(hjalpmedelUrl(hm)) }));
+    if (!hm) return;
+    const perText = (info.texter || []).filter(t => textHjalpmedel(t.id, hm));
+    if (!perText.length) {
+      if (hjalpmedelUrl(hm) && !sek.querySelector('iframe')) sek.append(h('iframe', { class: 'flik-ram', title: namn, src: medEmbed(hjalpmedelUrl(hm)),
+        allowfullscreen: '', allow: 'fullscreen; picture-in-picture; encrypted-media' }));
+      return;
+    }
+    const url = t => hjalpmedelUrl(hm, { text: t.id });
+    const vald = perText.find(t => t.id === sek.dataset.vald) || perText.find(t => t.id === textId) || perText[0];
+    const src = medEmbed(url(vald)), ram = sek.querySelector('iframe');
+    if (ram && sek.dataset.vald === vald.id && ram.getAttribute('src') === src) return;
+    sek.dataset.vald = vald.id;
+    const rad = h('div', { class: 'flik-texter', role: 'group', 'aria-label': 'Text' }, info.texter.map((t, i) => {
+      const har = !!url(t), b = String.fromCharCode(65 + i);
+      return h('button', { type: 'button', class: 'flik-text' + (t === vald ? ' aktiv' : ''), 'data-flik-text': t.id,
+        'aria-pressed': String(t === vald), 'aria-disabled': har ? null : 'true', title: har ? null : `${renText(t.titel)} – kommer`,
+        onclick: () => { if (har && t !== vald) { sek.dataset.vald = t.id; ritaFlik(id); } } },
+        h('span', { class: 'underdel-bokstav' }, b), h('span', { class: 'underdel-titel', html: inline(t.titel, false) }));
+    }));
+    sek.replaceChildren(rad, h('iframe', { class: 'flik-ram', title: `${namn}: ${renText(vald.titel)}`, src, allowfullscreen: '',
+      allow: 'fullscreen; picture-in-picture; encrypted-media' }));
   }
 
   // Med texter i delkapitel.js är varje text (A, B …) en egen bok: den öppnas där eleven var i den, annars från
@@ -1060,6 +1988,11 @@
   // Utan texter är texterna bokens numrerade avsnitt; Inledning och Sammanfattning ligger i boken runt dem. Texten där
   // eleven är markeras och öppnar boken på sidan eleven var på; de andra öppnar boken där texten börjar.
   function ritaHubb() {
+    ritaDjupdykningar();
+    // En sida utan nivåer (bara fristående böcker, t.ex. Matematiken i fysiken): inga texter, nivåer eller läsläge
+    const utanNivaer = !info.nivaer.length;
+    ui.nivaval.hidden = ui.lasLage.hidden = utanNivaer;
+    if (utanNivaer) { ui.texter.hidden = true; return; }
     ui.nivaval.replaceChildren(...info.nivaer.map(n => {
       const har = harInnehall(n.id);
       return h('button', { type: 'button', class: 'niva-knapp' + (n.id === nivaId ? ' aktiv' : ''), 'data-niva': n.id,
@@ -1104,6 +2037,32 @@
     ui.lasLage.textContent = (sp ? `Du läste senast vid ${vid}${iText}. ` : '') + 'Välj en text så öppnas boken.';
   }
 
+  // Djupdykningarna: ett kort var, i delkapitel.js ordning. Ett tryck öppnar djupdykningen där eleven var i den
+  // (annars omslaget), oavsett vilken text och nivå som är vald. Utan innehåll är kortet tonat ("kommer").
+  // (Samma kort för Nästa steg i sitt block, övningsböckerna i fliken Öva och en stödbok med kort.)
+  function ritaDjupdykningar() {
+    const kort = d => {
+      const t = d.t, n = d.slag.niva.id, har = harInnehall(n, t);
+      return h('button', { type: 'button', class: 'fordj-kort', 'data-text': t, 'data-oppna': har ? sparadPlats(t) : null,
+        'data-fokus': d.slag.lista === 'djupdykningar' ? 'dd-' + d.id : t, 'data-boktitel': d.boktitel || null,
+        'aria-disabled': har ? null : 'true', title: har ? null : `${d.titel} – kommer` },
+        h('span', { class: 'fordj-kort-text' }, h('span', { class: 'fordj-kort-titel', html: inline(d.titel, false) }),
+          // en ingress (arbetsorder 19): en mening under titeln, om kortet har en
+          d.ingress && h('span', { class: 'fordj-kort-ingress', html: inline(d.ingress, false) })));
+    };
+    ui.ddGrid.replaceChildren(...fristaende().filter(d => d.slag.lista === 'djupdykningar').map(kort));
+    Object.entries(ui.kortGrid).forEach(([lista, grid]) => grid.replaceChildren(...fristaende().filter(d => d.slag.lista === lista && d.kort).map(kort)));
+  }
+  // En fristående bok väljs: dess bok. Texten och nivån eleven har valt sparas inte om, och de gäller igen när boken stängs.
+  let ddFore = null;
+  function valjDjupdykning(t) {
+    const ex = extraFor(t);
+    if (!ex || !harInnehall(ex.slag.niva.id, t)) return;
+    if (!ddFore) ddFore = { text: textId, niva: nivaId };
+    textId = t;
+    satsNiva(ex.slag.niva.id);
+  }
+
   // En text väljs (ett tryck på den i hubben): dess bok, på den valda nivån om texten har den.
   function valjText(t) {
     if (!info.texter || !nivaFor(t)) return;
@@ -1112,13 +2071,50 @@
     satsNiva(nivaFor(t));
   }
 
+  // En länk till en annan bok (bokref, boklank) i den öppna boken: den boken visas vid avsnittet, och "↩ Tillbaka till
+  // <boken>" leder tillbaka till sidan där eleven var. Texten och nivån eleven valt i hubben gäller igen när boken stängs.
+  let bokTillbaka = null;
+  function bytBok(t, ankare, { tillbaka: minns = true } = {}) {
+    const ex = extraFor(t);
+    if (!oppen || !ex || !harInnehall(ex.slag.niva.id, t)) return;
+    const fran = { text: textId, niva: nivaId, plats, titel: bokTitlar(textId)[0] };
+    if (!ddFore) ddFore = { text: textId, niva: nivaId };
+    textId = t;
+    satsNiva(ex.slag.niva.id);
+    visaBokVid(ankare || sparadPlats(t));
+    bokTillbaka = minns ? fran : null;
+    uppdateraLage(synliga(nr), false);
+  }
+  function tillbakaTillBok() {
+    const b = bokTillbaka;
+    if (!b) return;
+    bokTillbaka = null;
+    textId = b.text;
+    satsNiva(b.niva);
+    visaBokVid(b.plats);
+  }
+  function visaBokVid(mal) {
+    ritaNivaval();
+    ui.app.setAttribute('aria-label', bokTitlar(textId).filter(Boolean).join(' – '));
+    tillbaka = null;
+    layout();
+    nr = sidaFor(mal);
+    const p = postFor(byggBok(nivaId), mal);
+    plats = p && iFlodet(p) ? p.id : platsFor(sida(nr));
+    history.replaceState({ bok: true, plats }, '', adress(sida(nr).ankare));
+    rita(0);
+    ui.meddela.textContent = `${bokTitlar(textId)[0]}.`;
+  }
+
   /* ---------- Boken: öppna och stäng ---------- */
 
   // Öppnas av ett tryck i hubben (på läsplatsen: ett block) eller när adressen pekar på en rubrik (#atomer-2).
   // Helskärm om inställningen säger så och trycket tillåter det. Boken läggs som en egen post i historiken, så att
   // bakåt stänger den.
-  function oppnaBok(mal, { historik = false } = {}) {
+  function oppnaBok(mal, { historik = false, plats: sparad = null } = {}) {
     if (oppen || !nivaId) return;
+    // en läsplats ur historiken (framåt) går före adressens rubrik, om blocket finns i boken som öppnas
+    if (sparad && postFor(byggBok(nivaId), sparad)) mal = sparad;
     oppen = true;
     satsNiva(nivaId);
     ritaNivaval();
@@ -1129,7 +2125,7 @@
     if (!historik) history.pushState({ bok: true }, '', adress('innehall'));
     const rot = document.documentElement, gest = !navigator.userActivation || navigator.userActivation.isActive;
     if (helskarm && gest && rot.requestFullscreen && !document.fullscreenElement) rot.requestFullscreen().catch(() => {});
-    tillbaka = null;
+    tillbaka = null; bokTillbaka = null;
     vakna();
     layout();                                      // bryter boken efter sidmåttet
     // Tillbaka via historiken (bakåt, sedan framåt): adressen pekar på sidans rubrik, men läsplatsen kan stå på en senare
@@ -1141,7 +2137,7 @@
     nr = sidaFor(mal);
     const p = postFor(byggBok(nivaId), mal);
     plats = p && iFlodet(p) ? p.id : platsFor(sida(nr));            // läsplatsen följer med när sidmåttet ändras
-    history.replaceState({ bok: true }, '', adress(sida(nr).ankare));
+    history.replaceState({ bok: true, plats }, '', adress(sida(nr).ankare));
     rita(0);
     ui.scen.focus({ preventScroll: true });
     ui.meddela.textContent = `${bokTitlar(textId)[0]}, ${nivaNamn(nivaId)}. Esc stänger boken.`;
@@ -1164,8 +2160,11 @@
     ui.app.classList.remove('vila');
     ui.hubb.forEach(d => { d.inert = false; });
     document.body.classList.remove('bok-oppen');
+    // efter en fristående bok: texten och nivån eleven hade valt
+    bokTillbaka = null;
+    if (ddFore) { textId = ddFore.text; nivaId = ddFore.niva; aktuell = null; sidor = []; ddFore = null; }
     ritaHubb();                                                  // texten där eleven är, och sidan
-    const f = fokusEfter && ui.texter.querySelector(`[data-fokus="${fokusEfter}"]`);
+    const f = fokusEfter && ui.hubb[1].querySelector(`[data-fokus="${fokusEfter}"]`);
     (f || ui.texter.querySelector('[data-oppna]') || ui.hubb[1]).focus({ preventScroll: !f });
   }
 
@@ -1191,7 +2190,8 @@
     ui.pilFram = h('button', { type: 'button', class: 'sidpil sidpil-fram', 'aria-label': 'Nästa sida', onclick: () => bladdra(1) }, '›');
     // "Tillbaka till sida x" efter ett hopp: i vänstermarginalen på dator, i stället för sidpositionen på mobil.
     const tillbakaKnapp = () => h('button', { type: 'button', class: 'tillbaka-chip', hidden: true,
-      onclick: () => { const t = tillbaka; tillbaka = null; gaTill(t, { hopp: true, minnas: false }); } });
+      onclick: () => { if (!tillbaka && bokTillbaka) { tillbakaTillBok(); return; }
+        const t = tillbaka; tillbaka = null; gaTill(t, { hopp: true, minnas: false }); } });
     ui.chipar = [tillbakaKnapp(), tillbakaKnapp()];
     ui.meddela = h('div', { class: 'sr-only', 'aria-live': 'polite' });
 
@@ -1206,6 +2206,10 @@
     const innehallKnapp = klass => h('button', { type: 'button', class: klass + ' bok-innehall', 'aria-haspopup': 'dialog',
       onclick: oppnaMeny }, h('span', { class: 'las-x', 'aria-hidden': 'true' }, '☰'), 'Innehåll');
     ui.innehall = [innehallKnapp('las-knapp'), innehallKnapp('knapp')];
+    // Ladda ned PDF (PILOT 2026-12-04): på datorn under Innehåll, på mobilen i Innehållspanelen; bara i läsboken
+    const pdfKnapp = klass => h('button', { type: 'button', class: klass + ' bok-pdf', title: 'Ladda ned avsnittet som PDF',
+      onclick: e => laddaNedPdf(e.currentTarget) }, h('span', { class: 'las-x', 'aria-hidden': 'true' }, '↓'), 'Ladda ned PDF');
+    ui.pdf = [pdfKnapp('las-knapp'), h('p', { class: 'meny-pdf' }, pdfKnapp('stang'))];
 
     ui.menyLista = h('nav', { 'aria-label': 'Innehåll' });
     ui.val = [
@@ -1220,7 +2224,7 @@
       h('div', { class: 'meny-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Innehåll' },
         h('div', { class: 'meny-huvud' }, h('h2', null, 'Innehåll'),
           h('button', { type: 'button', class: 'stang', onclick: () => stangMeny() }, 'Stäng')),
-        ui.menyLista,
+        ui.menyLista, ui.pdf[1],
         h('section', { class: 'installningar' },
           h('h3', null, 'Bladvändning'), ui.val[0],
           h('h3', null, 'Boken öppnas'), ui.val[1],
@@ -1248,7 +2252,7 @@
     ui.lasRemsa = h('div', { class: 'las-remsa las-reglage', 'aria-hidden': 'true' });
     ui.lasHoger = h('div', { class: 'las-kolumn las-hoger las-reglage' });     // nivåknappen
     ui.lasVanster = h('div', { class: 'las-kolumn las-vanster las-reglage' },
-      h('div', { class: 'las-topp' }, stangKnapp('las-knapp'), ui.innehall[0]),
+      h('div', { class: 'las-topp' }, stangKnapp('las-knapp'), ui.innehall[0], ui.pdf[0]),
       h('div', { class: 'las-botten' }, ui.chipar[1], ui.lasSidtext));
     ui.scenRam = h('div', { class: 'scen-ram' }, ui.scen, ui.pilBak, ui.pilFram, ui.lasVanster, ui.lasHoger, ui.lasRemsa);
     // Mobil: en list överst (Stäng, nivå, Innehåll) och bläddring längst ner.
@@ -1266,12 +2270,14 @@
       if (!t) return;
       if (!oppen) {
         const o = t.closest('[data-oppna]');
-        if (o && iHubben(o)) { fokusEfter = o.dataset.fokus; if (o.dataset.text) valjText(o.dataset.text); oppnaBok(o.dataset.oppna); }
+        if (o && iHubben(o)) { fokusEfter = o.dataset.fokus; if (o.dataset.text) (ddFor(o.dataset.text) ? valjDjupdykning : valjText)(o.dataset.text); oppnaBok(o.dataset.oppna); }
         return;
       }
       if (!ui.niva.contains(t)) visaNivaLista(false);
       const hm = t.closest('a[data-hjalpmedel]');
       if (hm) { e.preventDefault(); oppnaPanel(hm.dataset.hjalpmedel, hm.getAttribute('href'), hm); return; }
+      const bl = t.closest('a[data-bok]');
+      if (bl) { e.preventDefault(); bytBok(bl.dataset.bok, bl.dataset.ankare || null); return; }
       const till = t.closest('[data-till]');
       if (!till) return;
       if (ui.meny.contains(till)) stangMeny(false);
@@ -1309,7 +2315,8 @@
     });
     window.addEventListener('popstate', () => {
       const mal = platsIAdressen();
-      if (mal && !oppen) oppnaAdress(mal, { historik: true });
+      // (framåt: läsplatsen ur historiken, så att boken kommer tillbaka på samma sida – adressen pekar bara på rubriken)
+      if (mal && !oppen) oppnaAdress(mal, { historik: true, plats: history.state && history.state.plats });
       else if (!mal && oppen) stangBokNu();
     });
     document.addEventListener('fullscreenchange', () => {
@@ -1336,6 +2343,8 @@
   }
 
   function ritaNivaval() {
+    ui.niva.style.display = ddFor(textId) ? 'none' : '';       // en fristående bok har bara en nivå: ingen nivåväljare
+    ui.pdf.forEach(e => { e.hidden = !pdfBocker().length; });   // Ladda ned PDF: bara i läsboken (PILOT 2026-12-04)
     ui.nivaKnapp.replaceChildren(h('span', null, nivaNamn(nivaId)), h('span', { class: 'niva-pil', 'aria-hidden': 'true' }, '▾'));
     ui.nivaKnapp.setAttribute('aria-label', `Nivå: ${nivaNamn(nivaId)}. Byt nivå`);
     ui.nivaLista.replaceChildren(...info.nivaer.map(n => {
@@ -1441,7 +2450,7 @@
     const delar = byggBok(id).delar, d = bakat.map(x => delar.find(dd => dd.avsnitt.id === x)).find(Boolean);
     nr = pa === 0 ? 0 : d ? sidaFor(d.poster[0].id) : 1;
     plats = platsFor(sida(nr));
-    history.replaceState({ bok: true }, '', adress(sida(nr).ankare));
+    history.replaceState({ bok: true, plats }, '', adress(sida(nr).ankare));
     rita(0);
     ui.meddela.textContent = `Nivå: ${nivaNamn(id)}.`;
   }
@@ -1470,6 +2479,104 @@
     });
   }
 
+  /* ---------- Ladda ned PDF (PILOT, Joachim 2026-12-04, bara Samhälles motorkopia) ----------
+     Avsnittet eleven är i, som ett dokument: linjärt, med ett riktigt textlager i läsordning (inte bokens uppslag).
+     Bara läsboken: på en avsnittssida texterna A–D på den nivå eleven läser, i ordning; på en temasida (Inför
+     slutprovet) Läsa-boken – alla Läsa-böcker i ordning där temat har flera. Inte Öva, Nationella prov eller elevboken:
+     en bok med övningar (blocktypen uppgift) har ingen knapp. Filnamnet: "<ämne> – <avsnittets titel>.pdf"; nivån står
+     under titeln i PDF:en. Modellen byggs här ur samma data som boken; bokskal/pdf/pdf.js sätter den med jsPDF
+     (bokskal/pdf/jspdf.umd.min.js, MIT) och typsnitten i bokskal/pdf/typsnitt-pdf.js. Filerna laddas vid första trycket. */
+  const harUppgifter = (t, n) => { const d = nivadata[bokNyckel(t, n)];
+    return !!d && d.avsnitt.some(a => (a.block || []).concat(...(a.sidor || []).map(x => x.block || [])).some(b => b && b.typ === 'uppgift')); };
+  function pdfBocker() {
+    const ex = extraFor(textId);
+    if (!ex) return texter().map((t, i) => ({ t: t.id, n: nivaId, titel: t.titel, bokstav: info.texter ? String.fromCharCode(65 + i) : '' }))
+      .filter(b => b.n && harInnehall(b.n, b.t));
+    if (ex.slag.lista !== 'repetitionsbocker' || harUppgifter(textId, ex.slag.niva.id)) return [];
+    return fristaende().filter(d => d.slag.lista === 'repetitionsbocker' && harInnehall(d.slag.niva.id, d.t) && !harUppgifter(d.t, d.slag.niva.id))
+      .map(d => ({ t: d.t, n: d.slag.niva.id, titel: d.titel, lasa: true }));
+  }
+  // Ett block i dokumentet (bokskal/pdf/pdf.js: modellen). Länkar, sidbrytningar och övningar står inte där.
+  function pdfPost(b) {
+    if (!b) return null;
+    if (b.typ === 'rubrik') return { typ: 'h3', text: b.text };
+    if (b.typ === 'underrubrik') return { typ: 'h4', text: b.text };
+    if (b.typ === 'text') return { typ: 'p', text: b.text };
+    if (b.typ === 'punkter' || b.typ === 'numrerad') return { typ: b.typ === 'punkter' ? 'ul' : 'ol', punkter: b.punkter || [] };
+    if (b.typ === 'ruta') return { typ: 'ruta', rubrik: b.rubrik, text: b.text, punkter: b.punkter };
+    if (b.typ === 'rader') return (b.rader || []).map(r => ({ typ: 'p', text: r }));
+    if (b.typ === 'exempel') return { typ: 'ruta', rubrik: 'Exempel: ' + (b.rubrik || ''), _rader: (b.stycken || [b.rader || []]).flat() };
+    if (b.typ === 'prova') return { typ: 'ruta', rubrik: 'Prova själv', _rader: b.rader || [] };
+    if (b.typ === 'jamforelse') return (b.kolumner || []).map(k => ({ typ: 'ruta', rubrik: k.rubrik, punkter: k.punkter }));
+    if (b.typ === 'tabell') return (b.rader || []).map(r => ({ typ: 'p', text: r.join(' – ') })).concat(b.fotnot ? [{ typ: 'p', text: b.fotnot }] : []);
+    if (b.typ === 'formel') return { typ: 'p', text: b.uttryck + (typeof b.forklaring === 'string' ? ' – ' + b.forklaring : '') };
+    if (b.typ === 'figur') return { typ: 'figur', b };
+    if (b.typ === 'bild') return [b.guide && b.guide.length && { typ: 'ruta', rubrik: '👁 Titta efter', punkter: b.guide },
+      { typ: 'figur', b: { bild: b.fil, beskrivning: b.beskrivning, bildtext: b.bildtext } }].filter(Boolean);
+    return null;
+  }
+  function pdfModell() {
+    const ex = extraFor(textId), bocker = pdfBocker(), flera = bocker.length > 1;
+    const delar = bocker.map(b => {
+      const rubrik = b.lasa ? (flera ? b.titel.replace(/^Läsa:\s*/, '') : null) : ([b.bokstav, b.titel].filter(Boolean).join(' ') || null);
+      const innehall = [];
+      nivadata[bokNyckel(b.t, b.n)].avsnitt.forEach(a => {
+        if (a.titel && !(rubrik && a.titel === b.titel)) innehall.push({ typ: 'h2', text: a.titel });
+        const block = Array.isArray(a.block) ? a.block
+          : (a.sidor || []).flatMap(x => (x.titel ? [{ typ: 'rubrik', text: x.titel }] : []).concat(x.block || []));
+        block.forEach(x => [].concat(pdfPost(x) || []).forEach(p => {
+          if (p._rader) { innehall.push({ typ: 'ruta', rubrik: p.rubrik }); p._rader.forEach(r => innehall.push({ typ: 'p', text: r })); }
+          // (en repetitionsbok: avsnitt utan påståenderubrik har avsnittets namn som första rubrik – den står en gång)
+          else if (!(p.typ === 'h3' && innehall.length && innehall[innehall.length - 1].typ === 'h2' && innehall[innehall.length - 1].text === p.text)) innehall.push(p);
+        }));
+      });
+      return { rubrik, nySida: !!rubrik, innehall };
+    });
+    const amne = info.amne || '';
+    return { titel: info.titel, filnamn: [amne, info.titel].filter(Boolean).join(' – ').replace(/[\\/:*?"<>|]/g, '') + '.pdf',
+      overrad: [info.overrad, info.nummer && 'Avsnitt ' + romersk(info.nummer)].filter(Boolean).join(' · '),
+      niva: ex ? null : 'Nivå: ' + nivaNamn(nivaId), delar };
+  }
+  // En figur som bild (PNG), med beskrivningen som text under; går det inte står bara beskrivningen
+  function pdfFigur(b) {
+    const f = figurer[b.namn], r = f ? f(b) : null, svg = r && (typeof r === 'string' ? r : r.svg);
+    const beskrivning = b.beskrivning || (r && r.beskrivning) || null, bildtext = b.bildtext || null;
+    const utan = () => ({ typ: 'bild', src: null, beskrivning, bildtext, _text: true });
+    if (!svg && typeof b.bild !== 'string') return Promise.resolve(utan());
+    return new Promise(ok => {
+      const img = new Image();
+      img.onload = () => {
+        const bredd = img.naturalWidth || 800, hojd = img.naturalHeight || 500, k = Math.max(1, 1600 / bredd);
+        const c = h('canvas', { width: Math.round(bredd * k), height: Math.round(hojd * k) }), x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+        try { ok({ typ: 'bild', src: c.toDataURL('image/png'), bredd, hojd, beskrivning, bildtext }); } catch (e) { ok(utan()); }
+      };
+      img.onerror = () => ok(utan());
+      img.src = svg ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(/xmlns=/.test(svg) ? svg : svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"')) : b.bild;
+    });
+  }
+  let pdfFiler = null;
+  const laddaSkript = src => new Promise((ok, fel) => { const s = h('script', { src }); s.onload = ok; s.onerror = () => fel(new Error(src + ' saknas')); document.head.append(s); });
+  async function laddaNedPdf(knapp) {
+    if (knapp.disabled) return;
+    knapp.disabled = true; knapp.setAttribute('aria-busy', 'true');
+    ui.meddela.textContent = 'PDF:en görs …';
+    try {
+      pdfFiler = pdfFiler || Promise.all(['pdf/jspdf.umd.min.js', 'pdf/typsnitt-pdf.js', 'pdf/pdf.js'].map(x => laddaSkript(MOTOR_BAS + x)));
+      await pdfFiler;
+      const m = pdfModell();
+      for (const d of m.delar) d.innehall = await Promise.all(d.innehall.map(p => p.typ === 'figur' ? pdfFigur(p.b) : p));
+      m.delar.forEach(d => { d.innehall = d.innehall.flatMap(p => p._text ? [p.bildtext && { typ: 'p', text: p.bildtext }, p.beskrivning && { typ: 'p', text: p.beskrivning }].filter(Boolean) : [p]); });
+      window.BokPdf.skapa(m).save(m.filnamn);
+      ui.meddela.textContent = 'PDF:en är nedladdad: ' + m.filnamn;
+    } catch (e) {
+      pdfFiler = null;
+      console.warn('Bok: PDF:en kunde inte göras –', e);
+      ui.meddela.textContent = 'Det gick inte att göra PDF:en.';
+    }
+    knapp.disabled = false; knapp.removeAttribute('aria-busy');
+  }
+
   /* ---------- Kontrolläget: ?kontroll i adressen ---------- */
 
   // Det som motorn kan se i data men inte rita rätt: okända blocktyper och figurer, länkar till okända hjälpmedel, och
@@ -1479,17 +2586,105 @@
     for (const p of bok.poster) {
       const b = p.b, kalla = `${bok.id}, ”${p.avsnitt.titel}”`;
       if (!b) continue;
-      if (!blocktyper[b.typ] && b.typ !== 'sidbrytning') ut.problem.push(`${kalla}: okänd blocktyp ”${b.typ}”`);
+      if (!blocktyper[b.typ] && b.typ !== 'sidbrytning' && b.typ !== 'uppgift') ut.problem.push(`${kalla}: okänd blocktyp ”${b.typ}”`);
       if (b.typ === 'figur' && !figurer[b.namn]) ut.problem.push(`${kalla}: figuren ”${b.namn}” finns inte`);
+      // bilden (2026-12-05): fil, måtten och beskrivningen (alt-texten) krävs
+      if (b.typ === 'bild' && (!b.fil || !(b.bredd > 0) || !(b.hojd > 0) || !b.beskrivning)) ut.problem.push(`${kalla}: bilden ”${b.fil || ''}” saknar fil, bredd, hojd eller beskrivning`);
+      if (b.typ === 'bild' && b.guide !== undefined && !(Array.isArray(b.guide) && b.guide.length && b.guide.every(x => typeof x === 'string' && x.trim())))
+        ut.problem.push(`${kalla}: bildens guide (”${b.fil || ''}”) ska vara en lista med punkter (text)`);
+      // en övning (arbetsorder 2026-11-23): ett id (elevens svar sparas på det), facit på varje rad, och prompten med platshållaren
+      if (b.typ === 'uppgift') ut.problem.push(`${kalla}: övningen ”${b.id || ''}” har ett okänt slag ”${b.slag}” (kryss, lucktext, flerval, urval, matchning, oppen, bild, citat eller tabell) eller inga rader`);
+      if (b.uppgift && bok.poster.find(x => x.b && x.b.uppgift === b.uppgift) === p) {
+        const U = b.uppgift, namn = `${kalla}: övningen ”${U.id || '(utan id)'}”`;
+        if (!U.id) ut.problem.push(`${namn} saknar id (elevens svar sparas på det)`);
+        // urvalet: minst två alternativ, de rätta bland dem (minst ett, inga dubbletter), och hogst minst så många som de rätta
+        if (U.slag === 'urval') {
+          const n = U.alternativ.length, r = Array.isArray(U.svar) ? U.svar : [];
+          if (n < 2) ut.problem.push(`${namn}: urvalet har färre än två alternativ`);
+          if (!r.length || !r.every(i => Number.isInteger(i) && i >= 0 && i < n) || new Set(r).size !== r.length) ut.problem.push(`${namn}: svar ska vara de rätta alternativens index (0–${n - 1}), minst ett`);
+          if (U.hogst !== undefined && !(Number.isInteger(U.hogst) && U.hogst >= r.length)) ut.problem.push(`${namn}: hogst ska vara ett heltal, minst lika många som de rätta`);
+        }
+        // matchningen: minst två begrepp, varje rad (och exempelrad) ett begrepp bland dem, och inget begrepp två gånger i facit
+        if (U.slag === 'matchning') {
+          const n = Array.isArray(U.alternativ) ? U.alternativ.length : 0, f = U.rader.map(x => x.svar);
+          if (n < 2) ut.problem.push(`${namn}: matchningen har färre än två begrepp`);
+          U.rader.forEach((x, k) => { if (!(Number.isInteger(x.svar) && x.svar >= 0 && x.svar < n)) ut.problem.push(`${namn}: rad ${x.etikett || k + 1} saknar facit (svar: begreppets index, 0–${Math.max(n - 1, 0)})`); });
+          if (new Set(f).size !== f.length) ut.problem.push(`${namn}: samma begrepp står två gånger i facit – det kan inte bli rätt på båda`);
+          if (!U.rader.some(x => !x.exempel)) ut.problem.push(`${namn}: matchningen har bara exempelrader`);
+        }
+        if (U.slag === 'kryss') {
+          // kolumn-kryss: varje block har 2–3 kolumner, och varje rad ett facit bland dem
+          let nr = 0;
+          (Array.isArray(U.delar) ? U.delar : [{ kolumner: U.kolumner, staplad: U.staplad, rader: U.rader }]).forEach((del, di) => {
+            const k = Array.isArray(del.kolumner) ? del.kolumner.length : 0;
+            if (k < 2) ut.problem.push(`${namn}${U.delar ? `, block ${di + 1}` : ''}: kolumner ska vara två eller fler namn, t.ex. ['Ja', 'Nej']`);
+            // (staplad kryssruta, 2026-11-26: staplad är true eller saknas)
+            if (del.staplad !== undefined && del.staplad !== true) ut.problem.push(`${namn}${U.delar ? `, block ${di + 1}` : ''}: staplad ska vara true eller saknas`);
+            if (!Array.isArray(del.rader) || !del.rader.length) ut.problem.push(`${namn}${U.delar ? `, block ${di + 1}` : ''}: inga rader`);
+            (del.rader || []).forEach(x => { nr++; if (!(Number.isInteger(x.svar) && x.svar >= 0 && x.svar < k)) ut.problem.push(`${namn}: rad ${nr} saknar facit (svar: kolumnens index, 0–${Math.max(k - 1, 1)})`); });
+          });
+        }
+        // flervalet: varje rad har minst två alternativ och ett facit bland dem
+        if (U.slag === 'flerval') U.rader.forEach((x, k) => {
+          const n = Array.isArray(x.alternativ) ? x.alternativ.length : 0;
+          if (n < 2) ut.problem.push(`${namn}: rad ${k + 1} har färre än två alternativ`);
+          else if (!(Number.isInteger(x.svar) && x.svar >= 0 && x.svar < n)) ut.problem.push(`${namn}: rad ${k + 1} saknar facit (svar: alternativets index, 0–${n - 1})`);
+        });
+        // citatet: stycken (text, eller en lista med punkter); tabellen: rader av celler, lika många som kolumnernas namn
+        const text = t => typeof t === 'string' && t.trim();
+        if (U.slag === 'citat' && !(Array.isArray(U.rader) && U.rader.every(t => text(t) || (Array.isArray(t) && t.length && t.every(text))))) ut.problem.push(`${namn}: citatet saknar text`);
+        if (U.slag === 'tabell') {
+          const bredd = Array.isArray(U.rubriker) ? U.rubriker.length : (U.rader[0] || []).length;
+          if (!U.rader.every(rad => Array.isArray(rad) && rad.length === bredd && rad.every(c => typeof c === 'string'))) ut.problem.push(`${namn}: tabellens rader ska ha lika många celler (text) som kolumnerna`);
+        }
+        if (U.slag === 'lucktext') U.rader.forEach((x, k) => {
+          const s = [].concat(x.svar || []).filter(Boolean);
+          if (!s.length) ut.problem.push(`${namn}: lucka ${k + 1} saknar facit`);
+          else if (!(U.ordbank || []).some(o => normSvar(o) === normSvar(s[0]))) ut.problem.push(`${namn}: facit ”${s[0]}” i lucka ${k + 1} står inte bland begreppen`);
+        });
+        if (U.slag === 'bild') {
+          const B = U.bild || {};
+          if (!B.fil || !(B.bredd > 0) || !(B.hojd > 0)) ut.problem.push(`${namn}: bilden behöver fil, bredd och hojd (bildens mått i pixlar)`);
+          if (!B.beskrivning) ut.problem.push(`${namn}: bilden behöver en beskrivning (för den som inte ser den)`);
+          if (!B.kalla) ut.problem.push(`${namn}: bilden behöver en källa (kalla)`);
+        }
+        if (U.slag === 'oppen' && !(typeof U.prompt === 'string' && U.platshallare && U.prompt.includes(U.platshallare)))
+          ut.problem.push(`${namn}: prompten saknar platshållaren (platshallare), där elevens svar ska stå`);
+        if (U.slag === 'oppen' && U.ettFalt !== undefined && U.ettFalt !== true) ut.problem.push(`${namn}: ettFalt är true eller saknas`);
+      }
       if (b.typ === 'lank') [].concat(b.till || []).filter(id => !ids.includes(id))
         .forEach(id => ut.problem.push(`${kalla}: länk till okänt hjälpmedel ”${id}”`));
+      // en länk till en annan bok: boken finns på den här avsnittssidan, och avsnittet finns i den
+      // (rutan "Vill du gå vidare?", arbetsorder 13: länken går till ett avsnitts början, och texten är avsnittets nummer
+      // och titel)
+      const vid = b.typ === 'vidare' ? `rutan ”${VIDARE_RUBRIK}”: ` : '';
+      // (och länkarna i löptexten, [text](#bok/ankare), 2026-11-11)
+      const iText = [...JSON.stringify(b).matchAll(BOKLANK_INLINE)].map(m => ({ text: m[1], bok: m[2], ankare: m[3] || null }));
+      iText.forEach(l => (ut.textlankar || (ut.textlankar = [])).push({ text: bok.text, niva: bok.niva, mal: l.bok, ankare: l.ankare, lanktext: l.text }));
+      [].concat(b.typ === 'bokref' ? b.lankar.filter(l => l.bok) : b.typ === 'boklank' ? [{ bok: b.bok, text: b.bok }] : b.typ === 'vidare' ? b.lankar.filter(l => !l.href) : [], iText).forEach(l => {
+        const ex = extraFor(l.bok);
+        if (!ex) ut.problem.push(`${kalla}: ${vid}länken ”${l.text}” går till boken ”${l.bok}”, som inte finns på avsnittssidan`);
+        else if (l.ankare && harInnehall(ex.slag.niva.id, l.bok)) {
+          const mal = byggBok(ex.slag.niva.id, l.bok).ankare.get(l.ankare);
+          if (!mal) ut.problem.push(`${kalla}: ${vid}länken ”${l.text}” går till ”${l.ankare}”, som inte finns i ${ex.titel}`);
+          else if (vid && (mal.typ !== 'avsnittsstart' || `${mal.avsnitt.nummer}. ${mal.avsnitt.titel}` !== l.text))
+            ut.problem.push(`${kalla}: ${vid}länken ”${l.text}” går till ”${mal.avsnitt.nummer ? mal.avsnitt.nummer + '. ' : ''}${mal.avsnitt.titel}”` + (mal.typ !== 'avsnittsstart' ? ' (inte ett avsnitts början)' : ''));
+        }
+      });
       // En läsplats (ett block-id) slås upp bland adresserna först: samma namn som en annan rubriks adress ger fel plats
       const a = bok.ankare.get(p.id);
       if (a && a !== p) ut.problem.push(`${kalla}: blockets id ”${p.id}” är också adressen till rubriken ”${renText(a.b ? a.b.text : a.avsnitt.titel)}” – byt id`);
     }
+    // Gränsen för väg 3 (efterpasset, 2026-11-24): en bok med till får inte ha figurer eller formler. En utfyllnadssida
+    // flyttar sidorna efter den ett steg, och då kan en figur hamna på ett annat uppslag än stycket (uppslagsregeln).
+    bok.avsnitt.filter(a => a.till && !['vanster', 'hoger'].includes(a.till)).forEach(a => ut.problem.push(`${bok.id}, ”${a.titel}”: till ska vara 'vanster' eller 'hoger', inte ”${a.till}”`));
+    bok.poster.filter(p => p.typ === 'sidbrytning' && p.b && p.b.till && !['vanster', 'hoger'].includes(p.b.till))
+      .forEach(p => ut.problem.push(`${bok.id}, ”${p.avsnitt.titel}”: en sidbrytning har till ”${p.b.till}” – 'vanster' eller 'hoger'`));
+    if (harTill(bok) && bok.poster.some(p => MED_UPPSLAG.includes(p.typ)))
+      ut.problem.push(`${bok.id}: boken har både vänster- och högersidor (till) och figurer eller formler – det klarar efterpasset inte (se PLATTFORMS-ANDRINGAR)`);
     // Länken till hjälpmedlen står sist i det sista numrerade avsnittet (och i Sammanfattningen), inte i varje avsnitt.
-    // En nivå utöver plattformens tre (Djupdykning) behöver ingen länk.
-    const numrerade = egenNiva(bok.niva) ? [] : bok.delar.filter(d => d.avsnitt.nummer), d = numrerade[numrerade.length - 1];
+    // En djupdykning behöver ingen länk.
+    const numrerade = ddFor(bok.text) ? [] : bok.delar.filter(d => d.avsnitt.nummer), d = numrerade[numrerade.length - 1];
     const sista = d && d.poster.filter(p => p.typ !== 'upphov').pop();
     if (d && (!sista || sista.typ !== 'lank')) ut.varningar.push(`${bok.id}: det sista avsnittet ”${d.avsnitt.titel}” slutar inte med en länk till hjälpmedlen`);
   }
@@ -1498,26 +2693,32 @@
   // inte får plats, ett brott mot brytningsreglerna eller en tunn sida (under 40 %, utom sist i ett avsnitt eller
   // före en sidbrytning).
   function kontrollera() {
-    const ut = { problem: problem.slice(), varningar: [], nivaer: {} };
-    if (harOmslag() && kapitel.illustration && !illustrationer[kapitel.illustration]) ut.problem.push(`kapitel.js: illustrationen ”${kapitel.illustration}” finns inte (Bok.illustration i figurer.js)`);
-    ut.omslag = harOmslag();
+    const ut = { problem: problem.slice(), varningar: [], nivaer: {}, textlankar: [] };
+    // Grindens prov (2026-11-11): textens egna hjälpmedel (föreläsning och musikvideo per avsnitt), och länkarna i
+    // löptexten (fylls i av strukturkoll)
+    ut.textHjalpmedel = Object.fromEntries((info.texter || []).map(t => [t.id, Object.fromEntries(HJALPMEDEL
+      .map(([id]) => [id, textHjalpmedel(t.id, id) && textHjalpmedel(t.id, id).href]).filter(([, v]) => v))]));
+    if (kapitel && kapitel.illustration && !illustrationer[kapitel.illustration]) ut.problem.push(`kapitel.js: illustrationen ”${kapitel.illustration}” finns inte (Bok.illustration i figurer.js)`);
+    ut.omslag = !!kapitel;
     const mobil = matchMedia(MOBIL).matches;
     const storlekar = MALSKARMAR.map(([n, B, H]) => [n, B, H, false]);
     // Mobilen: boken har en list överst (44 px) och en längst ner (52 px), se bok.css
     storlekar.push(mobil ? ['mobilen (det här fönstret)', innerWidth, innerHeight - 96, true] : ['det här fönstret', innerWidth, innerHeight, false]);
     let antalFel = 0;
     const rader = [];
-    // Varje bok: en per nivå, och per text om delkapitlet har texter (nyckeln då "text/nivå")
-    for (const t of texter()) for (const n of info.nivaer) {
-      const nyck = bokNyckel(t.id, n.id), namn = (t.id ? t.titel + ', ' : '') + nivaNamn(n.id);
+    // Varje bok: en per nivå, och per text om delkapitlet har texter (nyckeln då "text/nivå"); varje djupdykning
+    for (const x of allaBocker()) {
+      const t = { id: x.t, titel: x.titel }, n = x.n;
+      const nyck = bokNyckel(t.id, n.id), namn = ddFor(t.id) ? `${ddFor(t.id).slag.niva.namn} ”${t.titel}”` : (t.id ? t.titel + ', ' : '') + nivaNamn(n.id);
       if (!(nyck in nivadata)) { ut.nivaer[nyck] = 'saknas'; rader.push(`${namn}: saknas`); continue; }
       if (!harInnehall(n.id, t.id)) { ut.nivaer[nyck] = 'tom – kommer'; rader.push(`${namn}: tom – kommer`); continue; }
       const bok = byggBok(n.id, t.id), matt = {};
       strukturkoll(bok, ut);
       for (const [mnamn, B, H, m] of storlekar) {
-        const g = geometri(B, H, m), r = bryt(bok, g), { brott, tunna } = regelkoll(r, bok);
+        const g = geometri(B, H, m), r = bryt(bok, g), { brott, tunna, varningar } = regelkoll(r, bok);
+        varningar.forEach(x => ut.varningar.push(`${namn}, ${mnamn}: ${x}`));
         const for_stora = r.sidor.filter(s => s.over).map(s => ({ sida: s.nr, px: s.over }));
-        // Elevens brytning litar på räkningen (provar bara nästan fulla sidor); den ska bli densamma som den provade
+        // Elevens brytning litar på räkningen (provar bara nära 40 %-gränsen); den ska bli densamma som den provade
         const spar = x => x.sidor.map(s => s.poster.map(p => p.id).join(',')).join('|');
         if (spar(paginera(bok, g, false)) !== spar(r)) brott.push('elevens snabba brytning skiljer sig från den provade (räkningen stämmer inte)');
         antalFel += for_stora.length + brott.length + tunna.length;
@@ -1532,6 +2733,11 @@
     // Grindens prov: rubrikernas adresser i boken som visas (adress → block)
     // (rubrikernas adresser räknas per nivå: avsnitt-id-n är den n:te rubriken i avsnittet på just den nivån)
     if (nivaId) { ut.ankare = [...byggBok(nivaId).ankare].map(([a, p]) => [adress(a).slice(1), p.id]); ut.niva = nivaId; }
+    else {
+      // en sida utan nivåer (bara fristående böcker): adresserna i den första boken med innehåll
+      const ex = fristaende().find(d => harInnehall(d.slag.niva.id, d.t));
+      if (ex) ut.ankare = [...byggBok(ex.slag.niva.id, ex.t).ankare].map(([a, p]) => [ex.t + '/' + a, p.id]);
+    }
     ut.gron = !ut.problem.length && !antalFel;
     document.body.dataset.kontroll = JSON.stringify(ut);
     let p = document.querySelector('.kontrollpanel');
@@ -1559,6 +2765,10 @@
         if (!t.id || !/^[a-z0-9-]+$/.test(t.id) || info.texter.findIndex(x => x.id === t.id) !== i) anmal(`delkapitel.js: text ${i + 1} behöver ett eget id (a–z, 0–9, -), det blir mappen innehall/<id>/`);
         if (!t.titel) anmal(`delkapitel.js: texten ”${t.id}” saknar titel`);
       });
+      SLAG.forEach(s => (info[s.lista] || []).forEach((d, i, l) => {
+        if (!d.id || !/^[a-z0-9-]+$/.test(d.id) || l.findIndex(x => x.id === d.id) !== i) anmal(`delkapitel.js: ${s.lista}: bok ${i + 1} behöver ett eget id (a–z, 0–9, -)`);
+        if (!d.titel || !d.fil) anmal(`delkapitel.js: ${s.lista}: boken ”${d.id}” behöver titel och fil`);
+      }));
       // som i plattformens andra böcker: "Fysik – Kraft och rörelse – 1. Repetition"
       const smulor = (info.smulor || [info.amne]).map(x => typeof x === 'string' ? x : x.text);
       document.title = smulor.concat(delkapitelNamn()).filter(Boolean).join(' – ');
@@ -1566,13 +2776,18 @@
       kontroll = adress.has('kontroll');
       provaRubrikSist = kontroll && adress.get('prova') === 'rubrik-sist';   // grindens negativa prov, se paginera
       provaLangsam = kontroll && adress.get('prova') === 'langsam';
+      provaRuta = kontroll && ['formel-skild', 'exempel-delat', 'svar-ensam', 'prova-delad', 'exempel-mellanled', 'punktlista-delad', 'rader-mellanled', 'punkt-ensam'].includes(adress.get('prova')) ? adress.get('prova') : null;
+      provaVidare = kontroll && adress.get('prova') === 'vidare-fel';           // rutan "Vill du gå vidare?" (arbetsorder 13)
+    provaTextlank = kontroll && adress.get('prova') === 'textlank-fel';       // en länk i löptexten (2026-11-11)
+      provaExempelHelt = kontroll && adress.get('prova') === 'exempel-helt';    // exempelregeln avstängd (arbetsorder 13)
+      provaListaHel = kontroll && adress.get('prova') === 'punktlista-hel';     // …för punktlistor (arbetsorder 31)
       // Bladvändning På (blad) eller Av (direkt); den som valt "Snabb" (före 2026-11-04) får På
       vandning = lager.hamta(nyckel('vandning'), 'blad') === 'direkt' ? 'direkt' : 'blad';
       helskarm = lager.hamta(nyckel('lashelskarm'), true);
       reglage = lager.hamta(nyckel('lasreglage'), 'alltid');
       byggHubb();
       byggBokram();
-      Promise.all([laddaKapitel(), ...texter().flatMap(t => info.nivaer.map(n => laddaNiva(n, t.id)))]).then(() => {
+      Promise.all([laddaKapitel(), ...allaBocker().map(x => laddaNiva(x.n, x.t))]).then(() => {
         // Texten: den i adressen (?text=), den eleven läste senast, annars den första som har innehåll
         if (info.texter) textId = [adress.get('text'), lager.hamta(nyckel('text'), null), ...info.texter.map(t => t.id)]
           .find(t => t && info.texter.some(x => x.id === t) && info.nivaer.some(n => harInnehall(n.id, t))) || info.texter[0].id;
@@ -1582,11 +2797,11 @@
         // En adress som pekar på en rubrik (#atomer-2) öppnar boken där. Hubben läggs under i historiken, så att
         // Stäng och bakåt leder dit och inte bort från delkapitlet.
         const mal = platsIAdressen();
-        if (mal && nivaId) { history.replaceState(null, '', utanHash()); oppnaAdress(mal); }
+        if (mal && (nivaId || extraFor(mal.split('/')[0]))) { history.replaceState(null, '', utanHash()); oppnaAdress(mal); }
         // Brytningen mäter texten: när typsnitten har laddats görs den om (och sparas), och först då kontrolleras boken.
         // Omslagets typsnitt laddas med (Marcellus används bara där), så att titeln mäts i rätt typsnitt.
         const typsnitt = !document.fonts ? [] : [document.fonts.ready,
-          ...(harOmslag() ? ['30px "Marcellus SC"', '50px "Marcellus"'].map(f => document.fonts.load(f).catch(() => {})) : [])];
+          ...(kapitel ? ['30px "Marcellus SC"', '50px "Marcellus"'].map(f => document.fonts.load(f).catch(() => {})) : [])];
         Promise.all(typsnitt).then(() => {
           typsnittKlara = true;
           Object.values(bocker).forEach(b => { b.brytningar = {}; });
@@ -1606,6 +2821,9 @@
       ['titel', 'illustration'].forEach(k => { if (!kapitel[k]) anmal(`kapitel.js: omslaget saknar ${k}`); });
     },
     blocktyp(namn, fn) { blocktyper[namn] = fn; },
+    uppgiftRattning,                                 // övningarnas rättning (ren funktion), för grinden
+    kopieraTillAI,                                   // AI-återkopplingen (PILOT 2026-12-04: också elevbokens AI-hjälp)
+    pdfModell: () => info ? pdfModell() : null,      // Ladda ned PDF (PILOT 2026-12-04): avsnittet som dokumentets modell
     figur(namn, fn) { figurer[namn] = fn; },
     illustration(namn, fn) { illustrationer[namn] = fn; },
     get sida() { return nr; },
@@ -1630,19 +2848,43 @@
     // ett uppvärmningsvarv som inte räknas, sedan `varv` mätvarv (minst 5): medianen och det längsta per bok.
     // Sidans väntande layout (till exempel efter ett nytt fönstermått) görs före varje brytning, så att den inte räknas in.
     brytTid(varv = 5) {
-      if (!nivaId) return null;
+      // (en sida med bara fristående böcker har ingen vald nivå, men böcker att mäta)
+      if (!allaBocker().some(x => harInnehall(x.n.id, x.t))) return null;
       varv = Math.max(5, varv);
       const median = a => { const s = a.slice().sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
       const rund = x => Math.round(10 * x) / 10;
-      const ut = texter().flatMap(t => info.nivaer.filter(n => harInnehall(n.id, t.id)).map(n => {
-        const bok = byggBok(n.id, t.id);
+      // varje bok: texterna på varje nivå och djupdykningarna
+      const ut = allaBocker().filter(x => harInnehall(x.n.id, x.t)).map(({ t, n }) => {
+        const bok = byggBok(n.id, t);
         const ettVarv = () => Math.max(...MALSKARMAR.map(([, B, H]) => { void document.body.offsetHeight; return paginera(bok, geometri(B, H, false), false).ms; }));
         ettVarv();                                                     // uppvärmning, räknas inte
         const tider = Array.from({ length: varv }, ettVarv);
-        return { bok: bokNyckel(t.id, n.id), median: rund(median(tider)), max: rund(Math.max(...tider)), varv: tider };
-      }));
+        return { bok: bokNyckel(t, n.id), median: rund(median(tider)), max: rund(Math.max(...tider)), varv: tider };
+      });
       if (oppen) { aktuell = null; layout(); rita(null); }
       return { bocker: ut, median: Math.max(...ut.map(b => b.median)), max: Math.max(...ut.map(b => b.max)) };
+    },
+    // Sidindelningen för varje bok med innehåll, för jämförelsen före och efter en ändring i brytningen
+    // (verktyg/brytning-jamfor.js, 2026-11-08): Chromebookens två mått och det här fönstret (mobilen: mobilens mått),
+    // elevens brytning och kontrollägets provade. Varje sida: blockens id, och för en provad sida fyllnaden och det som
+    // inte får plats. Ändrar inget i boken.
+    sidindelning() {
+      const mobil = matchMedia(MOBIL).matches;
+      const storlekar = MALSKARMAR.map(([n, B, H]) => [n, B, H, false]);
+      storlekar.push(mobil ? ['mobilen (det här fönstret)', innerWidth, innerHeight - 96, true] : ['det här fönstret', innerWidth, innerHeight, false]);
+      // (en punktlistas punkter räknas som listan: dess id en gång per sida, arbetsorder 16)
+      // (och raderna i rader i följd som blocket, arbetsorder 21)
+      // (och ett citats stycken som citatet, 2026-11-25)
+      const ids = s => s.poster.map(p => p.typ === 'punktdel' || p.typ === 'raddel' || (p.typ === 'uppgiftscitat' && p.ruta) ? p.ruta.id : p.id).filter((x, i, a) => x !== a[i - 1]);
+      const spar = r => r.sidor.map(s => ids(s).join(',') + (s.over ? ` +${s.over}` : '') + (s.fyll !== undefined ? ` ${s.fyll.toFixed(4)}` : ''));
+      const ut = {};
+      for (const x of allaBocker().filter(x => harInnehall(x.n.id, x.t))) {
+        const bok = byggBok(x.n.id, x.t), m = {};
+        for (const [mnamn, B, H, mb] of storlekar) { const g = geometri(B, H, mb); m[mnamn] = { elev: spar(paginera(bok, g, false)), provad: spar(paginera(bok, g, true)) }; }
+        ut[bokNyckel(x.t, x.n.id)] = m;
+      }
+      if (oppen) { aktuell = null; layout(); rita(null); }
+      return ut;
     },
     gaTill: n => { if (oppen) gaTill(n, { hopp: true }); else oppnaBok(n); }
   };

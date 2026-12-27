@@ -105,6 +105,27 @@ main.sida {
 .flik-innehall { font-size: 19px; line-height: 1.7; }
 .flik-innehall.dold { display: none; }
 .flik-innehall .intro { font-style: italic; color: var(--dampad); margin-bottom: 1.5rem; text-align: center; }
+/* Djupdykningarna längst ned i Läs ("Vill du veta mer?"): plattformens kort (geografi.css, Djupdykningar), här
+   knappar som öppnar djupdykningen som en egen bok. brass → --accent-2, paper-light → --papper-ljus. */
+.vill-veta-mer { margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid rgba(27, 42, 54, 0.15); }
+.vill-veta-mer h2 { font-family: var(--rubrik); font-weight: 400; color: var(--black); line-height: 1.15; }
+.fordj-kort-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.fordj-kort { display: flex; align-items: flex-start; gap: 0.85rem; background-color: var(--papper-ljus);
+  border: 1px solid rgba(27, 42, 54, 0.14); border-left: 3px solid var(--accent-2); border-radius: 3px; padding: 1rem 1.1rem;
+  color: inherit; transition: background-color 0.15s ease, transform 0.15s ease;
+  font: inherit; text-align: left; cursor: pointer; }                 /* (knapp i stället för länk) */
+.fordj-kort:hover { background-color: #faf4e4; transform: translateY(-1px); }
+.fordj-kort[aria-disabled="true"] { opacity: .55; cursor: default; transform: none; }
+.fordj-kort-text { display: flex; flex-direction: column; gap: 0.2rem; }
+.fordj-kort-titel { font-family: var(--rubrik); color: var(--black); font-size: 1.05rem; letter-spacing: 0.03em; }
+.fordj-kort-ingress { font-size: 0.95rem; line-height: 1.4; color: var(--dampad); }   /* arbetsorder 19 */
+/* Nästa steg (arbetsorder 11): blocket under djupdykningarna i samma stil, med indigo kant; övningsböckerna överst i
+   fliken Öva och en stödbok (på sin egen sida) i Läs, utan rubrik och linje ovanför */
+.vill-veta-mer.nasta-steg .fordj-kort { border-left-color: var(--accent); }
+.vill-veta-mer.stodbocker, .vill-veta-mer.ovningsbocker, .vill-veta-mer.repetitionsbocker { margin-top: 0; padding-top: 0; border-top: none; }
+/* en sida utan flikrad (flikar: false): lika mycket luft under bannern som flikraden ger */
+.flikar-rad[hidden] + .flik-innehall { margin-top: 2.25rem; }
+.vill-veta-mer.ovningsbocker + .flik-ram { margin-top: 1.5rem; }
 .flik-ram { display: block; width: 100%; height: 75vh; border: 1px solid rgba(27, 42, 54, .18); border-radius: 4px;
   background: var(--papper-ljus); }
 
@@ -113,7 +134,7 @@ main.sida {
   width: fit-content; max-width: 100%; background: var(--papper-ljus);
   border: 1px solid rgba(160, 125, 47, .35); border-radius: 8px; padding: .45rem .7rem;
 }
-.underdel-valjare[hidden] { display: none; }
+.underdel-valjare[hidden], .niva-valjare[hidden], .flikar-rad[hidden], .flik-innehall .intro[hidden] { display: none; }
 .underdel-knapp {
   display: flex; align-items: center; gap: .6rem; background-color: var(--papper-ljus);
   border: 1px solid rgba(27, 42, 54, .18); border-radius: 4px; padding: .45rem .9rem; cursor: pointer;
@@ -123,6 +144,22 @@ main.sida {
 .underdel-knapp.aktiv { background-color: var(--accent); border-color: var(--accent); }
 .underdel-knapp.aktiv .underdel-bokstav, .underdel-knapp.aktiv .underdel-titel { color: var(--papper); }
 .underdel-knapp[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }   /* en text utan innehåll: "kommer" */
+/* Textvalet i en hjälpmedelsflik (föreläsning och musikvideo per avsnitt, 2026-11-11): samma utseende som textvalet
+   i Läs, men egna klasser – .underdel-knapp är Läs-flikens */
+.flik-texter {
+  display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin: 0 auto 1.25rem;
+  width: fit-content; max-width: 100%; background: var(--papper-ljus);
+  border: 1px solid rgba(160, 125, 47, .35); border-radius: 8px; padding: .45rem .7rem;
+}
+.flik-text {
+  display: flex; align-items: center; gap: .6rem; background-color: var(--papper-ljus);
+  border: 1px solid rgba(27, 42, 54, .18); border-radius: 4px; padding: .45rem .9rem; cursor: pointer;
+  text-align: left; line-height: normal; transition: background-color .15s ease, border-color .15s ease;
+}
+.flik-text:hover { background-color: #faf4e4; }
+.flik-text.aktiv { background-color: var(--accent); border-color: var(--accent); }
+.flik-text.aktiv .underdel-bokstav, .flik-text.aktiv .underdel-titel { color: var(--papper); }
+.flik-text[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
 .underdel-bokstav { font-family: var(--rubrik); font-size: 1.35rem; line-height: 1; color: var(--accent-2-mork); }
 .underdel-titel { font-family: var(--text); font-size: .95rem; color: var(--dampad); }
 
@@ -159,10 +196,10 @@ main.sida {
   font-style: italic; color: var(--dampad); font-size: .98rem; }
 
 @media (max-width: 600px) {
-  .underdel-knapp { width: 100%; }
-  .flikar-rad { gap: .3rem .7rem; flex-wrap: wrap; }       /* fyra flikar på en rad också i en mobil */
-  .flik { font-size: .82rem; letter-spacing: .06em; padding: .6rem .2rem; }
-  .niva-valjare { flex-wrap: wrap; }                         /* fyra nivåer (med Djupdykning) ryms inte på en rad */
+  .underdel-knapp, .flik-text { width: 100%; }
+  .flikar-rad { gap: .3rem .5rem; flex-wrap: wrap; }       /* fem flikar på en rad också i en mobil (2026-11-11) */
+  .flik { font-size: .76rem; letter-spacing: .03em; padding: .6rem .15rem; }
+  .niva-valjare { flex-wrap: wrap; }                         /* fler än tre nivåer ryms inte på en rad */
   .niva-valjare .niva-knapp { padding: .45rem .55rem; letter-spacing: .04em; }
 }
 
@@ -205,6 +242,14 @@ a.kapitel-kort:hover { background-color: #faf4e4; transform: translateY(-1px); }
 .huvudelevbok-kort h3 { font-family: var(--rubrik); font-weight: 400; color: var(--black); font-size: 1.2rem; letter-spacing: .03em;
   line-height: 1.15; margin: 0 0 .25rem; }
 .huvudelevbok-kort + .huvudelevbok-kort { margin-top: 1rem; }
+/* Nästa steg på startsidan (arbetsorder 11): listan över kapitlen med Nästa steg och, bredvid den, Matematiken i
+   fysiken. Bredvid varandra på en bred skärm, under varandra på mobilen. */
+.nasta-steg-delar { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; align-items: start; }
+.nasta-steg-lista { display: flex; flex-direction: column; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.matematik-kort { border-left-color: var(--accent-2-mork); }
+.matematik-kort .ikon { flex: 0 0 auto; width: 32px; height: 32px; color: var(--black); }
+.matematik-kort .ikon svg { display: block; width: 100%; height: 100%; }
+@media (max-width: 699px) { .nasta-steg-delar { grid-template-columns: 1fr; } }
 
 .resurser-rad { display: flex; flex-wrap: wrap; gap: .85rem; justify-content: center; }
 .resurs-kort {
@@ -288,6 +333,14 @@ a.resurs-kort:hover { background-color: #faf4e4; transform: translateY(-1px); }
   font-family: var(--rubrik); font-size: 13px; line-height: 1.2; text-align: center; opacity: .75;
 }
 .las-knapp.bok-innehall { border-color: transparent; opacity: .55; }
+/* Ladda ned PDF (PILOT, Joachim 2026-12-04, bara Samhälles motorkopia): under Innehåll och i samma stil; på mobilen i
+   Innehållspanelen (bok.js: laddaNedPdf). Bara i läsboken: i Öva och Nationella prov är knappen dold. */
+.las-knapp.bok-pdf { border-color: transparent; opacity: .55; }
+.las-knapp[hidden], .meny-pdf[hidden] { display: none; }
+.las-knapp[disabled] { cursor: progress; }
+.meny-pdf { margin: 1em 0 0; }
+.meny-pdf .las-x { margin-right: .35em; }
+.bokapp:not(.smal) .meny-pdf { display: none; }
 .las-knapp:hover { opacity: 1; background: rgba(232, 227, 213, .08); }
 .las-x { font-family: var(--text); font-size: 17px; line-height: 1; }
 .las-botten { display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -437,6 +490,17 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 .b-punkter { list-style: none; margin: 0 0 .6em; padding: 0; }
 .b-punkter li { position: relative; padding-left: 1.05em; margin-bottom: .28em; }
+/* en punkt ur en punktlista som får delas (arbetsorder 16): samma avstånd som mellan punkterna i en hel lista, och
+   listans marginal under den sista – höjden blir densamma som den hela listans */
+.b-punktdel:not(.pd-sista) { margin-bottom: .28em; }
+/* …utom sist på sidan: ingen marginal under, som sidans sista block (brytningen räknar så). Regeln ovan vann över
+   .sidinnehall > :last-child (samma specificitet, senare i filen); den här är mer specifik och står efter den
+   (Samhälles kopia, 2026-11-26: Läsa: Beslutsfattande s. 41 blev 5 px för hög). Punktens egen marginal går genom
+   listan (ingen kant under), så också den sista punkten i en lista sist på sidan – eller sist före raden
+   "Fortsätter på nästa sida" – får ingen marginal under; punkterna före den har kvar sina 0,28 em. */
+.sidinnehall > .b-punktdel:last-child,
+.sidinnehall > .b-punkter:last-child > li:last-child,
+.sidinnehall > .b-punkter:has(+ .b-fortsatter:last-child) > li:last-child { margin-bottom: 0; }
 .b-punkter li::before {
   content: ""; position: absolute; left: .1em; top: .6em; width: .3em; height: .3em;
   background: var(--accent-2); transform: rotate(45deg);
@@ -449,6 +513,11 @@ sub, sup { font-size: .7em; line-height: 0; }
 .b-ruta p:last-child, .b-ruta .b-punkter:last-child, .b-ruta li:last-child { margin-bottom: 0; }
 .b-ruta-definition { font-size: 1.12em; padding: .6em .9em; }
 .b-ruta .b-ruta-fundera { font-style: italic; margin: .35em 0 0; }   /* ruta.fundera: kursiv och sist i rutan */
+/* Titta efter (Joachim 2026-12-05, Samhälles motorkopia): plattformens .bildguide (css/geografi.css) – papper-ljus,
+   mässingskant till vänster, rubriken i mässing med spärrning. I Enkel överst i bildblocket (bild.guide), direkt ovanför
+   bilden. */
+.b-ruta-bildguide { background: var(--papper-ljus); border: 0; border-left: 3px solid var(--accent-2); border-radius: 0 3px 3px 0; }
+.b-ruta-bildguide h4 { color: var(--accent-2-mork); letter-spacing: .1em; font-size: .9em; margin-bottom: .3em; }
 
 .b-jamforelse { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.3em; margin: .3em 0 .6em; }
 .b-jamforelse section { border-top: 2px solid var(--accent-2); padding-top: .3em; }
@@ -472,6 +541,41 @@ sub, sup { font-size: .7em; line-height: 0; }
 .b-exempel h4 { font-family: var(--rubrik); font-weight: 400; font-size: 1em; margin: 0 0 .15em; color: var(--dampad); }
 .b-exempel p { margin: 0 0 .25em; }
 
+/* Nästa steg (arbetsorder 11). FORMEL: uttrycket stort och centrerat på en rad, förklaringen under i mindre stil.
+   Uttrycket bryts aldrig: är spalten för smal krymper det (--b: uttryckets bredd i em, bok.js formelBredd; 100cqi är
+   sidinnehållets bredd, se .sidinnehall). */
+.b-formel-rad { flex-direction: column; gap: .3em; text-align: center; }
+.b-formel-rad .formel-uttryck { font-size: min(1.75em, calc((100cqi - 1.8em) / var(--b))); max-width: 100%; }
+.formel-forklaring { font-size: .84em; line-height: 1.3; color: var(--dampad); margin: 0 !important; }
+/* EXEMPEL och PROVA: en ruta i rader (en post per rad, så att ett långt exempel kan brytas mellan raderna) */
+.b-rutarad { background: linear-gradient(var(--ruta-ton), var(--ruta-ton)), var(--papper-ljus);
+  border-left: 3px solid var(--accent-2); padding: 0 .85em; margin: 0 !important; }
+.b-rutarad p { margin: 0 !important; }
+.b-rutarad.rr-ny { padding-top: .45em; }
+.b-rutarad.rr-forsta { padding-top: .5em; margin-top: .7em !important; border-top-right-radius: 2px; }
+.b-rutarad.rr-sista { padding-bottom: .55em; margin-bottom: .7em !important; border-bottom-right-radius: 2px; }
+.sidinnehall > .b-rutarad:first-child { margin-top: 0 !important; }
+.sidinnehall > .b-rutarad:last-child { margin-bottom: 0 !important; }
+.b-rutarad h4 { font-family: var(--rubrik); font-weight: 400; font-size: 1em; margin: 0 0 .25em; color: var(--accent); }
+.rr-prova { border-left-color: var(--accent); }
+.ex-ord { font-weight: 620; }
+/* Rader i följd (mellanled): var och en på sin rad, mellanrummen står kvar */
+.b-rader { margin: 0 0 .55em; }
+/* en rad ur rader i följd som får delas (arbetsorder 21): ingen marginal mellan raderna, blockets under den sista */
+.b-raddel:not(.rd-sista) { margin-bottom: 0; }
+.b-rad { white-space: pre-wrap; }
+.b-numrerad { margin: 0 0 .6em; padding-left: 1.6em; }
+.b-numrerad li { margin-bottom: .28em; padding-left: .2em; }
+.b-numrerad li::marker { font-weight: 600; color: var(--accent-2-mork); }
+/* Länkar till en annan bok: "Matematik du behöver:" / "Används i Nästa steg:" överst i avsnittet */
+.b-bokref { font-size: .86em; line-height: 1.35; color: var(--dampad); margin: 0 0 .6em !important; }
+.bokref-etikett { font-variant-caps: all-small-caps; letter-spacing: .05em; color: var(--accent-2-mork); }
+.bok-lank, .bok-lank-sida { color: var(--accent); text-decoration: underline dotted rgba(74, 45, 102, .45); text-underline-offset: .2em; }
+.bok-lank:hover, .bok-lank-sida:hover { text-decoration-style: solid; }
+.b-boklank { font-family: var(--rubrik); }
+.b-boklank .bok-lank { text-decoration: none; }
+.b-boklank .bok-lank:hover { text-decoration: underline; text-underline-offset: .15em; }
+
 .b-tabell { margin: .4em 0 .7em; }
 .b-tabell table { border-collapse: collapse; font-variant-numeric: tabular-nums lining-nums; }
 .b-tabell th, .b-tabell td { text-align: left; padding: .16em 1.1em .16em 0; border-bottom: 1px solid var(--linje); }
@@ -490,11 +594,13 @@ sub, sup { font-size: .7em; line-height: 0; }
 
 /* Länken ut till hjälpmedlen (blocktypen lank), t.ex. i slutet av ett avsnitt. Den står i sidans fot (bok.js:
    byggSida): en tyst rad under en tunn linje, i stället för det mesta av sidans nedre marginal. */
-.sidfot { margin: 0 8%; padding: .25em 0 .4em; border-top: 1px solid var(--linje); font-size: .76em; line-height: 1.2; }
+.sidfot { margin: 0 8%; padding: .15em 0 .3em; border-top: 1px solid var(--linje); font-size: .76em; line-height: 1.2; }  /* (luften minskad 2026-11-11, se .b-lank) */
 .sida.har-fot .sidinnehall { padding-bottom: .25em; }
 .sida.har-fot .mer-hint { bottom: 2.4em; }
 @media (max-width: 599px) { .sidfot { margin: 0 6%; } }
-.b-lank { display: flex; flex-wrap: wrap; gap: .2em 1.6em; font-family: var(--rubrik); }
+/* (2026-11-11) tätare radavstånd: med Musikvideo blir Sammanfattningens rad ofta två rader, och då ska foten inte ta
+   mer plats än nödvändigt */
+.b-lank { display: flex; flex-wrap: wrap; gap: 0 1.6em; line-height: 1.1; font-family: var(--rubrik); }
 .lank-post { color: var(--accent); text-decoration: none; }
 a.lank-post:hover { text-decoration: underline; text-underline-offset: .15em; }
 .lank-post.kommer { color: var(--dampad); opacity: .8; }
@@ -503,6 +609,9 @@ a.lank-post:hover { text-decoration: underline; text-underline-offset: .15em; }
 .b-figur { margin: .5em 0 .7em; }
 .figur-bild svg { display: block; width: 100%; height: auto; max-height: calc(var(--sh) * .32); margin: 0 auto; }
 .b-figur figcaption { font-size: .86em; color: var(--dampad); margin-top: .3em; line-height: 1.3; }
+/* En bild i texten (blocktypen bild, 2026-12-05): bredden ur sidhöjden och måtten – högst 45 % av sidhöjden, som fotona */
+.b-bild .b-bild-guide { margin: 0 0 .5em; }
+.b-bild img { display: block; margin: 0 auto; height: auto; width: min(100%, calc(var(--sh) * .45 * var(--kvot, 1))); }
 /* Bildfiguren ('bild', figurer.js): liten i texten och klickbar till större. Bredden (--bild-b) räknar motorn ur
    bildens mått i data och sidmåttet (bildMatt i bok.js): högst 35 % av sidhöjden med bildtexten, högst spaltens
    bredd. Höjden följer bildens proportioner (aspect-ratio i data), så att den är densamma innan bilden laddats. */
@@ -601,8 +710,523 @@ a.lank-post:hover { text-decoration: underline; text-underline-offset: .15em; }
 .fig-kanon { fill: var(--black); }
 .fig-kanon-bana path.fig-pil { fill: none; }
 .fig-pil.fig-kanon-runt { fill: none; stroke-dasharray: 6 5; }
+.figur-bild svg[data-newtons-kanon] { max-height: calc(var(--sh) * .48); }      /* jorden och banorna behöver plats */
+.fig-hiss-stump { fill: var(--dampad); }
+.fig-hiss-fransar { stroke: var(--dampad); stroke-width: 1.2; stroke-linecap: round; }
 .fig-bildpil-text { font-family: var(--text); font-size: calc(18px * var(--bp-k, 1)); font-weight: 650; fill: #b3261e; text-anchor: middle;
   paint-order: stroke; stroke: #fff; stroke-width: calc(5px * var(--bp-k, 1)); stroke-linejoin: round; }
+/* Två paneler (figurer.js: paneler): bredvid varandra lika stora som en figur på 440 enheter med samma höjdgräns
+   (--fig-kvot = 440 / höjden). Blir texten under 14 px när de står bredvid varandra staplas de under varandra, så
+   stora att den minsta texten blir 14 px: gränsen är 440 · 14 / minsta texten (i figurens enheter), storleken
+   220 · 14 / minsta texten. Sidinnehållet är containern, så brytningen mäter samma sak som eleven ser. */
+.fig-paneler { display: flex; justify-content: center; margin: 0 auto; max-width: calc(var(--sh) * .32 * var(--fig-kvot)); }
+.figur-bild .fig-paneler svg { flex: 1 1 0; min-width: 0; width: 50%; max-height: none; margin: 0; }
+/* fallande_hiss: minsta texten är displayen (13), alltså staplad under 474 px; staplad blir displayen 14,5, och den
+   högra panelen flyttas 20 enheter åt vänster så att korgarna står rakt under varandra */
+@container (max-width: 473.9px) {
+  .fig-paneler[data-paneler="fallande_hiss"] { flex-direction: column; align-items: center; gap: .45em; max-width: none; }
+  .figur-bild .fig-paneler[data-paneler="fallande_hiss"] svg { flex: none; width: min(100%, 213px); }
+  .fig-paneler[data-paneler="fallande_hiss"] svg + svg { translate: -9.091% 0; }
+  .fig-paneler[data-paneler="fallande_hiss"] .fig-hiss-display { font-size: 14.5px; }
+}
+/* jord_och_mane: minsta texten är 15,5 (tyngden och vågens display), alltså staplad under 397 px, 199 px bred */
+.fig-jm-jord { fill: #d3d8a8; }                                     /* grönaktig sand: syns mot papperets sandfärg */
+.fig-jm-jord-kant { stroke: #8fae6e; stroke-width: 3.5; }
+.fig-jm-mane { fill: #dcdcd8; }
+.fig-jm-mane-kant { stroke: #9b9b95; stroke-width: 2; }
+.fig-jm-krater { fill: #c4c4bf; stroke: #a3a39d; stroke-width: 1; }
+.fig-jm-display { fill: #f7f5ef; stroke: #8f846f; stroke-width: 1; }
+.fig-jm-vag { font-size: 15.5px; font-weight: 600; }
+/* Rymdfigurerna (kapitel I Materia och universum, order 9, 2026-11-07): solen, planeterna, jordens inre, månen och
+   natthalvan. Jordklotet, månfaserna och årstiderna är runda figurer och får upp till 45 % av sidhöjden, som kanonen. */
+.fig-sol { fill: #f2c27b; stroke: #c98a3a; stroke-width: 1.5; }
+.fig-kropp, .fig-ae-prick { stroke: #56606a; stroke-width: .8; }
+.fig-jord-mantel { fill: #e8d3b0; }
+.fig-jord-karna { fill: #e3a86f; stroke: #c48458; stroke-width: 1.2; }
+.fig-jorden-natt { fill: rgba(27, 42, 54, .5); }
+.fig-mane-mork { fill: #4a4f5a; stroke: #2f333b; stroke-width: 1; }
+.fig-mane-ljus { fill: #f3f1e8; }
+.fig-axel { stroke: var(--black); stroke-width: 1.8; }
+.figur-bild svg[data-rymd="jordklot_tyngd"], .figur-bild svg[data-rymd="manfaser"],
+.figur-bild svg[data-rymd="arstider"] { max-height: calc(var(--sh) * .45); }
+/* Diagram och vektorer på rutat papper (Nästa steg, arbetsorder 11): rutnätet tunt, axlarna och graferna i bläck och
+   indigo, ytorna i två ljusa toner, Δ-linjerna streckade i guld. Texten 19 enheter: minst 14 px också i mobilens spalt.
+   Ett diagram får som de runda figurerna upp till 45 % av sidhöjden, så att texten inte krymper under 14 px. */
+.fig-rutnat { stroke: rgba(27, 42, 54, .16); stroke-width: 1; }
+.fig-pil.fig-axel-pil { stroke: var(--black); stroke-width: 1.6; }
+.fig-pilspets.fig-axel-pil { fill: var(--black); }
+.fig-graf { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.fig-graf-punkt { fill: var(--accent); }
+.fig-yta-1 { fill: rgba(160, 125, 47, .26); }
+.fig-yta-2 { fill: rgba(74, 45, 102, .14); }
+.fig-delta { stroke: var(--accent-2-mork); stroke-width: 1.8; stroke-dasharray: 5 4; }
+/* Kaströrelse och cirkelrörelse (IV C, arbetsorder 16): text 19 enheter som diagrammen, kraftpilarna i kraftpilarnas
+   färg; den kastade bollen i indigo, den släppta i sand; banor och raka banor streckade */
+.fig-kast-text { font-size: 19px; }
+.fig-kast-pil-text { fill: var(--accent-2-mork); font-weight: 600; }
+.fig-kast-vx-text { fill: var(--accent); font-weight: 600; }
+.fig-kast-vy-text { fill: var(--accent-2-mork); font-weight: 600; }
+.fig-hus { fill: #e6dcc6; stroke: var(--dampad); stroke-width: 1.6; }
+.fig-hus-fonster { fill: #cddbe6; stroke: var(--dampad); stroke-width: 1; }
+.fig-kast-boll { stroke: var(--black); stroke-width: 1.2; }
+.fig-kast-kastad { fill: var(--accent); }
+.fig-kast-slappt { fill: #d6c08f; }
+.fig-kast-bana, .fig-kast-bana-v { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 6 5; opacity: .75; }
+.fig-kast-bana-v { stroke-dasharray: none; stroke-width: 2.4; opacity: 1; }
+.fig-kast-hojd { stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 4 4; }
+.fig-kast-landning, .fig-kast-start { fill: var(--accent); }
+.fig-pil.fig-kast-vx { stroke: var(--accent); }
+.fig-pilspets.fig-kast-vx { fill: var(--accent); }
+.fig-cirkel-bana { fill: none; stroke: var(--dampad); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.fig-cirkel-mitt { fill: var(--black); }
+.fig-cirkel-mittkors { stroke: var(--black); stroke-width: 2; }
+.fig-pil.fig-cirkel-riktning { stroke: var(--dampad); stroke-width: 1.8; fill: none; }
+.fig-pilspets.fig-cirkel-riktning { fill: var(--dampad); }
+.fig-pil.fig-tangent { stroke: var(--accent); stroke-dasharray: 7 5; }
+.fig-pilspets.fig-tangent { fill: var(--accent); }
+.fig-vag { fill: #d9d4c7; stroke: var(--dampad); stroke-width: 1.6; }
+.fig-vag-mitt { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 10 8; }
+.fig-bil rect { fill: var(--accent); stroke: var(--black); stroke-width: 1.2; }
+.fig-bil rect.fig-bil-ruta { fill: #cddbe6; }
+/* Stabilitet, hopp och krock (IV D, arbetsorder 17) */
+.fig-lada { fill: #e6dcc6; stroke: var(--black); stroke-width: 1.6; }
+.fig-tyngdpunkt { fill: var(--accent-2-mork); stroke: #fff; stroke-width: 1.5; }
+.fig-lodlinje { stroke: var(--accent-2-mork); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.fig-stodyta { stroke: var(--accent); stroke-width: 5; stroke-linecap: butt; }
+.fig-pil.fig-stab-pil { fill: none; stroke-width: 2; }
+.fig-pil.fig-stab-tillbaka { stroke: var(--accent); } .fig-pilspets.fig-stab-tillbaka { fill: var(--accent); }
+.fig-pil.fig-stab-valter { stroke: #b3261e; } .fig-pilspets.fig-stab-valter { fill: #b3261e; }
+.fig-stab-valter-text { fill: #b3261e; font-weight: 600; }
+.fig-fordon { fill: #d6c08f; stroke: var(--black); stroke-width: 1.4; stroke-linejoin: round; }
+.fig-fordon-chassi { fill: #8a8273; stroke: var(--black); stroke-width: 1.2; }
+.fig-fordon-dorr { fill: #cddbe6; stroke: var(--black); stroke-width: 1; }
+.fig-hjul { fill: #3a3631; stroke: var(--black); stroke-width: 1; }
+.fig-stang { stroke: var(--dampad); stroke-width: 4; }
+.fig-ribba { fill: #b3261e; stroke: var(--black); stroke-width: 1; }
+.fig-kropp { fill: none; stroke: var(--accent); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.fig-kropp.fig-lem { stroke-width: 8; }
+.fig-huvud, .fig-hopp-huvud { fill: var(--accent); }
+.fig-tp-streck { stroke: var(--accent-2-mork); stroke-width: 1.4; }
+.fig-hopp-kropp { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.fig-hopp-lem { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.fig-vagg { fill: #b9ad97; stroke: var(--dampad); stroke-width: 1.4; }
+.fig-krock-fore { fill: none; stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.fig-krock-bil { fill: #d6c08f; stroke: var(--black); stroke-width: 1.4; stroke-linejoin: round; }
+.fig-krock-veck { fill: none; stroke: #b3261e; stroke-width: 1.8; stroke-linejoin: miter; }
+.fig-kupe { fill: #cddbe6; stroke: var(--black); stroke-width: 1; }
+.fig-krock-hjul { fill: #3a3631; }
+.fig-krock-matt { stroke: var(--black); stroke-width: 1.4; }
+.fig-krock-namn { font-weight: 600; }
+.fig-ribba-tecken { fill: #b3261e; stroke: var(--black); stroke-width: 1; }
+/* Tryck (V A, arbetsorder 21): snön, oljan, cylindrarna och kolvarna, vattnet och klossen; krafterna i kraftpilarnas
+   guld, tryckpilarna i vattnet i indigo och lyftkraften i rött som resultanten */
+.fig-sno { fill: #f3f6f9; stroke: none; }
+.fig-sno-yta { stroke: #9fb3c4; stroke-width: 2; }
+.fig-sno-tacke { fill: #f3f6f9; opacity: .68; }
+.fig-tryck-sula { fill: #3a3631; }
+.fig-tryck-sula.fig-tryck-snosko { fill: #8a8273; stroke: var(--black); stroke-width: 1; }
+.fig-olja { fill: #e2c46f; opacity: .85; }
+.fig-cylinder { fill: none; stroke: var(--black); stroke-width: 2.2; stroke-linejoin: miter; }
+.fig-kolv { fill: #8a8273; stroke: var(--black); stroke-width: 1.2; }
+.fig-kolv-fore { fill: none; stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.fig-tryck-p { font-style: italic; font-weight: 600; }
+.fig-vatten-yta { stroke: #5f87a8; stroke-width: 2; }
+.fig-kloss { fill: #d6c08f; stroke: var(--black); stroke-width: 1.4; }
+.fig-pil.fig-tryck-pil { stroke: var(--accent); stroke-width: 2.2; } .fig-pilspets.fig-tryck-pil { fill: var(--accent); }
+.fig-pil.fig-tryck-lyft { stroke: #b3261e; stroke-width: 3; } .fig-pilspets.fig-tryck-lyft { fill: #b3261e; }
+.fig-tryck-lyft-text { fill: #b3261e; font-weight: 600; }
+/* Energi och arbete (V B, arbetsorder 28): bollens bana streckad i dämpat bläck, bollen indigo (svag i topparna efter
+   studsarna); värme och ljud små röda vågor. Kraftpilarna i kraftpilarnas guld; rörelsepilarna indigo, streckade och
+   med öppen spets – de ska inte se ut som kraftpilar (grinden mäter det). */
+.fig-energi-bana { fill: none; stroke: var(--dampad); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.fig-energi-boll { fill: var(--accent); stroke: var(--black); stroke-width: 1.2; }
+.fig-energi-boll.fig-energi-skugga { opacity: .3; }
+.fig-energi-vag { fill: none; stroke: #b3261e; stroke-width: 1.6; stroke-linecap: round; }
+.fig-energi-varme { fill: #b3261e; font-weight: 600; }
+.fig-energi-ord { font-weight: 600; }
+.fig-rorelse { stroke: var(--accent); stroke-width: 2.4; stroke-dasharray: 7 5; fill: none; }
+.fig-rorelse-spets { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fig-energi-rorelse-text { fill: var(--accent); font-weight: 600; }
+.fig-energi-fore { fill: none; stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.fig-energi-mede { fill: none; stroke: var(--black); stroke-width: 2.4; stroke-linecap: round; }
+.fig-energi-vinkel { fill: none; stroke: var(--black); stroke-width: 1.4; }
+.fig-energi-vinkel-text { font-weight: 600; }
+/* V C och V D (arbetsorder 29): lägesenergins stapel indigo, rörelseenergins guld; gungan, staven och ribban; rampen,
+   gungbrädan och taljan. Kraftpilarna i kraftpilarnas guld, vridpilarna indigo. */
+.fig-energi-stapel.fig-energi-ep { fill: var(--accent); }
+.fig-energi-stapel.fig-energi-ek { fill: var(--accent-2); stroke: var(--accent-2-mork); stroke-width: 1; }
+.fig-energi-sits { fill: #8a6a3e; stroke: var(--black); stroke-width: 1; }
+.fig-energi-stav { fill: none; stroke: #3a3631; stroke-width: 3; stroke-linecap: round; }
+.fig-energi-ribba { stroke: #b3261e; stroke-width: 3; stroke-linecap: round; }
+.fig-energi-lada { fill: #8a8273; }
+.fig-energi-ramp { fill: #e6dcc6; stroke: var(--black); stroke-width: 1.4; stroke-linejoin: round; }
+.fig-energi-vagn { fill: #8a8273; stroke: var(--black); stroke-width: 1; }
+.fig-energi-planka { fill: #c9a06a; stroke: #8a6a3e; stroke-width: 1.4; }
+.fig-energi-vridpunkt { fill: #8a8273; stroke: var(--black); stroke-width: 1.2; }
+.fig-energi-sittpunkt { fill: var(--black); }
+.fig-energi-vridbage { fill: none; stroke: var(--accent); stroke-width: 2.2; }
+.fig-energi-vridspets { fill: var(--accent); }
+.fig-energi-vrid-text { fill: var(--accent); font-weight: 600; }
+.fig-energi-rep { fill: none; stroke: #6b5a3e; stroke-width: 2; }
+.fig-energi-block { fill: #d9d4c7; stroke: var(--black); stroke-width: 1.6; }
+.fig-energi-hand { fill: var(--accent); }
+circle.fig-energi-fore { fill: none; stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 4 3; }
+/* Ljud och ljus (VI, arbetsorder 30; färgerna kräver Joachims godkännande): ljusstrålar orangeröda och heldragna med en
+   liten spets, strålar som ögat följer bakåt streckade i samma färg, normalen streckad i dämpat bläck; ljudvågornas linje
+   och vågfronter blågröna; luftens molekyler mörkt sandfärgade, den markerade indigo. Förlopp: numrerade ringar i bläck.
+   Figurerna får upp till 38 % av sidhöjden (jämförelsen B14, den högsta, 42 %), så att texten (19 enheter) inte krymper
+   under 14 px men figuren lämnar plats åt stycket före den. Samma gräns i alla fönster (ingen mediaregel), så att
+   kontrollägets Chromebook-fönster bryter som Chromebooken. */
+.figur-bild svg[data-ljud], .figur-bild svg[data-ljus] { max-height: calc(var(--sh) * .38); }
+.figur-bild svg[data-ljus="jamforelse"] { max-height: calc(var(--sh) * .42); }
+.figur-bild svg[data-ljud="decibel"] { max-height: calc(var(--sh) * .62); }     /* II D1: femton rader med liggande staplar (arbetsorder 35) */
+.fig-steg-ring { fill: var(--black); }
+.fig-steg-nr { fill: var(--papper); font-weight: 600; }
+.fig-steg-start { font-weight: 600; font-style: italic; }
+.fig-ljus-strale { stroke: #c2410c; stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.fig-ljus-strale.fig-ljus-svag { stroke-width: 1.4; opacity: .7; }
+.fig-ljus-spets { fill: #c2410c; }
+.fig-ljus-skenbar { stroke: #c2410c; stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; opacity: .8; }
+.fig-normal { stroke: var(--dampad); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.fig-normal-text { fill: var(--dampad); }
+.fig-vinkel { fill: none; stroke: var(--black); stroke-width: 1.3; }
+.fig-ledare { stroke: var(--dampad); stroke-width: 1; }
+.fig-ljus-spegel { stroke: #4b5563; stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.fig-ljus-vatten, .fig-ljud-vatten { fill: rgba(70, 130, 180, .18); }
+.fig-ljus-yta, .fig-ljud-yta { stroke: #3b6d8f; stroke-width: 1.6; }
+.fig-ljus-stralyta { fill: rgba(194, 65, 12, .08); }
+.fig-ljus-kant { fill: none; stroke: #c2410c; stroke-width: 1.4; }
+.fig-ljus-front { fill: none; stroke: #c2410c; stroke-width: 2; stroke-linecap: round; }
+.fig-ljus-strale.fig-ljus-mittstrale { stroke-width: 1.6; }
+.fig-ljus-skugga { fill: rgba(27, 42, 54, .28); }
+.fig-ljus-svart { fill: #1d2026; }
+.fig-ljus-glas, .fig-ljus-lins, .fig-ljus-prisma { fill: rgba(150, 190, 205, .4); stroke: #5d7f88; stroke-width: 1.4; }
+.fig-ljus-glaset { fill: none; stroke: #5d7f88; stroke-width: 1.6; }
+.fig-ljus-varme { fill: none; stroke: #b3261e; stroke-width: 1.6; stroke-linecap: round; }
+.fig-ljus-varme-text { fill: #b3261e; font-weight: 600; }
+.fig-ljus-skuggtext { fill: var(--dampad); }
+.fig-ljus-bild { opacity: .42; }
+.fig-ljus-stjalk { fill: none; stroke: #4d7c3a; stroke-width: 3; stroke-linecap: round; }
+.fig-ljus-kronblad { fill: #d9a3c4; stroke: #9b5a83; stroke-width: 1; }
+.fig-ljus-mitt { fill: #e0b53e; }
+.fig-ljus-lampa circle { fill: #f6e3a2; stroke: var(--black); stroke-width: 1.3; }
+.fig-ljus-lampa rect { fill: #8a8273; }
+.fig-ljus-brannpunkt, .fig-ljus-motpunkt { fill: var(--black); }
+.fig-ljus-axel { stroke: var(--dampad); stroke-width: 1; stroke-dasharray: 2 4; }
+.fig-ljus-penna { stroke: #d49a1c; stroke-width: 7; stroke-linecap: round; }
+.fig-ljus-spets-punkt { fill: #3a3631; }
+.fig-ljus-ogat { fill: #f7f1e3; stroke: var(--black); stroke-width: 1.6; }
+.fig-ljus-nathinna { fill: none; stroke: #b3261e; stroke-width: 3.5; }
+.fig-ljus-hornhinna { fill: none; stroke: #5d7f88; stroke-width: 2.4; }
+.fig-ljus-iris { stroke: #4a6b8a; stroke-width: 4; stroke-linecap: round; }
+.fig-ljus-ogonlins { fill: rgba(150, 190, 205, .55); stroke: #5d7f88; stroke-width: 1.4; }
+.fig-ljus-synnerv { fill: none; stroke: #c9a06a; stroke-width: 2; }
+.fig-ljus-stam { stroke: #7a5a3a; stroke-width: 3; }
+.fig-ljus-krona { fill: #5f8f4a; stroke: #3f6a30; stroke-width: 1; }
+.fig-ljus-vitt-kant { stroke: var(--black); stroke-width: 5.5; stroke-linecap: round; }
+.fig-ljus-vitt { stroke: #fffdf6; stroke-width: 3; stroke-linecap: round; }
+.fig-ljus-farg { stroke-width: 2.2; stroke-linecap: round; }
+.fig-farg-rott { stroke: #c62828; fill: #c62828; } .fig-farg-orange { stroke: #ef6c00; } .fig-farg-gult { stroke: #e0b000; }
+.fig-farg-gront { stroke: #2e7d32; fill: #2e7d32; } .fig-farg-blatt { stroke: #1565c0; } .fig-farg-violett { stroke: #6a1b9a; }
+.fig-farg-text-rott { fill: #c62828; font-weight: 600; } .fig-farg-text-violett { fill: #6a1b9a; font-weight: 600; }
+.fig-ljus-apple { fill: #c62828; stroke: #8e1c1c; stroke-width: 1.4; }
+.fig-ljus-blad { fill: #5f8f4a; }
+.fig-ljus-band { fill: #d9d4c7; stroke: var(--black); stroke-width: 1; }
+.fig-ljus-bandvag { fill: none; stroke: var(--black); stroke-width: 1.3; }
+.fig-ljus-punkt { fill: var(--black); }
+.fig-oga-vita { fill: #fffdf6; stroke: var(--black); stroke-width: 1.4; }
+.fig-oga-iris { fill: #4a6b8a; }
+.fig-ljud-vag, .fig-ljud-front { fill: none; stroke: #1f6f78; stroke-width: 2.2; }
+.fig-ljud-front { stroke-width: 1.8; }
+.fig-ljud-prick { fill: #7a6648; }
+.fig-ljud-tat { fill: rgba(31, 111, 120, .16); }
+.fig-ljud-markerad { fill: var(--accent); stroke: var(--papper); stroke-width: 1; }
+.fig-ljud-hjalp { stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
+.fig-ljud-hogtalare { fill: #3a3631; }
+.fig-ljud-kon { fill: #8a8273; stroke: var(--black); stroke-width: 1; }
+.fig-ljud-membran { stroke: var(--black); stroke-width: 3; }
+.fig-ljud-noll { stroke: var(--dampad); stroke-width: 1; }
+.fig-ljud-axel line, .fig-ljud-riktning line { stroke: var(--black); stroke-width: 1.6; }
+.fig-ljud-axel polygon, .fig-ljud-riktning polygon { fill: var(--black); }
+.fig-ljud-axeltext { font-weight: 600; }
+.fig-ljud-signal line, .fig-ljud-eko line { stroke: #1f6f78; stroke-width: 2.2; }
+.fig-ljud-eko line { stroke-dasharray: 6 4; }
+.fig-ljud-signal polygon, .fig-ljud-eko polygon { fill: #1f6f78; }
+.fig-ljus-energipil line { stroke: var(--dampad); } .fig-ljus-energipil polygon { fill: var(--dampad); }
+.fig-ljud-bil { fill: #f4ecd6; stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-bil-fonster { fill: #9fb8c8; }
+.fig-ljud-blixt { fill: #1565c0; }
+.fig-ljud-hjul { fill: var(--black); }
+.fig-ljud-huvud { fill: #f1dfc4; stroke: none; }
+.fig-ljud-ora, .fig-ljud-gang { fill: none; stroke: #8a5a3a; stroke-width: 2.2; stroke-linecap: round; }
+.fig-ljud-trumhinna { stroke: #b3261e; stroke-width: 3; stroke-linecap: round; }
+.fig-ljud-ben path { fill: none; stroke: #6b5a3e; stroke-width: 2; }
+.fig-ljud-ben circle, .fig-ljud-ben rect { fill: #e6dcc6; stroke: #6b5a3e; stroke-width: 1.4; }
+.fig-ljud-snacka { fill: none; stroke: #8a5a3a; stroke-width: 2.4; }
+.fig-ljud-nerv { fill: none; stroke: #c9a06a; stroke-width: 3; stroke-linecap: round; }
+.fig-ljud-skilje { stroke: var(--linje); stroke-width: 1.2; }
+.fig-ljud-fast, .fig-ljud-stall { fill: #6b5a3e; }
+.fig-ljud-strang { stroke: var(--black); stroke-width: 1.6; }
+.fig-ljud-svang { fill: none; stroke: var(--dampad); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.fig-ljud-gitarr { fill: #d9a86a; stroke: #8a5a3a; stroke-width: 1.6; }
+.fig-ljud-hal { fill: #3a3631; }
+.fig-ljud-hals { fill: #8a5a3a; }
+.fig-ljud-bat { fill: #e6dcc6; stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-hytt { fill: #d9d4c7; stroke: var(--black); stroke-width: 1.2; }
+.fig-ljud-klocka circle { fill: #fffdf6; stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-klocka line { stroke: var(--black); stroke-width: 1.4; } .fig-ljud-klocka rect { fill: var(--black); }
+.fig-ljud-fisk { fill: #6b7f8a; }
+.fig-ljud-betong { fill: #b9b4a8; stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-ballast { fill: #8a8273; }
+.fig-ljud-isomaterial { fill: #f2d98a; stroke: #b08a2e; stroke-width: 1.4; }
+.fig-ljud-fiber { fill: none; stroke: #c9a24a; stroke-width: 1.2; }
+.fig-ljud-studs { fill: none; stroke: #1f6f78; stroke-width: 1.6; stroke-linejoin: round; }
+/* Kapitel 2 Ljud och ljus, avsnitt I (arbetsorder 33): samma färger (ljudvågor blågröna, prickar bruna, markerat indigo,
+   ljusstrålar orangeröda); det rödmarkerade varvet i spiralfjädern (I A3) följer källans "rödmarkerat". */
+.fig-ljud-linjal { fill: none; stroke: #7d868e; stroke-width: 6; stroke-linecap: round; }   /* grå: guld är bara för kraftpilar (Joachim, order 33) */
+.fig-ljud-linjal.fig-ljud-spok { opacity: .35; stroke-dasharray: 5 4; stroke-width: 4; }
+.fig-ljud-bord { fill: #b98a5a; stroke: #7a5a3a; stroke-width: 1.2; }
+.fig-ljud-hand { fill: #f1dfc4; stroke: #8a5a3a; stroke-width: 1.6; }
+.fig-ljud-handlinje { fill: none; stroke: #8a5a3a; stroke-width: 1; opacity: .7; }
+.fig-ljud-varv { fill: none; stroke: #5d6770; stroke-width: 1.8; }
+.fig-ljud-varv.fig-ljud-varv-markerad { stroke: #b3261e; stroke-width: 3; }
+.fig-ljud-fjaderaxel { fill: none; stroke: #5d6770; stroke-width: 1; opacity: .6; }
+.fig-ljud-platta { fill: #8a8273; }
+.fig-ljud-glas { fill: rgba(150, 190, 205, .22); stroke: #5d7f88; stroke-width: 1.6; }
+.fig-ljud-luft { opacity: .85; }
+.fig-ljud-trad { stroke: var(--black); stroke-width: 1; }
+.fig-ljud-vackare circle { fill: #fffdf6; stroke: var(--black); stroke-width: 1.4; } .fig-ljud-vackare line { stroke: var(--black); stroke-width: 1.3; }
+.fig-ljud-vackare .fig-ljud-bjallra { fill: #9aa3ab; }
+.fig-ljud-ringer { fill: none; stroke: var(--black); stroke-width: 1.4; stroke-linecap: round; }
+.fig-ljud-ror { fill: none; stroke: #6b5a3e; stroke-width: 3; }
+.fig-ljud-pump { fill: #8a8273; stroke: var(--black); stroke-width: 1.2; }
+.fig-ljud-mittlinje { stroke: var(--dampad); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.fig-ljud-pilmatt line { stroke: var(--black); stroke-width: 1.4; } .fig-ljud-pilmatt polygon { fill: var(--black); }
+.fig-ljud-omrade { stroke: none; } .fig-ljud-omrade-0 { fill: rgba(122, 102, 72, .28); }
+.fig-ljud-omrade-1 { fill: rgba(31, 111, 120, .35); } .fig-ljud-omrade-2 { fill: rgba(74, 45, 102, .25); }
+.fig-ljud-tick { stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-stapel rect, .fig-ljud-hastighet { fill: rgba(31, 111, 120, .35); stroke: #1f6f78; stroke-width: 1.4; }
+.fig-ljud-stapel.fig-ljud-laten rect { fill: rgba(122, 102, 72, .18); stroke: #7a6648; stroke-dasharray: 4 3; }
+.fig-ljud-moln { fill: #9aa3ab; stroke: #5d6770; stroke-width: 1.2; }
+.fig-ljud-blixten { fill: #e0b53e; stroke: #8a6a1c; stroke-width: 1.2; stroke-linejoin: round; }
+.fig-ljud-mellan { fill: #f7efe0; stroke: #8a5a3a; stroke-width: 1; }
+.fig-ljud-balans path { fill: none; stroke: #8a5a3a; stroke-width: 2.4; }
+.fig-ljud-trumpet { fill: none; stroke: #8a5a3a; stroke-width: 5; stroke-linecap: round; opacity: .7; }
+.fig-ljud-klammer path { fill: none; stroke: var(--black); stroke-width: 1.4; }
+.fig-ljud-vatska { fill: rgba(70, 130, 180, .18); }
+.fig-ljud-harceller line { stroke: #b3261e; stroke-width: 1.8; stroke-linecap: round; }
+.fig-ljud-hjarna path { fill: #e9c9c0; stroke: #9b5a5a; stroke-width: 1.6; } .fig-ljud-hjarna .fig-ljud-veck { fill: none; stroke: #9b5a5a; stroke-width: 1.2; }
+.fig-ljud-skalle { fill: #f1dfc4; stroke: #8a5a3a; stroke-width: 1.6; }
+.fig-ljud-nasa { fill: #f1dfc4; stroke: #8a5a3a; stroke-width: 1.6; stroke-linejoin: round; }
+.fig-ljud-orat { fill: #e6c9a8; stroke: #8a5a3a; stroke-width: 1.4; }
+.fig-ljud-kil { fill: rgba(70, 130, 180, .14); stroke: #8a5a3a; stroke-width: 2; }
+.fig-ljud-kilstart { stroke: #8a5a3a; stroke-width: 2; }
+.fig-ljud-basilar { fill: #e9c9c0; stroke: #9b5a5a; stroke-width: 1.2; }
+.fig-ljud-plats line { stroke: var(--dampad); stroke-width: 1; }
+.fig-ljud-ovala { fill: #e9c9c0; stroke: #9b5a5a; stroke-width: 1.6; }   /* ovala fönstret (I D v2, arbetsorder 34) */
+/* Kapitel 2 Ljud och ljus, avsnitt II (arbetsorder 34): samma färger som avsnitt I; föremål i neutrala toner, guld används
+   inte. Decibelstaplarna (II D1) i en neutral grå – inga riskfärger. */
+.fig-ljud-huvudstock, .fig-ljud-kropp { fill: #b98a5a; stroke: #7a5a3a; stroke-width: 1.2; }
+.fig-ljud-band { stroke: #9aa3ab; stroke-width: 1.6; }
+.fig-ljud-sadel { fill: #e6dcc6; stroke: #6b5a3e; stroke-width: 1; }
+.fig-ljud-finger { fill: #f1dfc4; stroke: #8a5a3a; stroke-width: 1.6; }
+.fig-ljud-bage { fill: none; stroke: #1f6f78; stroke-width: 1.8; }
+.fig-ljud-strang-bage { fill: none; stroke: var(--black); stroke-width: 1.8; }
+.fig-ljud-strang-bage.fig-ljud-motsatt { stroke: var(--dampad); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.fig-ljud-nod { fill: var(--accent); }
+.fig-ljud-normalton polygon { fill: var(--black); }
+.fig-ljud-ram { stroke: #7a5a3a; stroke-width: 4; stroke-linecap: round; }
+.fig-ljud-led { fill: var(--black); }
+.fig-ljud-rep { stroke: #5d6770; stroke-width: 1.6; }
+.fig-ljud-rep.fig-ljud-spok { opacity: .35; stroke-dasharray: 4 4; }
+.fig-ljud-utslag { fill: none; stroke: #1f6f78; stroke-width: 1.6; stroke-dasharray: 2 4; stroke-linecap: round; }
+.fig-ljud-sits rect { fill: #b98a5a; stroke: #7a5a3a; stroke-width: 1; } .fig-ljud-sits circle { fill: #f1dfc4; stroke: #8a5a3a; stroke-width: 1.4; }
+.fig-ljud-lada { fill: #d9a86a; stroke: #8a5a3a; stroke-width: 1.4; }
+.fig-ljud-ladhal { fill: #3a3631; }
+.fig-ljud-gaffel { fill: none; stroke: #5d6770; stroke-width: 3; stroke-linecap: round; }
+.fig-ljud-klubba line { stroke: #7a5a3a; stroke-width: 2.4; } .fig-ljud-klubba rect { fill: #8a8273; }
+.fig-ljud-luftpelare { fill: rgba(122, 102, 72, .12); }
+.fig-ljud-flaska { fill: none; stroke: #5d7f88; stroke-width: 2; }
+.fig-ljud-vila { fill: none; stroke: var(--dampad); stroke-width: 1; stroke-dasharray: 3 3; }
+.fig-ljud-kant { fill: none; stroke: #5d7f88; stroke-width: 2.4; }
+.fig-ljud-glas2 { fill: rgba(150, 190, 205, .22); stroke: #5d7f88; stroke-width: 1.8; }
+.fig-ljud-spricka { fill: none; stroke: var(--black); stroke-width: 1.6; }
+.fig-ljud-berg { fill: #9aa3ab; stroke: #5d6770; stroke-width: 1.4; stroke-linejoin: round; }
+.fig-ljud-ekofront { stroke-dasharray: 5 4; }
+.fig-ljud-botten { fill: #d9c79a; stroke: #8a7a4a; stroke-width: 1.4; }
+.fig-ljud-kon { stroke: #1f6f78; stroke-width: 2.4; }
+.fig-ljud-plan path { fill: #5d6770; stroke: var(--black); stroke-width: .8; }
+.fig-ljud-rutlinje { stroke: var(--linje); stroke-width: 1; }
+.fig-ljud-axel-linje { stroke: var(--black); stroke-width: 1.6; }
+.fig-ljud-db, .fig-ljud-exponering { fill: rgba(93, 103, 112, .38); stroke: #5d6770; stroke-width: 1.2; }
+.fig-ljud-ruta { fill: none; stroke: var(--linje); stroke-width: 1.4; }
+.fig-ljud-vagbana { fill: #8a8273; }
+.fig-ljud-plank { fill: #b98a5a; stroke: #7a5a3a; stroke-width: 1.2; }
+.fig-ljud-hus { fill: #e6dcc6; stroke: #6b5a3e; stroke-width: 1.4; stroke-linejoin: round; }
+.fig-ljud-sovrum { fill: rgba(31, 111, 120, .18); stroke: #6b5a3e; stroke-width: 1; }
+.fig-ljud-sang { stroke: #6b5a3e; stroke-width: 3; }
+.fig-ljud-bygel { fill: none; stroke: #3a3631; stroke-width: 2.4; }
+.fig-ljud-kapa { fill: #3a3631; }
+.fig-ljud-ljudvag line { stroke: #1f6f78; stroke-width: 2.2; } .fig-ljud-ljudvag polygon { fill: #1f6f78; }
+.fig-ljud-klot { fill: none; stroke: #1f6f78; stroke-width: 1.6; }
+.fig-ljud-stralgang { stroke: var(--dampad); stroke-width: 1; stroke-dasharray: 4 3; }
+.fig-ljud-yta-liten, .fig-ljud-yta-stor rect { fill: rgba(31, 111, 120, .3); stroke: #1f6f78; stroke-width: 1.2; }
+.fig-ljud-yta-stor line { stroke: #1f6f78; stroke-width: 1; }
+.fig-ljud-kalla { fill: var(--black); }
+.fig-ljud-radie { stroke: var(--black); stroke-width: 1.2; }
+.fig-ljud-kurva polyline { fill: none; stroke-width: 2.2; } .fig-ljud-kurva circle { stroke: var(--papper); stroke-width: 1; }
+.fig-ljud-kurva[data-kurva="normal"] polyline { stroke: #1f6f78; } .fig-ljud-kurva[data-kurva="normal"] circle { fill: #1f6f78; }
+.fig-ljud-kurva[data-kurva="buller"] polyline { stroke: var(--accent); } .fig-ljud-kurva[data-kurva="buller"] circle { fill: var(--accent); }
+.fig-ljud-kurva[data-kurva="alder"] polyline { stroke: #7a6648; stroke-dasharray: 6 4; } .fig-ljud-kurva[data-kurva="alder"] circle { fill: #7a6648; }
+.fig-diagram-axel, .fig-diagram-tal, .fig-diagram-rubrik, .fig-delta-text, .fig-vektor-text, .fig-vektor-skala, .fig-yta-namn { font-size: 19px; }
+.fig-yta-namn { font-weight: 600; fill: var(--black); }   /* ytans namn i diagram_graf (arbetsorder 13) */
+.fig-diagram-rubrik { font-weight: 600; }
+.fig-delta-text { fill: var(--accent-2-mork); font-weight: 600; }
+.fig-vektor-text { font-weight: 600; fill: var(--accent-2-mork); }
+.fig-vektor-text.fig-resultant { fill: var(--accent); }
+.fig-ratvinkel { fill: none; stroke: var(--black); stroke-width: 1.4; }
+.figur-bild svg[data-diagram-graf], .figur-bild svg[data-vektor-rutnat] { max-height: calc(var(--sh) * .45); }
+/* Resulterande kraft (Kraft och rörelse IV A, arbetsorder 12): F₁ indigo, F₂ i guld (streckad när den är flyttad),
+   resultanten röd, som i skisserna; komposanterna streckade i dämpat bläck; lampan i två snören. Texten 19 enheter. */
+.fig-pil.fig-rr-f1 { stroke: var(--accent); }
+.fig-pilspets.fig-rr-f1 { fill: var(--accent); }
+.fig-pil.fig-rr-flyttad { stroke-dasharray: 7 5; }
+.fig-pil.fig-rr-resultant, .fig-pil.fig-resultant.fig-rod { stroke: #b3261e; stroke-dasharray: none; }
+.fig-pilspets.fig-rr-resultant, .fig-pilspets.fig-resultant.fig-rod, .fig-rr-noll { fill: #b3261e; }
+.fig-pil-text.fig-resultant.fig-rod { fill: #b3261e; }
+.fig-rr-text { font-size: 19px; }
+.fig-rr-text.fig-rr-f1 { fill: var(--accent); font-weight: 600; }
+.fig-rr-text.fig-rr-f2 { fill: var(--accent-2-mork); font-weight: 600; }
+.fig-rr-text.fig-rr-resultant { fill: #b3261e; font-weight: 600; }
+.fig-rr-rubrik { font-weight: 600; }
+.fig-komposant { stroke: var(--dampad); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.fig-lampa { fill: #f2d27b; stroke: #c98a3a; stroke-width: 1.2; }
+.figur-bild svg[data-resultant-rutor] { max-height: calc(var(--sh) * .45); }
+@container (max-width: 397px) {
+  .fig-paneler[data-paneler="jord_och_mane"] { flex-direction: column; align-items: center; gap: .45em; max-width: none; }
+  .figur-bild .fig-paneler[data-paneler="jord_och_mane"] svg { flex: none; width: min(100%, 199px); }
+}
+
+/* ---------- Övningar: {typ: 'uppgift'} (bok.js, arbetsorder 2026-11-23) ----------
+ * Ämnets accent för valda knappar och Rätta; rätt och fel i plattformens bas-palett (land #5e7a3e, blood #6e2e1e). */
+.upg-rad { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15em .6em; margin: 0 0 .45em; padding: .2em 0 .35em;
+  border-bottom: 1px solid var(--ruta-kant); }
+.upg-rad .upg-etikett { flex: none; min-width: 1.4em; font-weight: 600; }
+.upg-rad .upg-text { flex: 1 1 15em; }
+/* (knapparna krymper aldrig under det längsta ordet; ett långt kolumnnamn bryts på två rader i stället för att gå utanför
+   sidan – Joachims beslut 2026-11-25, Media NP 5: "Någon av källorna stödjer slutsatsen". Korta namn står som förut.) */
+.upg-val { flex: 0 1 auto; max-width: 100%; display: inline-flex; gap: .35em; margin-left: auto; }
+.upg-knapp { font: inherit; font-size: .86em; line-height: 1.2; padding: .22em .7em; border-radius: 1em; cursor: pointer;
+  background: transparent; color: var(--black); border: 1px solid var(--ruta-kant); }
+.upg-knapp[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--papper-ljus); }
+.upg-knapp:focus-visible, .upg-falt:focus-visible, .upg-ratta button:focus-visible, .upg-svar:focus-visible, .upg-kopiera:focus-visible {
+  outline: 2px solid var(--fokus); outline-offset: 2px; }
+.upg-markering { flex: none; display: inline-block; min-width: 1.1em; text-align: center; font-weight: 700; }
+.upg-markering.ratt { color: #5e7a3e; }
+.upg-markering.fel { color: #6e2e1e; }
+.upg-markering.tomt { color: var(--dampad); }
+.upg-ordbank { margin: .3em 0 .8em; }
+.upg-orden { display: flex; flex-wrap: wrap; gap: .3em .45em; }
+.upg-ord { padding: .05em .55em; border-radius: .8em; border: 1px solid var(--ruta-kant); background: var(--papper-ljus); white-space: nowrap; }
+.upg-ord.anvant { opacity: .45; text-decoration: line-through; }
+.upg-lucka { margin: 0 0 .55em; }
+.upg-lucka .upg-nr { font-weight: 600; }
+.upg-falt { font: inherit; width: 11em; max-width: 100%; padding: 0 .2em; border: 0; border-bottom: 1.5px solid var(--accent);
+  background: var(--ruta-ton); color: var(--black); border-radius: .2em .2em 0 0; }
+.upg-ratta { display: flex; flex-wrap: wrap; align-items: center; gap: .5em .8em; margin: .7em 0 .4em; }
+.upg-ratta button, .upg-kopiera { font: inherit; cursor: pointer; border-radius: 1.2em; padding: .3em 1.1em; }
+.upg-ratta .upg-ratta-knapp, .upg-kopiera { background: var(--accent); color: var(--papper-ljus); border: 1px solid var(--accent); }
+.upg-ratta .upg-om { background: transparent; color: var(--dampad); border: 1px solid transparent; text-decoration: underline; padding: .3em .4em; }
+.upg-resultat { margin: 0; flex-basis: 100%; font-weight: 600; min-height: 1.4em; }
+.upg-skrivmodell .upg-modell-del { margin: .35em 0 .1em; }
+.upg-skrivmodell .b-punkter { margin-top: .1em; margin-bottom: .2em; }
+.upg-ai { margin: .7em 0 0; }
+.upg-ai-etikett { display: block; font-family: var(--rubrik); margin-bottom: .2em; }
+.upg-svar { display: block; width: 100%; font: inherit; line-height: 1.35; padding: .4em .5em; resize: none;
+  border: 1px solid var(--ruta-kant); border-radius: .3em; background: var(--papper-ljus); color: var(--black); }
+.upg-ai-rad { display: flex; flex-wrap: wrap; align-items: center; gap: .4em .8em; margin: .5em 0 .2em; }
+.upg-kopierat { color: #5e7a3e; font-weight: 600; }
+.upg-kopierat.fel { color: #6e2e1e; }
+.upg-ai-hjalp { margin: 0; font-size: .9em; color: var(--dampad); }
+/* Det öppna svaret över hela uppslaget (Joachims order 2026-11-29; Samhälles kopia, uppgiftskomponenten): två fält, ett
+   per sida. Med uppslag (g-uppslag, bok.js: sattStorlek) är fälten så höga efter sidans höjd att de inte ryms på samma
+   sida – vänsterfältet en sida, högerfältet med knappen nästa – och högerfältet lämnar plats för det som följer på sidan
+   (en notis, upphovsraden). I boken (.scen) växer fälten sedan till sidans höjd: brytningen mäter fältens höjd här,
+   visningen fyller sidan. Utan uppslag (mobilen) är högerfältet dolt: ett fält, som förut. */
+.upg-svardel-2 { margin-top: 0; }
+.upg-forts, .upg-svardel-2 .upg-svar { display: none; }
+.g-uppslag .upg-svardel-1 .upg-svar { height: calc(var(--sh) * .55); }
+.g-uppslag .upg-svardel-2 .upg-svar { display: block; height: calc(var(--sh) * .25); }
+.g-uppslag .upg-forts { display: block; font-size: .8em; font-style: italic; color: var(--dampad); margin: 0 0 .15em; }
+.scen.g-uppslag .sidinnehall:has(> .upg-svardel) { display: flex; flex-direction: column; }
+.scen.g-uppslag .sidinnehall:has(> .upg-svardel) > * { flex-shrink: 0; }
+.scen.g-uppslag .sidinnehall > .upg-svardel { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+.scen.g-uppslag .upg-svardel > .upg-svar { flex: 1 1 auto; min-height: 4em; }
+.upg-bild { margin: .5em 0 .9em; text-align: center; }
+/* (uppgiftens bild: bredden ur sidhöjden och måtten – högst 45 % av sidhöjden, som fotona; höjden följer bredden) */
+.upg-bild img { display: block; margin: 0 auto; height: auto; width: min(100%, calc(var(--sh) * .45 * var(--kvot, 1))); }
+.upg-bild-kalla { margin-top: .25em; font-size: .8em; color: var(--dampad); }
+/* kolumn-kryss med tre kolumner: knapparna på en egen rad under påståendet, högerställda (de långa namnen ryms) */
+.upg-val.upg-tre { flex: 1 1 100%; flex-wrap: wrap; justify-content: flex-end; }
+/* ett blocks text i kolumn-krysset (delar[].text), och en citerad ingång (slag 'citat') */
+.upg-del { margin: .9em 0 .35em; }
+.upg-del p { margin: 0 0 .25em; }
+.upg-citat { margin: .4em 0 .8em; padding: .45em .9em; border-left: 3px solid var(--ruta-kant); background: var(--ruta-ton); }
+.upg-citat p { margin: 0 0 .35em; }
+.upg-citat p:last-child { margin-bottom: 0; }
+.upg-citat-kalla { font-size: .85em; color: var(--dampad); }
+/* uppgiftens källtexter och tabeller (2026-11-25, Media): rubriken ("Text 1", "Källa 3") står med citatet eller tabellen;
+   en lista i ett citat; ett delat citat fortsätter samma ruta – delarna har tillsammans samma höjd som det hela
+   (styckets avstånd blir rutans nedre utfyllnad i en del som fortsätter) */
+.upg-stim-rubrik { margin: .5em 0 .15em; font-weight: 620; color: var(--accent); }
+.upg-citat-ram { margin: 0 0 .8em; }
+.upg-citat-ram .upg-citat { margin: .2em 0 0; }
+.upg-citat .b-punkter { margin: 0 0 .35em; }
+.upg-citat .b-punkter:last-child { margin-bottom: 0; }
+.upg-citat.uc-mer { margin-bottom: 0; padding-bottom: .35em; }
+.upg-citat.uc-fortsatt { margin-top: 0; padding-top: 0; }
+.upg-citat-ram:has(.uc-mer) { margin-bottom: 0; }
+.upg-tabell { margin: .4em 0 .8em; }
+.upg-tabell-text { margin: 0 0 .2em; }
+.upg-tabell .b-tabell { margin: .2em 0 .3em; }
+/* flervalet (slag 'flerval', 2026-11-25): begreppet, och under det alternativen med en kryssruta var – ett kryss per rad */
+.upg-flerval { margin: 0 0 .45em; padding: .2em 0 .35em; border-bottom: 1px solid var(--ruta-kant); }
+.upg-flerval-fraga { display: flex; align-items: baseline; gap: .15em .6em; margin: 0 0 .2em; }
+.upg-flerval-fraga .upg-etikett { flex: none; min-width: 1.4em; font-weight: 600; }
+.upg-flerval-fraga .upg-text { flex: 1 1 auto; font-weight: 600; }
+.upg-alternativ { display: flex; flex-direction: column; gap: .05em; padding-left: 1.6em; }
+.upg-alt { font: inherit; line-height: 1.3; text-align: left; display: flex; align-items: baseline; gap: .55em; padding: .06em .4em;
+  border: 1px solid transparent; border-radius: .4em; background: transparent; color: var(--black); cursor: pointer; }
+.upg-alt-ruta { flex: none; width: .8em; height: .8em; border: 1.5px solid var(--accent); border-radius: .15em; transform: translateY(.08em); }
+.upg-alt[aria-pressed="true"] { border-color: var(--ruta-kant); background: var(--papper-ljus); }
+.upg-alt[aria-pressed="true"] .upg-alt-ruta { background: var(--accent); box-shadow: inset 0 0 0 2px var(--papper-ljus); }
+.upg-alt:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+/* staplad kryssruta (kolumn-kryss med staplad: true, 2026-11-26): flervalets rader, men den markerade rutan har ett kryss */
+.upg-staplad .upg-alt[aria-pressed="true"] .upg-alt-ruta { box-shadow: none;
+  background: linear-gradient(45deg, transparent 43%, var(--accent) 43%, var(--accent) 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, var(--accent) 43%, var(--accent) 57%, transparent 57%); }
+/* urvalet (slag 'urval', 2026-11-25): ett alternativ per rad med samma kryssruta som flervalet, valfritt många kryss */
+.upg-urval { display: flex; align-items: baseline; gap: .2em .5em; margin: 0 0 .05em; }
+.upg-urval.upg-sista { margin-bottom: .35em; }
+/* matchningen (slag 'matchning', 2026-11-25): förklaringen och till höger en lista att välja begreppet ur; exempelraden
+   med sitt begrepp ifyllt, dämpad */
+.upg-valj { font: inherit; font-size: .9em; max-width: 100%; padding: .12em .3em; border: 1px solid var(--ruta-kant);
+  border-radius: .35em; background: var(--papper-ljus); color: var(--black); cursor: pointer; }
+.upg-valj:focus-visible { outline: 2px solid var(--fokus); outline-offset: 2px; }
+.upg-exempelrad { color: var(--dampad); }
+.upg-exempel-svar { display: inline-block; font-size: .9em; padding: .12em .6em; border: 1px dashed var(--ruta-kant); border-radius: .35em; }
+
+/* ---------- Vänster- och högersidor: efterpasset (bok.js: uppslagsstyrning, väg 3, 2026-11-24) ----------
+ * Utfyllnadssidan bär bara "Fortsätter på nästa sida", mitt på sidan. Samma rad längst ned på en högersida där
+ * avsnittet fortsätter på nästa uppslag står i luften under texten (sidinnehållets nedre utfyllnad): den är absolut
+ * placerad och tar ingen höjd från sidan, så brytningen påverkas inte. Som "mer längre ner på sidan" (.mer-hint). */
+.b-utfyllnad { margin: 0; padding-top: 55%; text-align: center; color: var(--dampad); }   /* (padding: första blockets marginal nollas) */
+.b-fortsatter { position: absolute; right: 0; bottom: .25em; margin: 0; padding-right: 8%; font-size: .8em; line-height: 1.2; color: var(--dampad); }
+@media (max-width: 599px) { .b-fortsatter { padding-right: 6%; } }
+/* Raden står sist i sidinnehållet, så sidans sista block är inte :last-child – det blocket får ingen marginal under,
+ * som brytningen räknar (Samhälles kopia, 2026-11-26: annars blev sidan 3–10 px för hög och visade "mer längre ner") */
+.sidinnehall > :has(+ .b-fortsatter:last-child) { margin-bottom: 0; }
+.sidinnehall > .b-rutarad:has(+ .b-fortsatter:last-child) { margin-bottom: 0 !important; }
 
 /* ---------- Innehållsförteckningen (sida 1 och menyn) ---------- */
 

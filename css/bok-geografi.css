@@ -34,3 +34,5 @@ body {
 /* De två ställen där bok.css har fysikens indigo hårdkodad (inte i --accent): samma värden i geografins havsblå */
 .niva-valjare .niva-knapp:hover { background-color: rgba(30, 92, 122, .1); }
 a.begrepp { text-decoration-color: rgba(30, 92, 122, .45); }
+/* Länkarna mellan böckerna (motorn från Samhällsboken, dec 2026): samma sak */
+.bok-lank, .bok-lank-sida { text-decoration-color: rgba(30, 92, 122, .45); }
