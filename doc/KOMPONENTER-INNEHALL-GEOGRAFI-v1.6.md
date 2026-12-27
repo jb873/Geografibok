@@ -27,6 +27,22 @@ Reglerna i det här repot är kontraktet. Varje chatt och varje Code-pass som r�
 
 ---
 
+## Kontroller och grind (Joachim 2026-12-27)
+
+Gäller allt som byggs i plattformen: alla böcker (kemi, matematik, fysik, historia, geografi, samhällskunskap, svenska, idrott), poddar, musikvideor och verktyg. Syftet är att kontrollerna ska hitta fel utan att ta tiden från bygget.
+
+1. **Vid varje ändring körs bara det som ändrats.** Kör grinden för den del som ändrats, till exempel ett tema, ett delkapitel eller en podd (`--bara=…`), inte för hela boken.
+2. **Bara layoutkontrollerna vid ändringar.** Det som kontrolleras är sidor som spricker, avklippt text, tunna sidor och JS-fel. Tidsmätningen (brytningstid) körs inte.
+3. **Ändringar som inte påverkar layouten** kräver ingen grind. Det gäller till exempel text i en AI-prompt, vilken skrivmodell en uppgift visar och metadata. En skärmbild av den ändrade sidan räcker.
+4. **Hela grinden** (alla delar, med tidsmätning) körs bara
+   - när Joachim ber om det,
+   - före en push som ändrar delade filer (bokskal, motorer, gemensam CSS, komponenter) eller flera böcker samtidigt,
+   - och annars en gång i veckan.
+5. **Godtagna avvikelser skrivs in i grinden.** När Joachim har godtagit en avvikelse, till exempel en tunn sida, skrivs den in i grindens undantagslista med datum och beslut. Då ger den inte rött igen och behöver inte frågas om.
+6. **Mätbrus:** om tidsmätningen går över gränsen i en enda storlek, och det är olika storlekar mellan körningarna, räknas det som mätbrus och stoppar inte en push.
+
+---
+
 
 
 ## Sektions-typ: DELAD vs ÄMNESEGET

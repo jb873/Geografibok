@@ -19,6 +19,7 @@
 'use strict';
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
+const chromeStad = require('./chrome-stad');   // (Samhälle 2026-12-09) Chrome startas och stängs där
 
 const ROT = path.resolve(__dirname, '..');
 const MALL = path.join(ROT, 'mall', 'delkapitel', 'index.html');
@@ -87,11 +88,12 @@ function delkapitel(allt) {
 const vanta = ms => new Promise(r => setTimeout(r, ms));
 const hamtaJson = u => new Promise((ok, fel) => http.get(u, r => { let d = ''; r.on('data', c => d += c); r.on('end', () => { try { ok(JSON.parse(d)); } catch (e) { fel(e); } }); }).on('error', fel));
 
+// (Samhälle, Joachim 2026-12-09) Chrome startas och stängs av verktyg/chrome-stad.js: Browser.close i stället för
+// proc.kill() (en dödad Chrome lämnar en global atom kvar, och en full atomtabell stoppar urklippet och Print Screen),
+// en fast profilmapp per port, och stängning också när grinden avbryts.
 async function chrome() {
-  const port = 9400 + Math.floor(Math.random() * 500);
-  const profil = fs.mkdtempSync(path.join(os.tmpdir(), 'bok-grind-profil-'));
-  const proc = spawn(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run',
-    `--remote-debugging-port=${port}`, `--user-data-dir=${profil}`, 'about:blank'], { stdio: 'ignore' });
+  const { port, stang: stangChrome } = await chromeStad.starta({ prefix: 'bok-grind-profil-', portBas: 9400, portAntal: 500,
+    flaggor: ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run'], exe: CHROME });
   let mal;
   for (let i = 0; i < 60 && !mal; i++) { await vanta(200); try { mal = (await hamtaJson(`http://127.0.0.1:${port}/json`)).find(t => t.type === 'page'); } catch (e) { /* startar */ } }
   if (!mal) throw new Error('Chrome startade inte (' + CHROME + ')');
@@ -127,12 +129,7 @@ async function chrome() {
   };
   const stang = async () => {
     try { ws.close(); } catch (e) { /* redan stängd */ }
-    // Har Chrome redan avslutats kommer inget nytt 'exit' – vänta då inte (annars hänger grinden)
-    if (proc.exitCode === null && proc.signalCode === null) {
-      proc.kill();
-      await Promise.race([new Promise(r => proc.once('exit', r).once('error', r)), vanta(10000)]);
-    }
-    try { fs.rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { /* Windows släpper filen senare; tmp städas av systemet */ }
+    await stangChrome();   // Browser.close, dödas bara om den inte avslutas; profilen tas bort
   };
   return { send, ev, undantag, stang };
 }
