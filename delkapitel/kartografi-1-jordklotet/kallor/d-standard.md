@@ -15,7 +15,7 @@ Till Norden hör också tre områden som är **självstyrande**. De bestämmer �
 År 2025 bodde drygt 28 miljoner människor i Norden. Sverige hade flest invånare, omkring 10,6 miljoner. Danmark hade omkring 6 miljoner, Finland och Norge omkring 5,6 miljoner var och Island knappt 400 000.
 
 <figure class="brodtext-bild standard">
-<img src="../../img/kartografi/norden-karta.webp" alt="Karta över Norden. Sverige, Norge, Danmark, Finland och Island har var sin färg, och huvudstäderna Stockholm, Oslo, Köpenhamn, Helsingfors och Reykjavik är markerade. De självstyrande områdena är randiga: Grönland och Färöarna i Danmarks färg och Åland i Finlands. Svalbard är en del av Norge. Haven Östersjön, Kattegatt, Skagerrak, Nordsjön, Norska havet och Barents hav är namngivna. Danmark visas också i en förstorad ruta." loading="lazy">
+<img src="../../img/kartografi/norden-karta-stor.webp" alt="Karta över Norden. Sverige, Norge, Danmark, Finland och Island har var sin färg, och huvudstäderna Stockholm, Oslo, Köpenhamn, Helsingfors och Reykjavik är markerade. De självstyrande områdena är randiga: Grönland och Färöarna i Danmarks färg och Åland i Finlands. Svalbard är en del av Norge. Haven Östersjön, Kattegatt, Skagerrak, Nordsjön, Norska havet och Barents hav är namngivna. Danmark visas också i en förstorad ruta." loading="lazy">
 <figcaption>De fem länderna har var sin färg. De självstyrande områdena är randiga i samma färg som det land de hör till.</figcaption>
 </figure>
 
@@ -28,7 +28,7 @@ Orden blandas ofta ihop, men de utgår från olika sätt att dela in området. *
 **Skandinaviska halvön** bygger på naturen. En halvö är ett landområde som nästan helt omges av vatten men som sitter ihop med fastlandet på någon sida. Skandinaviska halvön har Östersjön och Bottniska viken i öster, Kattegatt och Skagerrak i söder, Nordsjön och Norska havet i väster och Barents hav i norr. Bara i nordost sitter den ihop med resten av Europa. På halvön ligger Sverige, Norge och en liten del av norra Finland. Danmark ligger inte där, eftersom det finns hav emellan. Danmark hör alltså till Skandinavien men inte till Skandinaviska halvön.
 
 <figure class="brodtext-bild standard">
-<img src="../../img/kartografi/norden-skandinavien-halvon.webp" alt="Tre kartor. Norden: Sverige, Norge, Danmark, Finland och Island samt Grönland, Färöarna och Åland är färgade. Skandinavien: Sverige, Norge och Danmark är färgade. Skandinaviska halvön: Sverige, Norge och en liten del av norra Finland är färgade, med en streckad ungefärlig gräns i nordost. Danmark är inte färgat på den tredje kartan." loading="lazy">
+<img src="../../img/kartografi/norden-tre-ord.webp" alt="Tre kartor. Norden: Sverige, Norge, Danmark, Finland och Island samt Grönland, Färöarna och Åland är färgade. Skandinavien: Sverige, Norge och Danmark är färgade. Skandinaviska halvön: Sverige, Norge och en liten del av norra Finland är färgade, med en streckad ungefärlig gräns i nordost. Danmark är inte färgat på den tredje kartan." loading="lazy">
 <figcaption>Norden bygger på historia och samarbete, Skandinavien på språk och kultur och Skandinaviska halvön på naturen.</figcaption>
 </figure>
 

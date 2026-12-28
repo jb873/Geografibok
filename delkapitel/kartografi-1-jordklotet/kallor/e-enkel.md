@@ -25,15 +25,14 @@ Landsdelarna är uppdelade i mindre delar som kallas **landskap**. Det finns 25 
 Landskapen är mycket gamla. På medeltiden hade flera av dem egna lagar. I dag är det ingen som styr över ett landskap. Men vi använder dem ändå när vi pratar. Vi säger att någon talar skånska eller kommer från Småland. Varje landskap har också en egen blomma och ett eget djur.
 
 <figure class="brodtext-bild enkel">
-<img src="../../img/kartografi/landskap-och-lan.webp" alt="Två Sverigekartor. Den vänstra visar de 25 landskapen, färgade efter landsdelarna Norrland, Svealand och Götaland. Den högra visar de 21 länen, med landskapet Småland inritat med en röd linje. Småland ligger till största delen i Jönköpings, Kronobergs och Kalmar län. Västervik är markerat på båda kartorna." loading="lazy">
-<figcaption>Landskap till vänster och län till höger.</figcaption>
+<img src="../../img/kartografi/landskap.webp" alt="Sverigekarta med de 25 landskapen, färgade efter landsdelarna Norrland, Svealand och Götaland. Västervik är markerat vid kusten i Småland." loading="lazy">
+<figcaption>Sveriges 25 landskap.</figcaption>
 </figure>
 
-[BILDGUIDE: Landskap och län]
-- Hitta Småland på den vänstra kartan. Vilka landskap ligger runt omkring?
-- Hitta samma område på den högra kartan. Det är markerat med en röd linje. Vilka tre län ligger det mesta av Småland i?
-- Leta upp platsen där du bor på båda kartorna.
-Fundera: Varför kan det vara bra att veta både vilket landskap och vilket län en plats ligger i?
+[BILDGUIDE: Sveriges 25 landskap]
+- Hitta Småland. Vilka landskap ligger runt omkring?
+- Leta upp platsen där du bor. Vilket landskap ligger den i?
+Fundera: Vilka landskap har du själv besökt?
 [/BILDGUIDE]
 
 ### Kommuner, regioner och län styr i dag
@@ -45,6 +44,17 @@ En **region** är större. Det finns 21 regioner, och deras viktigaste uppgift �
 Ett **län** täcker samma område som en region, men det har en annan uppgift. I varje län finns en länsstyrelse. Den arbetar för staten och ser till att det som riksdagen och regeringen har bestämt blir gjort. Regionen styrs alltså av politiker som invånarna har röstat fram, medan länsstyrelsen hör till staten.
 
 En plats ligger därför i flera delar på samma gång. Västervik ligger i landsdelen Götaland och i landskapet Småland. Staden ligger också i Västerviks kommun, i Region Kalmar län och i Kalmar län.
+
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/lan.webp" alt="Sverigekarta med de 21 länen. Landskapet Småland är inritat med en röd linje och ligger till största delen i Jönköpings, Kronobergs och Kalmar län. Västervik är markerat i Kalmar län." loading="lazy">
+<figcaption>Sveriges 21 län.</figcaption>
+</figure>
+
+[BILDGUIDE: Sveriges 21 län]
+- Den röda linjen visar landskapet Småland. Vilka tre län ligger det mesta av Småland i?
+- Leta upp platsen där du bor. Vilket län ligger den i?
+Fundera: Varför kan det vara bra att veta både vilket landskap och vilket län en plats ligger i?
+[/BILDGUIDE]
 
 ## Naturen i Sverige
 

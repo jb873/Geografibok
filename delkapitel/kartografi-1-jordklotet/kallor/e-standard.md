@@ -31,8 +31,8 @@ Landsdelarna består av **landskap**. Det finns 25 stycken:
 Landskapen är mycket gamla. Under medeltiden hade flera av dem egna lagar, och människor kände sig ofta mer som smålänningar eller västgötar än som svenskar. I dag har landskapen ingen politisk uppgift, men de lever kvar i vår kultur och i vårt sätt att prata. Vi talar om skånska och gotländska dialekter, och varje landskap har egna symboler, till exempel en blomma och ett djur.
 
 <figure class="brodtext-bild standard">
-<img src="../../img/kartografi/landskap-och-lan.webp" alt="Två Sverigekartor. Den vänstra visar de 25 landskapen, färgade efter landsdelarna Norrland, Svealand och Götaland. Den högra visar de 21 länen, med landskapet Småland inritat med en röd linje. Småland ligger till största delen i Jönköpings, Kronobergs och Kalmar län. Västervik är markerat på båda kartorna." loading="lazy">
-<figcaption>Den röda linjen visar landskapet Småland på länskartan. Gränserna stämmer inte överens.</figcaption>
+<img src="../../img/kartografi/landskap.webp" alt="Sverigekarta med de 25 landskapen, färgade efter landsdelarna Norrland, Svealand och Götaland. Västervik är markerat vid kusten i Småland." loading="lazy">
+<figcaption>De 25 landskapen. Färgerna visar de tre landsdelarna.</figcaption>
 </figure>
 
 ### Kommuner, regioner och län styr i dag
@@ -46,6 +46,11 @@ När Sverige ska styras används en annan indelning. Den finns för att olika fr
 Regionerna och länen täcker samma områden, men de har olika uppgifter. Regionen styrs av politiker som invånarna har röstat fram, medan länsstyrelsen är en statlig myndighet.
 
 En plats ligger därför i flera indelningar på samma gång. Västervik ligger i landsdelen Götaland och i landskapet Småland. Staden hör också till Västerviks kommun, Region Kalmar län och Kalmar län. Småland är uppdelat på flera län, och därför stämmer landskapens och länens gränser inte överens.
+
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/lan.webp" alt="Sverigekarta med de 21 länen. Landskapet Småland är inritat med en röd linje och ligger till största delen i Jönköpings, Kronobergs och Kalmar län. Västervik är markerat i Kalmar län." loading="lazy">
+<figcaption>Den röda linjen visar landskapet Småland. Landskapens och länens gränser stämmer inte överens.</figcaption>
+</figure>
 
 ## Naturen i Sverige
 

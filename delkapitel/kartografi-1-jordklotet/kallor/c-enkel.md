@@ -17,15 +17,14 @@ Den största är Eurasien. Namnet är en blandning av Europa och Asien. Det finn
 På några ställen hänger kontinenterna ihop med smala bitar av land. Nordamerika och Sydamerika möts i Panama, och Afrika och Eurasien möts i Egypten. Landbitarna är så smala att man ändå räknar områdena som egna kontinenter.
 
 <figure class="brodtext-bild enkel">
-<img src="../../img/kartografi/kontinenter-och-varldsdelar.webp" alt="Två världskartor. Den övre visar sex kontinenter: Eurasien, Afrika, Nordamerika, Sydamerika, Australien och Antarktis. Nya Zeeland, Nya Guinea och öarna i Stilla havet är grå och räknas inte till någon kontinent. Den nedre visar världsdelarna Europa, Asien, Afrika, Nordamerika, Sydamerika och Oceanien. Antarktis är streckad, eftersom det går att diskutera om den är en världsdel. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
-<figcaption>Kontinenter överst och världsdelar underst.</figcaption>
+<img src="../../img/kartografi/kontinenter.webp" alt="Världskarta med sex kontinenter: Eurasien, Afrika, Nordamerika, Sydamerika, Australien och Antarktis. Nya Zeeland, Nya Guinea och öarna i Stilla havet är grå och räknas inte till någon kontinent. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
+<figcaption>Jordens sex kontinenter.</figcaption>
 </figure>
 
-[BILDGUIDE: Kontinenter och världsdelar]
-- Jämför de två kartorna. Var hittar du skillnaden mellan dem?
-- Hitta Sverige. Vilken kontinent och vilken världsdel ligger landet i?
-- På den ena kartan är Antarktis streckad. Läs förklaringen vid kartan.
-Fundera: Varför tror du att Europa och Asien räknas som två världsdelar?
+[BILDGUIDE: Jordens sex kontinenter]
+- Hitta de sex kontinenterna. Vilken är störst?
+- Hitta Sverige. Vilken kontinent ligger landet i?
+Fundera: Varför räknas inte Europa som en egen kontinent?
 [/BILDGUIDE]
 
 ### Världsdelar bygger också på historia och kultur
@@ -35,6 +34,18 @@ En **världsdel** är också ett stort område, men här är det inte bara natur
 Det finns sex världsdelar där människor bor. **Asien** är störst, och mer än hälften av alla människor på jorden bor där. **Afrika** är näst störst och har flest länder. **Nordamerika** går från Grönland och Kanada i norr till Panama i söder. **Sydamerika** har världens största regnskog, Amazonas. **Europa** är ganska litet men har mer än 40 länder. **Oceanien** är minst och består av Australien, Nya Zeeland, Papua Nya Guinea och tusentals öar i Stilla havet.
 
 Sverige ligger alltså på kontinenten Eurasien och i världsdelen Europa.
+
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/varldsdelar.webp" alt="Världskarta med världsdelarna Europa, Asien, Afrika, Nordamerika, Sydamerika och Oceanien. Antarktis är streckad, eftersom det går att diskutera om den är en världsdel. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
+<figcaption>Jordens världsdelar.</figcaption>
+</figure>
+
+[BILDGUIDE: Jordens världsdelar]
+- Jämför med kartan över kontinenterna. Var hittar du skillnaden mellan dem?
+- Hitta Sverige. Vilken världsdel ligger landet i?
+- Antarktis är streckad. Läs förklaringen vid kartan.
+Fundera: Varför tror du att Europa och Asien räknas som två världsdelar?
+[/BILDGUIDE]
 
 ### Antarktis är svårare att placera
 

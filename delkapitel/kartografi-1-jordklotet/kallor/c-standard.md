@@ -13,8 +13,8 @@ En **kontinent** är ett mycket stort, sammanhängande landområde som nästan h
 Den största kontinenten är Eurasien, som består av både Europa och Asien. Det finns inget hav mellan dem, och därför räknas de som en enda kontinent. Några av kontinenterna hänger ihop genom smala landremsor. Nordamerika och Sydamerika möts i Panama, och Afrika och Eurasien möts i Egypten. Landremsorna är så smala att man ändå räknar områdena som egna kontinenter.
 
 <figure class="brodtext-bild standard">
-<img src="../../img/kartografi/kontinenter-och-varldsdelar.webp" alt="Två världskartor. Den övre visar sex kontinenter: Eurasien, Afrika, Nordamerika, Sydamerika, Australien och Antarktis. Nya Zeeland, Nya Guinea och öarna i Stilla havet är grå och räknas inte till någon kontinent. Den nedre visar världsdelarna Europa, Asien, Afrika, Nordamerika, Sydamerika och Oceanien. Antarktis är streckad, eftersom det går att diskutera om den är en världsdel. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
-<figcaption>Eurasien är en kontinent men delas i två världsdelar. Australien är en kontinent, medan världsdelen Oceanien också omfattar öarna runt omkring.</figcaption>
+<img src="../../img/kartografi/kontinenter.webp" alt="Världskarta med sex kontinenter: Eurasien, Afrika, Nordamerika, Sydamerika, Australien och Antarktis. Nya Zeeland, Nya Guinea och öarna i Stilla havet är grå och räknas inte till någon kontinent. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
+<figcaption>Vi räknar med sex kontinenter. De grå öarna räknas inte till någon kontinent.</figcaption>
 </figure>
 
 ### Världsdelar bygger också på historia och kultur
@@ -31,6 +31,11 @@ Det finns sex världsdelar där människor bor:
 - **Oceanien** är minst. Här ingår Australien, Nya Zeeland, Papua Nya Guinea och tusentals öar i Stilla havet.
 
 Sverige ligger alltså på kontinenten Eurasien och i världsdelen Europa. På samma sätt ligger landet Australien på kontinenten Australien men i världsdelen Oceanien.
+
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/varldsdelar.webp" alt="Världskarta med världsdelarna Europa, Asien, Afrika, Nordamerika, Sydamerika och Oceanien. Antarktis är streckad, eftersom det går att diskutera om den är en världsdel. Världshaven är namngivna, och Sverige är markerat." loading="lazy">
+<figcaption>Eurasien är en kontinent men delas i två världsdelar. Australien är en kontinent, medan världsdelen Oceanien också omfattar öarna runt omkring.</figcaption>
+</figure>
 
 ### Antarktis är svårare att placera
 
