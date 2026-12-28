@@ -74,6 +74,11 @@ De två största öarna är Gotland och Öland, som båda ligger i Östersjön. 
 
 Det räcker inte att kunna namnen. Det viktiga är att kunna se dem framför sig på kartan. Då blir det lättare att förstå varför städer, vägar och industrier ligger där de gör.
 
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/sjoar-alvar-oar.webp" alt="Karta över Sverige med fyra sjöar: Vänern, Vättern, Mälaren och Hjälmaren, sju älvar: Torne älv, Lule älv, Ume älv, Ångermanälven, Indalsälven, Klarälven och Göta älv, och tre öar: Gotland, Öland och Orust. Norrlandsälvarna rinner mot Bottniska viken. Klarälven rinner till Vänern och Göta älv från Vänern till havet. Västervik är markerat." loading="lazy">
+<figcaption>Norrlandsälvarna rinner från fjälltrakterna mot Bottniska viken. Klarälven, Vänern och Göta älv hör ihop i ett enda vattensystem.</figcaption>
+</figure>
+
 > - Sverige är ungefär 157 mil långt, och befolkningen är ojämnt fördelad.
 > - Landet delas in i tre landsdelar och 25 landskap.
 > - Kommuner, regioner och län används för att styra landet.

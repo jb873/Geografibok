@@ -243,7 +243,7 @@ Underdels-sektioner behöver **ingen `id`**. `avsnitt.js` läser `location.hash`
           </figure>
         </div>
 
-        <!-- 📕 FÖRDJUPNING (ingen bild på denna nivå) -->
+        <!-- 📕 FÖRDJUPNING (karta eller modell får finnas, se DEL 3) -->
         <div class="niva-innehall brodtext dold" data-niva="fordjupning">
           <h2>{{rubrik}}</h2>
           <p>{{fördjupningstext, ~130 ord med historiografi}}</p>
@@ -374,8 +374,21 @@ Historiografi, kontroverser, "frågor som inte har enkla svar".
 
 ### 📕 Fördjupning
 
-- **Bild:** Ingen bild på denna nivå
-- **Anledning:** Fördjupning är text-driven analys; bild skulle förenkla något som ska vara komplex
+- **Bild:** Kartor och modeller får finnas när de visar något som texten förklarar, till exempel ett mönster eller ett samband (Joachim 2026-12-28; tidigare: ingen bild)
+- **Egen bild:** Fördjupning har egna bilder, inte samma som Enkel och Standard
+- **Föregås av:** ingen bildguide
+- **Bildtext:** Analytisk, och säger vad som är förenklat
+- **Layout:** `<figure class="brodtext-bild fordjupning">`
+
+### Så ritas kartor och modeller
+
+Beslutat av Joachim 2026-12-28. Gäller alla nivåer.
+
+- **Överdriv gärna.** Eleven ska utveckla sin mentala karta och förstå mönster med hjälp av modeller. Få saker, starka färger och tydliga mönster.
+- **Namnen står på eller vid det de hör till, innanför kartans ram.** Namn utanför kartan missas.
+- **Vattnet har en och samma färg.** Undantag: en karta där sjöar och älvar är det eleven ska lära sig.
+- **Ungefärliga gränser är streckade.**
+- **Sverige är markerat** när kartan visar ett större område.
 
 ### Princip — Varför samma bild
 

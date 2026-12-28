@@ -11,7 +11,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Flera landskap tillhörde andra länder"},
       {"typ":"text","text":"Under 1600-talet förändrades Sveriges gränser genom flera krig och fredsavtal. Vid freden i Brömsebro 1645 övergick Gotland, Jämtland och Härjedalen till Sverige. Sverige fick också Halland för en period på 30 år."},
       {"typ":"text","text":"Vid freden i Roskilde 1658 blev Halland permanent svenskt, samtidigt som Skåne, Blekinge och Bohuslän övergick till Sverige. Tidigare hade dessa områden tillhört Danmark eller Norge."},
-      {"typ":"text","text":"Samtidigt sträckte sig Sverige betydligt längre österut än i dag. Finland var en del av det svenska riket fram till 1809, då området övergick till Ryssland. Då fick Sverige i stora drag den form på kartan som landet har i dag."}
+      {"typ":"text","text":"Samtidigt sträckte sig Sverige betydligt längre österut än i dag. Finland var en del av det svenska riket fram till 1809, då området övergick till Ryssland. Då fick Sverige i stora drag den form på kartan som landet har i dag."},
+      {"typ":"figur","namn":"bild","bild":"../../img/kartografi/sveriges-granser.webp","bredd":1448,"hojd":962,"beskrivning":"Tre kartor. 1645, Brömsebro: Jämtland, Härjedalen och Gotland blir svenska, och Halland för 30 år. 1658, Roskilde: Skåne, Blekinge, Halland och Bohuslän blir svenska. 1809: Finland går förlorat till Ryssland. Kartorna är förenklade, och Sveriges områden i Baltikum och Tyskland är inte med.","bildtext":"Tre fredsavtal som ändrade Sveriges gränser. År 1658 fick Sverige också Trondheims län och Bornholm, men förlorade dem 1660."}
     ] },
     { id: 'fd-staten-skapade-en-ny', titel: "Staten skapade en ny geografisk indelning", block: [
       {"typ":"rubrik","text":"Länen gjorde landet lättare att styra"},
@@ -35,6 +36,7 @@ Bok.niva('fordjupning', {
       {"typ":"text","text":"Jordskorpans strävan efter att återgå till ett jämviktsläge kallas *isostasi*. Eftersom materialet under jordskorpan rör sig mycket långsamt tar återhämtningen tusentals år."},
       {"typ":"rubrik","text":"Landhöjningen förändrar kustlandskapet"},
       {"typ":"text","text":"Landhöjningen är störst kring Bottniska viken, där marken på vissa platser höjer sig omkring en centimeter om året. Längre söderut går landhöjningen långsammare."},
+      {"typ":"figur","namn":"bild","bild":"../../img/kartografi/landhojningen.webp","bredd":1448,"hojd":1080,"beskrivning":"Karta över hur mycket marken höjs på ungefär 100 år. Kalix 89 centimeter, Umeå 95, Sundsvall 89, Stockholm 54, Västervik 34, Göteborg 29, Karlskrona 13 och Skanör 8. Längre pil betyder större landhöjning.","bildtext":"Landhöjningen på ungefär 100 år. Siffrorna gäller kusten nära orterna och kommer från SMHI, som använder Lantmäteriets modell."},
       {"typ":"text","text":"När marken höjs kan grunda havsvikar avskiljas från havet och bli sjöar. Nya öar kan bildas och tidigare hamnar kan bli för grunda."},
       {"typ":"text","text":"Luleå grundades år 1621 vid det som i dag kallas Gammelstad. När landhöjningen gjorde hamnen allt grundare flyttades staden 1649 till sitt nuvarande läge, närmare öppet vatten."},
       {"typ":"rubrik","text":"Landhöjning och stigande hav motverkar varandra"},

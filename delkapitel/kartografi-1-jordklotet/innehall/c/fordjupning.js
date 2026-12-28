@@ -16,6 +16,7 @@ Bok.niva('fordjupning', {
     { id: 'fd-berggrunden-berattar-en-annan', titel: "Berggrunden berättar en annan historia", block: [
       {"typ":"rubrik","text":"Kontinenterna har inte alltid legat på samma plats"},
       {"typ":"text","text":"Jordens yttersta fasta skal är uppdelat i stora *tektoniska plattor* som långsamt rör sig i förhållande till varandra. Plattornas gränser stämmer inte överens med gränserna mellan världsdelarna. Europa och större delen av Asien ligger till exempel på samma platta, medan Indien ligger på en egen."},
+      {"typ":"figur","namn":"bild","bild":"../../img/kartografi/plattor-och-varldsdelar.webp","bredd":1448,"hojd":893,"beskrivning":"Världskarta där världsdelarna har var sin färg och röda linjer visar gränserna mellan jordens plattor. Europa och större delen av Asien ligger på den eurasiska plattan, medan Indien ligger på en egen platta. Mitt i Atlanten går en gräns mellan plattor. Kartan är förenklad.","bildtext":"Plattornas gränser följer inte världsdelarna. Nordöstligaste Asien ligger på den nordamerikanska plattan."},
       {"typ":"text","text":"För omkring 250 miljoner år sedan var nästan alla jordens stora landområden samlade i en superkontinent som kallas *Pangea*. När Pangea började delas upp förflyttades landområdena gradvis till sina nuvarande lägen."},
       {"typ":"text","text":"Atlanten bildades när landområden på dess båda sidor gled isär. Än i dag fortsätter avståndet mellan delar av Europa och Nordamerika att öka."},
       {"typ":"rubrik","text":"Plattornas rörelser förändrar kontinenterna"},

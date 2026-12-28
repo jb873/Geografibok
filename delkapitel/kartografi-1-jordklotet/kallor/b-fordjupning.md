@@ -40,6 +40,11 @@ Vid vintersolståndet lutar norra halvklotet bort från solen. Då drar man i st
 
 Skillnaden i solhöjd mellan sommar och vinter är alltså mycket stor.
 
+<figure class="brodtext-bild fordjupning">
+<img src="../../img/kartografi/solhojden-i-stockholm.webp" alt="Modell av solens höjd över horisonten i Stockholm mitt på dagen. Sommarsolstånd 54,5 grader, dagjämning 31 grader och vintersolstånd 7,5 grader. Uträkningar: 90 minus 59 är 31, 31 plus 23,5 är 54,5 och 31 minus 23,5 är 7,5. 59 grader är Stockholms breddgrad och 23,5 grader är jordaxelns lutning." loading="lazy">
+<figcaption>Solhöjden i Stockholm vid lokal solmiddag. Vinklarna i bilden är de riktiga och går att mäta med gradskiva.</figcaption>
+</figure>
+
 ### Låg solhöjd ger mindre energi
 
 När solen står högt koncentreras solstrålningen till en mindre yta. När solen står lågt sprids samma mängd strålning över en större yta.

@@ -59,6 +59,18 @@ Men det går att diskutera. På Antarktis har det aldrig bott något folk. Där 
 
 Det finns inget hav mellan Europa och Asien. Därför har människor fått bestämma var gränsen ska gå. Den brukar gå längs bergen Uralbergen och floden Uralfloden till Kaspiska havet. Sedan går den längs bergen i Kaukasus till Svarta havet och genom det smala sundet Bosporen i Turkiet.
 
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/gransen-europa-asien.webp" alt="Karta över gränsen mellan Europa och Asien. Den röda streckade linjen går längs Uralbergen och Uralfloden till Kaspiska havet, längs Kaukasus till Svarta havet och förbi Istanbul. Gränsen går genom Ryssland, Kazakstan och Turkiet. Sverige är markerat med rött." loading="lazy">
+<figcaption>Gränsen mellan Europa och Asien.</figcaption>
+</figure>
+
+[BILDGUIDE: Gränsen mellan Europa och Asien]
+- Följ den röda linjen från Uralbergen.
+- Hitta två bergskedjor, en flod och två hav.
+- Vilka tre länder går gränsen igenom?
+Fundera: Varför valde man berg, floder och hav?
+[/BILDGUIDE]
+
 Gränsen går rakt igenom några länder. Därför ligger Ryssland, Kazakstan och Turkiet i två världsdelar. I staden Istanbul i Turkiet kan man åka över en bro från Europa till Asien.
 
 ### Världshaven hänger ihop med varandra
@@ -66,6 +78,18 @@ Gränsen går rakt igenom några länder. Därför ligger Ryssland, Kazakstan oc
 De största haven kallas **världshav** eller oceaner. I dag brukar man räkna fem. Tre av dem är mycket stora. Stilla havet ligger mellan Asien och Amerika. Det är så stort att allt land på jorden skulle få plats i det. Atlanten ligger mellan Amerika på ena sidan och Europa och Afrika på den andra. Indiska oceanen ligger mellan Afrika, Asien och Australien.
 
 De två mindre är Norra ishavet, runt Nordpolen, och Södra oceanen, runt Antarktis.
+
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/varldshaven.webp" alt="Två kartor. Den vänstra visar världen med fem namngivna världshav: Stilla havet, Atlanten, Indiska oceanen, Norra ishavet och Södra oceanen. Streckade linjer visar ungefär var haven möts. Den högra visar jorden från söder, där Södra oceanen ligger som en ring runt Antarktis och möter Atlanten, Indiska oceanen och Stilla havet." loading="lazy">
+<figcaption>De fem världshaven, sedda på två sätt.</figcaption>
+</figure>
+
+[BILDGUIDE: Världshaven hänger ihop]
+- Hitta de fem haven på den vänstra kartan.
+- Titta på den högra kartan. Där ser du jorden från söder.
+- Hitta Södra oceanen. Vilka tre hav möter den?
+Fundera: Går det att segla från Sverige till Australien utan att gå i land?
+[/BILDGUIDE]
 
 På kartan har haven olika namn. Men i verkligheten finns inget som skiljer vattnet åt. Alla världshaven hänger ihop, och vattnet rör sig mellan dem. En plastflaska som hamnar i havet på ett ställe kan därför flyta i land på en strand mycket långt bort.
 

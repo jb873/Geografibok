@@ -46,9 +46,33 @@ De andra två kallas **dagjämning**. Ordet betyder att dagen och natten är jä
 
 På södra halvklotet är det tvärtom. Där är dagen kortast i juni och längst i december.
 
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/arets-brytpunkter.webp" alt="Jordens bana runt solen med jorden i fyra lägen. Vårdagjämning omkring 20 mars och höstdagjämning omkring 22 september: dag och natt är ungefär lika långa. Sommarsolstånd omkring 21 juni: årets längsta dag i Sverige. Vintersolstånd omkring 21 december: årets kortaste dag i Sverige. Jordaxeln lutar åt samma håll i alla fyra lägena, och Sverige är markerat med rött." loading="lazy">
+<figcaption>Årets fyra brytpunkter. Titta på hur jordaxeln lutar.</figcaption>
+</figure>
+
+[BILDGUIDE: Årets fyra brytpunkter]
+- Hitta Sverige på alla fyra jordkloten.
+- Jordaxeln lutar åt samma håll hela året.
+- När lutar Sverige mot solen?
+Fundera: Vilken av dagarna kommer härnäst?
+[/BILDGUIDE]
+
 ### Innanför polcirklarna kan solen vara uppe hela natten
 
 Runt varje pol finns en linje som kallas **polcirkel**. Den norra polcirkeln går genom norra Sverige, lite söder om Jokkmokk. Den södra går genom delar av Antarktis och havet runt omkring.
+
+<figure class="brodtext-bild enkel">
+<img src="../../img/kartografi/midnattssol-och-polarnatt.webp" alt="Två jordklot med solen emellan. I juni lutar norra halvklotet mot solen, och hela området innanför norra polcirkeln ligger i ljuset: midnattssol. I december lutar det bort från solen, och hela området ligger i skuggan: polarnatt. Den nordligaste delen av Sverige ligger innanför polcirkeln." loading="lazy">
+<figcaption>Området innanför polcirkeln i juni och i december.</figcaption>
+</figure>
+
+[BILDGUIDE: Midnattssol och polarnatt]
+- Hitta solen i mitten.
+- Ligger det gula området i ljuset?
+- Vad har ändrats i december?
+Fundera: Kan man se midnattssol där du bor?
+[/BILDGUIDE]
 
 Norr om den norra polcirkeln händer något märkligt på sommaren. Där finns det dagar när solen aldrig går ner. Det kallas **midnattssol**. Då kan man spela fotboll ute mitt i natten. I Kiruna är det så från slutet av maj till mitten av juli.
 

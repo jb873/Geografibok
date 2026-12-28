@@ -38,6 +38,11 @@ Fyra dagar om året har egna namn, eftersom solen då har nått ett särskilt l�
 
 Namnen utgår från norra halvklotet. På södra halvklotet är årstiderna omvända, och där är dagen som kortast i juni och som längst i december.
 
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/arets-brytpunkter.webp" alt="Jordens bana runt solen med jorden i fyra lägen. Vårdagjämning omkring 20 mars och höstdagjämning omkring 22 september: dag och natt är ungefär lika långa. Sommarsolstånd omkring 21 juni: årets längsta dag i Sverige. Vintersolstånd omkring 21 december: årets kortaste dag i Sverige. Jordaxeln lutar åt samma håll i alla fyra lägena, och Sverige är markerat med rött." loading="lazy">
+<figcaption>Vid solstånden lutar det ena halvklotet som mest mot solen. Vid dagjämningarna lutar inget av dem mot solen.</figcaption>
+</figure>
+
 ### Innanför polcirklarna kan solen vara uppe hela natten
 
 Runt varje pol finns en linje som kallas **polcirkel**. Norra polcirkeln går genom norra Sverige, strax söder om Jokkmokk. Södra polcirkeln går genom delar av Antarktis och havet runt kontinenten. Båda ligger ungefär 66,5 grader från ekvatorn.
@@ -45,6 +50,11 @@ Runt varje pol finns en linje som kallas **polcirkel**. Norra polcirkeln går ge
 Norr om norra polcirkeln finns det dagar på sommaren när solen aldrig går ner. Det kallas **midnattssol**. Området lutar då så mycket mot solen att det ligger kvar i ljuset, även när jorden snurrar ett helt varv. I Kiruna varar midnattssolen från slutet av maj till mitten av juli.
 
 På vintern är det tvärtom. Då finns det dagar när solen aldrig går upp, och det kallas **polarnatt**. Det betyder inte att det alltid är helt mörkt. Mitt på dagen kan det vara ljust några timmar, ungefär som i skymningen. Ju närmare polen man kommer, desto längre blir perioderna. Vid själva polerna är solen uppe i ungefär ett halvår och borta i ungefär ett halvår.
+
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/midnattssol-och-polarnatt.webp" alt="Två jordklot med solen emellan. I juni lutar norra halvklotet mot solen, och hela området innanför norra polcirkeln ligger i ljuset: midnattssol. I december lutar det bort från solen, och hela området ligger i skuggan: polarnatt. Den nordligaste delen av Sverige ligger innanför polcirkeln." loading="lazy">
+<figcaption>I juni ligger hela området innanför polcirkeln i ljuset, även när jorden snurrar. I december ligger det i skuggan, men mitt på dagen kan det ändå bli lite ljust.</figcaption>
+</figure>
 
 ### Linjerna säger något om klimatet
 

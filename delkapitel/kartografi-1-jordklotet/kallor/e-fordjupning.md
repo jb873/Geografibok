@@ -18,6 +18,11 @@ Vid freden i Roskilde 1658 blev Halland permanent svenskt, samtidigt som Skåne,
 
 Samtidigt sträckte sig Sverige betydligt längre österut än i dag. Finland var en del av det svenska riket fram till 1809, då området övergick till Ryssland. Då fick Sverige i stora drag den form på kartan som landet har i dag.
 
+<figure class="brodtext-bild fordjupning">
+<img src="../../img/kartografi/sveriges-granser.webp" alt="Tre kartor. 1645, Brömsebro: Jämtland, Härjedalen och Gotland blir svenska, och Halland för 30 år. 1658, Roskilde: Skåne, Blekinge, Halland och Bohuslän blir svenska. 1809: Finland går förlorat till Ryssland. Kartorna är förenklade, och Sveriges områden i Baltikum och Tyskland är inte med." loading="lazy">
+<figcaption>Tre fredsavtal som ändrade Sveriges gränser. År 1658 fick Sverige också Trondheims län och Bornholm, men förlorade dem 1660.</figcaption>
+</figure>
+
 ## Staten skapade en ny geografisk indelning
 
 ### Länen gjorde landet lättare att styra
@@ -59,6 +64,11 @@ Jordskorpans strävan efter att återgå till ett jämviktsläge kallas **isosta
 ### Landhöjningen förändrar kustlandskapet
 
 Landhöjningen är störst kring Bottniska viken, där marken på vissa platser höjer sig omkring en centimeter om året. Längre söderut går landhöjningen långsammare.
+
+<figure class="brodtext-bild fordjupning">
+<img src="../../img/kartografi/landhojningen.webp" alt="Karta över hur mycket marken höjs på ungefär 100 år. Kalix 89 centimeter, Umeå 95, Sundsvall 89, Stockholm 54, Västervik 34, Göteborg 29, Karlskrona 13 och Skanör 8. Längre pil betyder större landhöjning." loading="lazy">
+<figcaption>Landhöjningen på ungefär 100 år. Siffrorna gäller kusten nära orterna och kommer från SMHI, som använder Lantmäteriets modell.</figcaption>
+</figure>
 
 När marken höjs kan grunda havsvikar avskiljas från havet och bli sjöar. Nya öar kan bildas och tidigare hamnar kan bli för grunda.
 

@@ -24,6 +24,11 @@ Skillnaderna beror inte på att jordens utseende är omdiskuterat. De beror på 
 
 Jordens yttersta fasta skal är uppdelat i stora **tektoniska plattor** som långsamt rör sig i förhållande till varandra. Plattornas gränser stämmer inte överens med gränserna mellan världsdelarna. Europa och större delen av Asien ligger till exempel på samma platta, medan Indien ligger på en egen.
 
+<figure class="brodtext-bild fordjupning">
+<img src="../../img/kartografi/plattor-och-varldsdelar.webp" alt="Världskarta där världsdelarna har var sin färg och röda linjer visar gränserna mellan jordens plattor. Europa och större delen av Asien ligger på den eurasiska plattan, medan Indien ligger på en egen platta. Mitt i Atlanten går en gräns mellan plattor. Kartan är förenklad." loading="lazy">
+<figcaption>Plattornas gränser följer inte världsdelarna. Nordöstligaste Asien ligger på den nordamerikanska plattan.</figcaption>
+</figure>
+
 För omkring 250 miljoner år sedan var nästan alla jordens stora landområden samlade i en superkontinent som kallas **Pangea**. När Pangea började delas upp förflyttades landområdena gradvis till sina nuvarande lägen.
 
 Atlanten bildades när landområden på dess båda sidor gled isär. Än i dag fortsätter avståndet mellan delar av Europa och Nordamerika att öka.

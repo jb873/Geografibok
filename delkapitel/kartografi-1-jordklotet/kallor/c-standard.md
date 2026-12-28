@@ -49,6 +49,11 @@ Eftersom det inte finns något hav mellan Europa och Asien har människor fått 
 
 Gränsen följer inte ländernas gränser, och därför ligger Ryssland, Kazakstan och Turkiet i två världsdelar. I staden Istanbul kan man till och med åka från Europa till Asien över en bro.
 
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/gransen-europa-asien.webp" alt="Karta över gränsen mellan Europa och Asien. Den röda streckade linjen går längs Uralbergen och Uralfloden till Kaspiska havet, längs Kaukasus till Svarta havet och förbi Istanbul. Gränsen går genom Ryssland, Kazakstan och Turkiet. Sverige är markerat med rött." loading="lazy">
+<figcaption>Gränsen följer berg, en flod, hav och sund, men inte ländernas gränser. I Kaukasus finns det flera sätt att dra den.</figcaption>
+</figure>
+
 ### Världshaven hänger ihop med varandra
 
 De största haven på jorden kallas **världshav** eller oceaner. I dag brukar man räkna fem. Tre av dem är mycket större än de andra:
@@ -60,6 +65,11 @@ De största haven på jorden kallas **världshav** eller oceaner. I dag brukar m
 De två mindre är Norra ishavet, runt Nordpolen, och Södra oceanen, runt Antarktis. I äldre böcker räknas ofta bara de tre stora.
 
 På kartan har haven olika namn och gränser, men i verkligheten finns inget som skiljer vattnet åt. Vattnet rör sig hela tiden mellan haven i stora strömmar. Därför kan plast som hamnar i havet på en plats flyta i land på en helt annan sida av jorden.
+
+<figure class="brodtext-bild standard">
+<img src="../../img/kartografi/varldshaven.webp" alt="Två kartor. Den vänstra visar världen med fem namngivna världshav: Stilla havet, Atlanten, Indiska oceanen, Norra ishavet och Södra oceanen. Streckade linjer visar ungefär var haven möts. Den högra visar jorden från söder, där Södra oceanen ligger som en ring runt Antarktis och möter Atlanten, Indiska oceanen och Stilla havet." loading="lazy">
+<figcaption>De streckade gränserna är bestämda av människor. I vattnet finns inget som skiljer haven åt. Därför är gränserna ungefärliga på kartan.</figcaption>
+</figure>
 
 > - Ungefär 71 procent av jordens yta är hav.
 > - En kontinent är ett stort landområde som nästan helt omges av hav.
