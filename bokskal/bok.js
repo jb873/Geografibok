@@ -2503,7 +2503,7 @@
     if (b.typ === 'underrubrik') return { typ: 'h4', text: b.text };
     if (b.typ === 'text') return { typ: 'p', text: b.text };
     if (b.typ === 'punkter' || b.typ === 'numrerad') return { typ: b.typ === 'punkter' ? 'ul' : 'ol', punkter: b.punkter || [] };
-    if (b.typ === 'ruta') return { typ: 'ruta', rubrik: b.rubrik, text: b.text, punkter: b.punkter };
+    if (b.typ === 'ruta') return { typ: 'ruta', rubrik: b.rubrik, text: b.text, punkter: b.punkter, fundera: b.fundera };   // fundera: Geografibok
     if (b.typ === 'rader') return (b.rader || []).map(r => ({ typ: 'p', text: r }));
     if (b.typ === 'exempel') return { typ: 'ruta', rubrik: 'Exempel: ' + (b.rubrik || ''), _rader: (b.stycken || [b.rader || []]).flat() };
     if (b.typ === 'prova') return { typ: 'ruta', rubrik: 'Prova själv', _rader: b.rader || [] };
