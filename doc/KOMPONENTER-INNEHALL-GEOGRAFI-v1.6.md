@@ -64,6 +64,7 @@ Dokumentet innehåller både **delad plattform** (identisk över alla ämnen —
 | DEL 1 — Scaffold: flikrad och nedåt | 🔗 DELAD |
 | DEL 2 — Brödtext-principer per nivå | 🔗 DELAD |
 | DEL 3 — Bildstöd-mönstret per nivå | 🔗 DELAD |
+| DEL 3B — Kartor och modeller i geografin | 🎨 ÄMNESEGET |
 | DEL 4.1–4.4 — fordj-kort, brodtext-bild, karnpunkter, bildguide | 🔗 DELAD |
 | DEL 4.5 — hero-banner | 🔗 struktur / 🎨 färg |
 | DEL 5 — Ej dokumenterade (boklokal lista) | 🎨 ÄMNESEGET |
@@ -243,7 +244,7 @@ Underdels-sektioner behöver **ingen `id`**. `avsnitt.js` läser `location.hash`
           </figure>
         </div>
 
-        <!-- 📕 FÖRDJUPNING (karta eller modell får finnas, se DEL 3) -->
+        <!-- 📕 FÖRDJUPNING (ingen bild på denna nivå) -->
         <div class="niva-innehall brodtext dold" data-niva="fordjupning">
           <h2>{{rubrik}}</h2>
           <p>{{fördjupningstext, ~130 ord med historiografi}}</p>
@@ -374,7 +375,23 @@ Historiografi, kontroverser, "frågor som inte har enkla svar".
 
 ### 📕 Fördjupning
 
-- **Bild:** Kartor och modeller får finnas när de visar något som texten förklarar, till exempel ett mönster eller ett samband (Joachim 2026-12-28; tidigare: ingen bild)
+- **Bild:** Ingen bild på denna nivå
+- **Anledning:** Fördjupning är text-driven analys; bild skulle förenkla något som ska vara komplex
+
+### Princip — Varför samma bild
+
+Eleven känner igen bilden från Enkel när hen byter till Standard. Det skapar **kontinuitet** mellan nivåerna och visar att djupare läsning är samma värld, bara mer detaljerad. `alt`-texten måste vara identisk för att skärmläsare ska behandla dem som samma resurs.
+
+---
+
+## DEL 3B — Kartor och modeller i geografin
+**🎨 ÄMNESEGET** — gäller bara Geografiboken och går före DEL 3 när de säger olika.
+
+### 📕 Fördjupning får ha bilder
+
+Beslutat av Joachim 2026-12-28.
+
+- **Bild:** Kartor och modeller får finnas när de visar något som texten förklarar, till exempel ett mönster eller ett samband
 - **Egen bild:** Fördjupning har egna bilder, inte samma som Enkel och Standard
 - **Föregås av:** ingen bildguide
 - **Bildtext:** Analytisk, och säger vad som är förenklat
@@ -389,10 +406,6 @@ Beslutat av Joachim 2026-12-28. Gäller alla nivåer.
 - **Vattnet har en och samma färg.** Undantag: en karta där sjöar och älvar är det eleven ska lära sig.
 - **Ungefärliga gränser är streckade.**
 - **Sverige är markerat** när kartan visar ett större område.
-
-### Princip — Varför samma bild
-
-Eleven känner igen bilden från Enkel när hen byter till Standard. Det skapar **kontinuitet** mellan nivåerna och visar att djupare läsning är samma värld, bara mer detaljerad. `alt`-texten måste vara identisk för att skärmläsare ska behandla dem som samma resurs.
 
 ---
 

@@ -83,9 +83,9 @@ Försök att se namnen framför dig på kartan när du övar. Då blir det lätt
 
 [BILDGUIDE: Sjöar, älvar och öar]
 - Hitta de fyra sjöarna. Vilken är störst?
-- Titta på älvarna i norr. Vilket hav rinner de till?
-- Följ vattnet från Klarälven genom Vänern och Göta älv till havet.
-Fundera: Vilka av namnen kunde du redan innan?
+- Vilket hav rinner älvarna i norr till?
+- Följ Klarälvens vatten ända till havet.
+Fundera: Vilka namn kunde du redan innan?
 [/BILDGUIDE]
 
 > - Sverige är ungefär 157 mil långt, och de flesta bor i söder.

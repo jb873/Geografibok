@@ -86,9 +86,9 @@ De två mindre är Norra ishavet, runt Nordpolen, och Södra oceanen, runt Antar
 
 [BILDGUIDE: Världshaven hänger ihop]
 - Hitta de fem haven på den vänstra kartan.
-- Titta på den högra kartan. Där ser du jorden från söder.
-- Hitta Södra oceanen. Vilka tre hav möter den?
-Fundera: Går det att segla från Sverige till Australien utan att gå i land?
+- Den högra kartan visar jorden från söder.
+- Vilka tre hav möter Södra oceanen?
+Fundera: Kan man segla från Sverige till Australien?
 [/BILDGUIDE]
 
 På kartan har haven olika namn. Men i verkligheten finns inget som skiljer vattnet åt. Alla världshaven hänger ihop, och vattnet rör sig mellan dem. En plastflaska som hamnar i havet på ett ställe kan därför flyta i land på en strand mycket långt bort.
