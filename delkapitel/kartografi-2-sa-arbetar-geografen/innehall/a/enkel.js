@@ -45,7 +45,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"Tänk på maten i skolan. Lokalt kan du fråga hur maten kommer till skolans kök. Regionalt kan du fråga var i södra Sverige potatisen odlas. Globalt kan du fråga varför bananerna kommer från länder långt bort."},
       {"typ":"rubrik","text":"Frågorna används i många yrken"},
       {"typ":"text","text":"En geograf kan planera städer, göra kartor eller undersöka var det kan bli översvämning. Tänk dig att kommunen vill bygga nya hus vid en å. Då måste någon ta reda på om vattnet kan stiga och vad som händer med husen om det gör det. Geografen använder samma fyra frågor där."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografi betyder att beskriva jorden.","Naturgeografi handlar om naturen. Kulturgeografi handlar om människan.","Ett kulturlandskap är ett landskap som människor har förändrat.","Naturen påverkar hur vi lever, men den bestämmer inte allt.","Geografen frågar var, hur, varför och vilka följder det får."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografi betyder att beskriva jorden.","Naturgeografi handlar om naturen. Kulturgeografi handlar om människan.","Ett kulturlandskap är ett landskap som människor har förändrat.","Naturen påverkar hur vi lever, men den bestämmer inte allt.","Geografen frågar var, hur, varför och vilka följder det får."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

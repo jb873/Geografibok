@@ -37,7 +37,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"Kan man lita på siffrorna? Kanske regnade det den dagen, så att fler tog bilen. Kanske kom det så många cyklar på en gång att ingen hann räkna alla. Sådant kallas *felkällor*. De kan göra resultatet osäkert, fast ingen har menat det."},
       {"typ":"text","text":"Klassen räknade bara en gång. För att vara säkrare måste de räkna flera morgnar."},
       {"typ":"text","text":"Berätta alltid hur du gjorde när du visar ditt resultat. Då kan andra avgöra om de litar på det."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En fältstudie gör man ute på platsen.","Du kan titta, räkna, fråga och ta bilder.","Bestäm vad, var och när innan du går ut.","Alla måste räkna på samma sätt.","Resultatet är det du har räknat. Slutsatsen är vad du tror att det beror på."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En fältstudie gör man ute på platsen.","Du kan titta, räkna, fråga och ta bilder.","Bestäm vad, var och när innan du går ut.","Alla måste räkna på samma sätt.","Resultatet är det du har räknat. Slutsatsen är vad du tror att det beror på."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

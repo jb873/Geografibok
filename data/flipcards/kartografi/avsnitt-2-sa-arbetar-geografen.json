@@ -1,0 +1,373 @@
+{
+  "avsnitt": 2,
+  "titel": "Så arbetar geografen",
+  "delkapitel": "kartografi",
+  "version": "2.0",
+  "kort_totalt": 52,
+  "begreppskort": [
+    {
+      "id": "kart2-b1",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GEOGRAFI?",
+      "svar": "Ämnet som beskriver jorden och förklarar hur platser fungerar och varför de skiljer sig åt."
+    },
+    {
+      "id": "kart2-b2",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NATURGEOGRAFI?",
+      "svar": "Den del av geografin som handlar om naturen, till exempel berg, floder och klimat."
+    },
+    {
+      "id": "kart2-b3",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KULTURGEOGRAFI?",
+      "svar": "Den del av geografin som handlar om människan och hur hon använder och förändrar jordens yta."
+    },
+    {
+      "id": "kart2-b4",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NATURLANDSKAP?",
+      "svar": "Ett landskap som främst har formats av naturen och där det inte finns några tydliga spår av människor."
+    },
+    {
+      "id": "kart2-b5",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KULTURLANDSKAP?",
+      "svar": "Ett landskap som människor har förändrat, till exempel med åkrar, vägar och städer."
+    },
+    {
+      "id": "kart2-b6",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LOKALT, REGIONALT OCH GLOBALT?",
+      "svar": "Lokalt är ett litet område, till exempel din ort. Regionalt är ett större område, till exempel södra Sverige. Globalt är hela världen."
+    },
+    {
+      "id": "kart2-b7",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med ABSOLUT LÄGE?",
+      "svar": "Var på jorden en plats ligger, angivet med koordinater."
+    },
+    {
+      "id": "kart2-b8",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med RELATIVT LÄGE?",
+      "svar": "Var en plats ligger i förhållande till något annat, till exempel en hamn eller en större stad."
+    },
+    {
+      "id": "kart2-b9",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med NATURDETERMINISM?",
+      "svar": "Synsättet att naturen, framför allt klimatet, avgör hur människor och samhällen utvecklas."
+    },
+    {
+      "id": "kart2-b10",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med POSSIBILISM?",
+      "svar": "Synsättet att naturen ger möjligheter och sätter gränser, men att människor väljer hur möjligheterna används."
+    },
+    {
+      "id": "kart2-b11",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GEOLOGI?",
+      "svar": "Vetenskapen om vad jorden består av och hur den förändras."
+    },
+    {
+      "id": "kart2-b12",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med METEOROLOGI?",
+      "svar": "Vetenskapen om vädret."
+    },
+    {
+      "id": "kart2-b13",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KLIMATOLOGI?",
+      "svar": "Vetenskapen om klimatet."
+    },
+    {
+      "id": "kart2-b14",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DEMOGRAFI?",
+      "svar": "Vetenskapen om befolkningen, till exempel hur många som bor på en plats och hur de flyttar."
+    },
+    {
+      "id": "kart2-b15",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SAMBAND?",
+      "svar": "Hur olika saker hänger ihop och påverkar varandra."
+    },
+    {
+      "id": "kart2-b16",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FRÅGESTÄLLNING?",
+      "svar": "Den fråga som ett arbete ska svara på."
+    },
+    {
+      "id": "kart2-b17",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med AVGRÄNSA?",
+      "svar": "Att bestämma vad som ska vara med i ett arbete och vad som ska lämnas utanför."
+    },
+    {
+      "id": "kart2-b18",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KÄLLKRITIK?",
+      "svar": "Att granska hur mycket man kan lita på en källa."
+    },
+    {
+      "id": "kart2-b19",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÄKTHET?",
+      "svar": "Källkritisk fråga: Är källan det den ser ut att vara, och vem har gjort den?"
+    },
+    {
+      "id": "kart2-b20",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med AKTUALITET?",
+      "svar": "Källkritisk fråga: När gjordes källan?"
+    },
+    {
+      "id": "kart2-b21",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med BEROENDE?",
+      "svar": "Källkritisk fråga: Har källorna hämtat uppgiften från varandra?"
+    },
+    {
+      "id": "kart2-b22",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TENDENS?",
+      "svar": "Källkritisk fråga: Vill källan påverka dig?"
+    },
+    {
+      "id": "kart2-b23",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med REFERAT?",
+      "svar": "En kort sammanfattning av det viktigaste i en källa, skriven med egna ord."
+    },
+    {
+      "id": "kart2-b24",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med REFERATMARKÖR?",
+      "svar": "Ord som visar vem som säger något, till exempel \"enligt\", \"skriver att\" eller \"menar att\"."
+    },
+    {
+      "id": "kart2-b25",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med CITAT?",
+      "svar": "Att återge exakt vad som står i en källa, inom citattecken."
+    },
+    {
+      "id": "kart2-b26",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med PLAGIAT?",
+      "svar": "Att använda någon annans text som om den vore ens egen."
+    },
+    {
+      "id": "kart2-b27",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KÄLLFÖRTECKNING?",
+      "svar": "En lista över alla källor, sist i arbetet."
+    },
+    {
+      "id": "kart2-b28",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med PRIMÄRKÄLLA?",
+      "svar": "En källa som kommer direkt från den som har mätt, sett eller upplevt något."
+    },
+    {
+      "id": "kart2-b29",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med SEKUNDÄRKÄLLA?",
+      "svar": "En källa som bygger på andra källor, till exempel en lärobok."
+    },
+    {
+      "id": "kart2-b30",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MÖNSTER?",
+      "svar": "Något som upprepas eller är ordnat på ett visst sätt på jordytan."
+    },
+    {
+      "id": "kart2-b31",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MODELL?",
+      "svar": "En förenklad bild av verkligheten, till exempel en karta eller en jordglob."
+    },
+    {
+      "id": "kart2-b32",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HYPOTES?",
+      "svar": "Ett förslag till förklaring som ännu inte har prövats."
+    },
+    {
+      "id": "kart2-b33",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TEORI?",
+      "svar": "En sammanhängande förklaring som har prövats många gånger och har starkt stöd."
+    },
+    {
+      "id": "kart2-b34",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med PARADIGMSKIFTE?",
+      "svar": "När forskare byter ut hela sitt sätt att förklara något."
+    },
+    {
+      "id": "kart2-b35",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med PARADIGM?",
+      "svar": "De grundläggande antaganden som forskarna inom ett område delar."
+    },
+    {
+      "id": "kart2-b36",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FÄLTSTUDIE?",
+      "svar": "En undersökning som görs på den plats man vill veta något om."
+    },
+    {
+      "id": "kart2-b37",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med OBSERVATION?",
+      "svar": "Att titta noga och anteckna det man ser."
+    },
+    {
+      "id": "kart2-b38",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med RESULTAT?",
+      "svar": "Det som man har mätt och samlat in."
+    },
+    {
+      "id": "kart2-b39",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SLUTSATS?",
+      "svar": "Det svar man kommer fram till när man tolkar resultatet."
+    },
+    {
+      "id": "kart2-b40",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FELKÄLLA?",
+      "svar": "Något som kan ha påverkat resultatet utan att det var meningen."
+    },
+    {
+      "id": "kart2-b41",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med RELIABILITET?",
+      "svar": "Hur pålitlig en mätning är. Får man ungefär samma svar om man mäter igen?"
+    },
+    {
+      "id": "kart2-b42",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med VALIDITET?",
+      "svar": "Om man mäter det man vill veta."
+    },
+    {
+      "id": "kart2-b43",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FLYGBILD?",
+      "svar": "Ett foto som tas från ett flygplan, en helikopter eller en drönare."
+    },
+    {
+      "id": "kart2-b44",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SATELLITBILD?",
+      "svar": "En bild som tas av en satellit i bana runt jorden. Den visar ofta ett stort område."
+    },
+    {
+      "id": "kart2-b45",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FALSKA FÄRGER?",
+      "svar": "När en bild har fått andra färger än de naturliga, för att något ska synas bättre."
+    },
+    {
+      "id": "kart2-b46",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med PIXEL?",
+      "svar": "En av de små rutor som en digital bild är uppbyggd av."
+    },
+    {
+      "id": "kart2-b47",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med UPPLÖSNING?",
+      "svar": "Hur stor yta på marken som varje pixel visar."
+    },
+    {
+      "id": "kart2-b48",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ENHET?",
+      "svar": "Det som berättar vad en siffra räknar, till exempel antal bilar, kilometer eller procent."
+    },
+    {
+      "id": "kart2-b49",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med X-AXEL OCH Y-AXEL?",
+      "svar": "x-axeln är den vågräta linjen i ett diagram. y-axeln är den lodräta."
+    },
+    {
+      "id": "kart2-b50",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med STAPELDIAGRAM?",
+      "svar": "Ett diagram som jämför olika saker med hjälp av staplar."
+    },
+    {
+      "id": "kart2-b51",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LINJEDIAGRAM?",
+      "svar": "Ett diagram som visar hur något förändras över tid."
+    },
+    {
+      "id": "kart2-b52",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med CIRKELDIAGRAM?",
+      "svar": "Ett diagram som visar hur stor del av helheten något är. Delarna blir tillsammans 100 procent."
+    }
+  ]
+}

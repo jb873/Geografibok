@@ -37,7 +37,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"När man visar hur saker hänger ihop kallas det att se *samband*. Jorden påverkar vad man kan odla, och odlingen ger människor arbete. Att hitta sådana samband är geografens eget jobb."},
       {"typ":"figur","namn":"bild","bild":"../../img/kartografi/fyra-vetenskaper-etna.webp","bredd":1448,"hojd":930,"beskrivning":"Vulkanen Etna i genomskärning med magma, lava, aska, odlingar och staden Catania vid havet. Fyra vetenskaper ställer var sin fråga. Geologi: varför får vulkanen utbrott, och varför är jorden bördig? Meteorologi: vart blåser askan? Klimatologi: vilket klimat har platsen, och vad går att odla? Demografi: hur många bor här, och var bor de?","bildtext":"Fyra vetenskaper tittar på samma vulkan."},
       {"typ":"ruta","rubrik":"Titta på bilden – Fyra vetenskaper","fundera":"Fundera: Vilken av frågorna är mest spännande?","punkter":["Hitta de fyra vetenskaperna i bilden.","Vad vill var och en veta?","Var ligger odlingarna och staden?"]},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografen tar hjälp av flera vetenskaper.","Geologi handlar om marken och demografi om befolkningen.","Meteorologi handlar om vädret och klimatologi om klimatet.","Väder är hur det är just nu. Klimat är hur det brukar vara.","Geografens jobb är att se hur allt hänger ihop."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografen tar hjälp av flera vetenskaper.","Geologi handlar om marken och demografi om befolkningen.","Meteorologi handlar om vädret och klimatologi om klimatet.","Väder är hur det är just nu. Klimat är hur det brukar vara.","Geografens jobb är att se hur allt hänger ihop."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

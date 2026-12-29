@@ -32,7 +32,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"Fråga först när bilden är tagen. En kartapp kan visa en bild som är flera år gammal. Det som ser ut som en byggarbetsplats kan vara ett färdigt bostadsområde i dag."},
       {"typ":"text","text":"Fråga sedan vad färgerna betyder. En satellit kan mäta ljus som våra ögon inte kan se. För att det ska synas på bilden får det en färg som vi kan se. Det kallas *falska färger*. I många sådana bilder är friska växter röda. Bilden är inte fusk, men läsaren måste få veta hur den är gjord."},
       {"typ":"text","text":"Till sist: bilden visar vad som har hänt, men inte alltid varför. Om en skog har försvunnit kan det bero på avverkning, storm eller brand. För att vara säker behöver geografen göra en fältstudie."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En flygbild visar ofta ett mindre område med många detaljer. En satellitbild visar ofta ett stort område.","En snedbild tas snett från sidan och en lodbild rakt uppifrån.","Form, färg, storlek och skugga hjälper dig att tolka bilden.","Bilder från olika år visar hur en plats har förändrats.","Ta reda på när bilden är tagen och vad färgerna betyder."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En flygbild visar ofta ett mindre område med många detaljer. En satellitbild visar ofta ett stort område.","En snedbild tas snett från sidan och en lodbild rakt uppifrån.","Form, färg, storlek och skugga hjälper dig att tolka bilden.","Bilder från olika år visar hur en plats har förändrats.","Ta reda på när bilden är tagen och vad färgerna betyder."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

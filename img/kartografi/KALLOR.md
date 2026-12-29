@@ -16,3 +16,10 @@ Tillagt till delkapitel 2, Så arbetar geografen (december 2026). Allt är ritat
 - kolerakartan-1854.webp: John Snows uppgifter i digital form, R-paketen HistData och cholera (lindbrook/cholera). Fattighusets läge är ungefärligt.
 - utslapp-land-och-person.webp: Global Carbon Budget via Our World in Data (CC BY), år 2024, hämtat 2026-12-28.
 - natur-och-kulturlandskap, fyra-vetenskaper-etna, faltstudie-orten, snedbild-och-lodbild, falska-farger, tre-diagram och y-axeln-kan-lura är egna modeller. Orterna, landskapen och klassens siffror är påhittade.
+
+Tillagt till delkapitel 3, Kartan (december 2026). Allt är ritat för boken:
+
+- soder-uppat.webp: Natural Earth.
+- kustlinjeparadoxen.webp: kusten från Natural Earth, längderna mätta på den kartan.
+- sverige-kartogram.webp: länen från Natural Earth, invånare per län 31 december 2025 från SCB. Länens storlek är uträknad med Dougeniks metod och är ungefärlig.
+- mental-och-ritad-karta, tre-skalor, fyra-kartor, hojdkurvor-berg, fem-satt och tva-granser är egna modeller. Orterna, kusten, berget och siffrorna är påhittade.

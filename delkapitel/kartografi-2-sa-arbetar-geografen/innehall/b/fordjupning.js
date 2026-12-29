@@ -30,7 +30,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Jordbävningen dödade men marken fanns kvar"},
       {"typ":"text","text":"År 1693 kom en kraftig jordbävning. Till skillnad från lavan gav den nästan ingen tid att fly, och man uppskattar att omkring två tredjedelar av stadens invånare dog. Men marken fanns kvar. Åkrarna kunde fortfarande odlas, och staden byggdes upp på samma plats efter en ny plan med bredare gator."},
       {"typ":"text","text":"Geologen kan förklara varför utbrottet och jordbävningen inträffade. Demografen kan beskriva hur befolkningen minskade och sedan växte. Men för att förstå varför staden fick så olika följder av de två katastroferna behöver man lägga ihop kunskaperna. Det är där geografen gör sitt arbete."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Tvärvetenskap betyder att flera vetenskaper arbetar med samma problem.","En naturfara innebär en risk när människor, hus eller annat som är värdefullt kan skadas.","Risken beror på faran, exponeringen och sårbarheten.","Människor kan sällan stoppa faran, men de kan minska exponeringen och sårbarheten.","Utbrottet 1669 och jordbävningen 1693 gav olika följder för samma stad."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Tvärvetenskap betyder att flera vetenskaper arbetar med samma problem.","En naturfara innebär en risk när människor, hus eller annat som är värdefullt kan skadas.","Risken beror på faran, exponeringen och sårbarheten.","Människor kan sällan stoppa faran, men de kan minska exponeringen och sårbarheten.","Utbrottet 1669 och jordbävningen 1693 gav olika följder för samma stad."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

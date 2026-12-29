@@ -32,7 +32,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"Att använda någon annans text som om den vore ens egen kallas *plagiat*. Det gäller också om du lämnar in en text som ett AI-verktyg har skrivit och säger att den är din."},
       {"typ":"text","text":"Sist i arbetet ska det finnas en *källförteckning*, alltså en lista över alla källor. Där skriver du vem som har gjort källan, vad den heter, när den gjordes och var den finns. För en webbsida skriver du också adressen och vilken dag du läste den."},
       {"typ":"text","text":"Med källförteckningen kan andra kontrollera dina uppgifter. Om Kim har använt en källa som har fel kan svaret på frågeställningen också bli fel. Ett arbete blir alltså aldrig bättre än sina källor."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En frågeställning är den fråga som arbetet ska svara på. Den ska vara lagom stor.","Att avgränsa är att bestämma vad som ska vara med och vad som inte ska det.","Källkritik handlar om äkthet, aktualitet, beroende och tendens.","Ett referat återger källan med egna ord, och referatmarkörer visar vem som säger vad.","I källförteckningen kan läsaren hitta och kontrollera dina källor."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En frågeställning är den fråga som arbetet ska svara på. Den ska vara lagom stor.","Att avgränsa är att bestämma vad som ska vara med och vad som inte ska det.","Källkritik handlar om äkthet, aktualitet, beroende och tendens.","Ett referat återger källan med egna ord, och referatmarkörer visar vem som säger vad.","I källförteckningen kan läsaren hitta och kontrollera dina källor."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

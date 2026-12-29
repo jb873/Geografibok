@@ -36,7 +36,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"Sist i arbetet skriver Kim en *källförteckning*. Det är en lista över alla källor. Den ska svara på fyra frågor:"},
       {"typ":"punkter","punkter":["Vem har gjort källan?","Vad heter den?","När gjordes den?","Var hittade du den?"]},
       {"typ":"text","text":"Då kan läsaren leta upp källorna och se om uppgifterna stämmer. Och nu har Kim allt som behövs för att svara på sin fråga."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En frågeställning är den fråga som arbetet ska svara på.","Att avgränsa är att bestämma vad som ska vara med.","Fråga om källan är äkta, hur gammal den är, om den har kopierat och om den vill påverka.","Ett referat skriver du med dina egna ord. Visa vem som säger vad.","Skriv en källförteckning sist, så att andra kan hitta dina källor."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En frågeställning är den fråga som arbetet ska svara på.","Att avgränsa är att bestämma vad som ska vara med.","Fråga om källan är äkta, hur gammal den är, om den har kopierat och om den vill påverka.","Ett referat skriver du med dina egna ord. Visa vem som säger vad.","Skriv en källförteckning sist, så att andra kan hitta dina källor."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

@@ -30,7 +30,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Motstånd kan vara både ett hinder och ett skydd"},
       {"typ":"text","text":"Det är lätt att skratta åt dem som inte trodde på Wegener. Men geologerna hade ett rimligt skäl: han kunde inte förklara vilken kraft som flyttade kontinenterna. En ny idé som strider mot det mesta man vet måste ha starkt stöd innan forskarna byter förklaring."},
       {"typ":"text","text":"Samtidigt kan ett paradigm göra att forskare missar det som ligger framför dem. Sydamerikas och Afrikas kuster hade funnits på kartorna i flera hundra år. Många hade sett mönstret, men få hade frågat vad det betydde."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Samma mönster kan passa med flera förklaringar.","Avvikelser från mönstret kan visa vilken förklaring som är bäst.","En hypotes ska vara falsifierbar, alltså gå att visa att den är fel.","En idé kan vara rätt i grunden även om siffrorna är fel.","Ett paradigm är de antaganden som forskarna delar, och det påverkar vad de lägger märke till."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Samma mönster kan passa med flera förklaringar.","Avvikelser från mönstret kan visa vilken förklaring som är bäst.","En hypotes ska vara falsifierbar, alltså gå att visa att den är fel.","En idé kan vara rätt i grunden även om siffrorna är fel.","Ett paradigm är de antaganden som forskarna delar, och det påverkar vad de lägger märke till."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

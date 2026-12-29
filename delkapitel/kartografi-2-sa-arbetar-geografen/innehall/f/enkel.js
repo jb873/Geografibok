@@ -38,7 +38,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"*När är den tagen?* Bilden i en kartapp kan vara flera år gammal. Kanske har det byggts nya hus sedan dess."},
       {"typ":"text","text":"*Är färgerna riktiga?* Ibland har bilden *falska färger*. Då har man valt andra färger för att något ska synas bättre. Friska växter kan till exempel vara röda. Det är inte fusk, men man måste få veta det."},
       {"typ":"text","text":"Bilden visar vad som har hänt, men inte alltid varför. Om en skog är borta kan den ha huggits ner, blåst omkull eller brunnit. Då får geografen åka dit och undersöka."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En flygbild tas från ett flygplan, en helikopter eller en drönare.","En satellit åker runt jorden och kan ta bilder av stora områden.","Leta efter form, färg, storlek och skugga.","Jämför en gammal och en ny bild för att se vad som har förändrats.","Fråga när bilden är tagen och om färgerna är riktiga."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En flygbild tas från ett flygplan, en helikopter eller en drönare.","En satellit åker runt jorden och kan ta bilder av stora områden.","Leta efter form, färg, storlek och skugga.","Jämför en gammal och en ny bild för att se vad som har förändrats.","Fråga när bilden är tagen och om färgerna är riktiga."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

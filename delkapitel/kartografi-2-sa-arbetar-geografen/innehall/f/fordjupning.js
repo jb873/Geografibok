@@ -36,7 +36,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Datorn måste kontrolleras på marken"},
       {"typ":"text","text":"Datorer kan nu gå igenom tusentals bilder och markera var skogen har försvunnit. Men datorn känner bara igen mönster i siffrorna. En mörk yta kan vara en sjö, men den kan också vara skuggan av ett moln."},
       {"typ":"text","text":"Därför besöker forskare ett antal platser och jämför med bilden. Om datorn har rätt på 90 av 100 platser är träffsäkerheten 90 procent. Det låter bra, men det räcker inte att veta hur ofta datorn har rätt. Anta att skogen är avverkad på 10 av platserna. En dator som alltid svarar \"skogen finns kvar\" får också 90 rätt av 100, trots att den missar varje avverkning. Därför måste forskarna också undersöka vilka fel datorn gör."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En satellitbild är byggd av mätningar. Varje pixel visar en ruta på marken.","Detaljer, stort område och täta bilder går sällan att få samtidigt.","Friska växter reflekterar mycket nära infrarött ljus, som satelliten kan mäta.","NDVI är ett tal som visar hur mycket grön växtlighet det finns.","Långa bildserier och kontroller på marken gör slutsatserna säkrare."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En satellitbild är byggd av mätningar. Varje pixel visar en ruta på marken.","Detaljer, stort område och täta bilder går sällan att få samtidigt.","Friska växter reflekterar mycket nära infrarött ljus, som satelliten kan mäta.","NDVI är ett tal som visar hur mycket grön växtlighet det finns.","Långa bildserier och kontroller på marken gör slutsatserna säkrare."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

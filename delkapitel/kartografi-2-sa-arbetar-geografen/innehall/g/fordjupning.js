@@ -33,7 +33,8 @@ Bok.niva('fordjupning', {
       {"typ":"text","text":"Ett samband visar att två saker följs åt, men inte varför. Det finns flera möjligheter. Högre inkomster kan ge bättre sjukvård, så att människor lever längre. Det kan också vara tvärtom: friska människor kan arbeta mer och få högre inkomster. Och båda kan bero på en tredje sak, till exempel att många går länge i skolan."},
       {"typ":"text","text":"Tänk dig att kommuner med många pizzerior också har många cykelstölder. Pizzorna är förstås inte orsaken. I kommuner med många invånare finns det mer av båda. Räknar man per invånare kanske sambandet försvinner."},
       {"typ":"text","text":"Därför nöjer sig geografen inte med diagrammet. Det visar var man ska leta efter förklaringen."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Totala tal och tal per person svarar på olika frågor.","Ta reda på exakt vad som ingår i ett mått.","Index sätter startvärdet till 100 och gör förändringar lätta att jämföra.","Ett spridningsdiagram visar om två saker följs åt.","Ett samband är inte samma sak som en orsak."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Totala tal och tal per person svarar på olika frågor.","Ta reda på exakt vad som ingår i ett mått.","Index sätter startvärdet till 100 och gör förändringar lätta att jämföra.","Ett spridningsdiagram visar om två saker följs åt.","Ett samband är inte samma sak som en orsak."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

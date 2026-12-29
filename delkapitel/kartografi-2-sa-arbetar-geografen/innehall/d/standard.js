@@ -32,7 +32,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"År 1912 lade den tyske forskaren Alfred Wegener fram idén att kontinenterna en gång har suttit ihop och sedan glidit isär. Han hade sett flera mönster. Sydamerikas och Afrikas kuster passar ihop som pusselbitar, och samma slags fossil finns på båda sidor om Atlanten."},
       {"typ":"text","text":"De flesta geologer trodde inte på honom, eftersom han inte kunde förklara vilken kraft som skulle kunna flytta en kontinent. Men på 1960-talet gav undersökningar av havsbottnen nya bevis. Då godtog forskarna teorin om *plattektonik*, som säger att jordens yta består av stora plattor som rör sig långsamt. De flesta jordbävningar sker där plattorna möts, och därför ligger de i band."},
       {"typ":"text","text":"När forskare byter ut hela sitt sätt att förklara något kallas det ett *paradigmskifte*. Förut trodde geologerna att kontinenterna låg stilla. Efter skiftet såg de en jord där allt rör sig, och då måste även gamla upptäckter förklaras på nytt. Mönstret väckte frågan, modellerna gjorde den lättare att förstå och teorin gav förklaringen."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett mönster är något som upprepas på jordytan. Det visar var, men inte varför.","Att två saker händer samtidigt betyder inte att den ena orsakar den andra.","En modell är en förenklad bild av verkligheten.","En teori är en förklaring som har prövats många gånger.","Ett paradigmskifte är när forskare byter ut hela sin förklaring."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett mönster är något som upprepas på jordytan. Det visar var, men inte varför.","Att två saker händer samtidigt betyder inte att den ena orsakar den andra.","En modell är en förenklad bild av verkligheten.","En teori är en förklaring som har prövats många gånger.","Ett paradigmskifte är när forskare byter ut hela sin förklaring."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

@@ -39,7 +39,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"Tänk på maten du äter i skolan. Lokalt kan geografen undersöka hur maten kommer till skolans kök. Regionalt kan geografen undersöka var i södra Sverige maten odlas. Globalt kan geografen undersöka varför bananer odlas i andra delar av världen och fraktas till Sverige."},
       {"typ":"rubrik","text":"Frågorna används i många yrken"},
       {"typ":"text","text":"Geografer kan till exempel planera städer, göra kartor och undersöka risker för översvämning. När nya bostäder ska byggas behöver man veta hur marken ser ut, varför vissa områden kan översvämmas och vad det skulle betyda för dem som bor där. De fyra frågorna används alltså både för att förstå en plats och för att planera hur den ska användas."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografen beskriver och förklarar jorden.","Naturgeografi handlar om naturen och kulturgeografi om människan.","Människan förändrar naturlandskap till kulturlandskap.","Naturen ger möjligheter och hinder, men bestämmer inte allt.","Geografens fyra frågor: var, hur, varför och vilka följder."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Geografen beskriver och förklarar jorden.","Naturgeografi handlar om naturen och kulturgeografi om människan.","Människan förändrar naturlandskap till kulturlandskap.","Naturen ger möjligheter och hinder, men bestämmer inte allt.","Geografens fyra frågor: var, hur, varför och vilka följder."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

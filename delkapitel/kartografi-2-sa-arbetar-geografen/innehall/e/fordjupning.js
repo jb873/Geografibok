@@ -32,7 +32,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Den som undersöker kan påverka"},
       {"typ":"text","text":"Elever i gula västar vid vägkanten kan få bilister att sakta ner. Den som intervjuas kan svara det som låter bäst, till exempel att hen brukar cykla. Undersökningen förändrar då det som undersöks."},
       {"typ":"text","text":"Det går inte att undvika helt, men man kan tänka på det. Man kan stå så att man inte märks för mycket och ställa neutrala frågor. Och man kan berätta öppet om det i sin rapport. Bristerna försvinner inte för det, men läsaren kan bedöma hur säkert resultatet är."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett stickprov ska vara representativt, alltså likna helheten.","Systematiskt urval och transekter gör att du inte själv väljer vad som kommer med.","En avvikare påverkar medelvärdet mer än medianen, och den kan leda till en ny fråga.","Reliabilitet är hur pålitligt man mäter. Validitet är om man mäter rätt sak.","Den som undersöker kan påverka resultatet och ska berätta om det."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett stickprov ska vara representativt, alltså likna helheten.","Systematiskt urval och transekter gör att du inte själv väljer vad som kommer med.","En avvikare påverkar medelvärdet mer än medianen, och den kan leda till en ny fråga.","Reliabilitet är hur pålitligt man mäter. Validitet är om man mäter rätt sak.","Den som undersöker kan påverka resultatet och ska berätta om det."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

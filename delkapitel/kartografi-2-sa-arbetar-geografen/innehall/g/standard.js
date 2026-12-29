@@ -34,7 +34,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"Alla siffror i ett sådant diagram är rätt, men bilden ger fel intryck. Titta därför alltid på axlarna, tiden och källan. Den som har gjort diagrammet kan ha en tendens och vilja att något ska se större eller mindre ut än det är."},
       {"typ":"figur","namn":"bild","bild":"../../img/kartografi/y-axeln-kan-lura.webp","bredd":1448,"hojd":800,"beskrivning":"Två stapeldiagram med samma siffror, 84 bilar vecka 1 och 80 bilar vecka 2. I det vänstra börjar y-axeln på 0, och staplarna är nästan lika höga. I det högra börjar y-axeln på 78, och den första stapeln är tre gånger så hög som den andra.","bildtext":"Skillnaden är fyra bilar i båda diagrammen. Bara y-axeln är ändrad."},
       {"typ":"text","text":"Nu har du följt hela geografens arbete. Geografen ställer en fråga, samlar in, letar efter mönster och visar sitt resultat. Och i varje steg granskar geografen det som har kommit fram."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Läs rubriken, enheten, tiden och källan innan du läser siffrorna.","En tabell ger exakta siffror. Ett diagram visar mönstret.","Staplar jämför, linjer visar förändring över tid och cirklar visar delar av en helhet.","Beskriv först vad diagrammet visar. Förklara sedan varför.","Kontrollera var y-axeln börjar, för ett diagram kan lura ögat."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Läs rubriken, enheten, tiden och källan innan du läser siffrorna.","En tabell ger exakta siffror. Ett diagram visar mönstret.","Staplar jämför, linjer visar förändring över tid och cirklar visar delar av en helhet.","Beskriv först vad diagrammet visar. Förklara sedan varför.","Kontrollera var y-axeln börjar, för ett diagram kan lura ögat."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

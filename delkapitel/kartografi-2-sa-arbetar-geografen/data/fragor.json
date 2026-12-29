@@ -1,0 +1,68 @@
+{
+  "delkapitel": "geografi-kartografi-2-sa-arbetar-geografen",
+  "_kommentar": "Elevboken för Så arbetar geografen, ur kallor/elevbok.md (godkänd av Joachim 2026-12-28). Id:na är nycklar för elevernas svar – byt dem aldrig.",
+  "avsnitt": [
+    {
+      "id": "a2_kartografi_sa_arbetar_geografen",
+      "nummer": 2,
+      "titel": "Så arbetar geografen",
+      "fragor": [
+        {
+          "id": "q_kart2_a_01",
+          "typ": "grund",
+          "fraga": "Vad är geografi? Förklara skillnaden mellan naturgeografi och kulturgeografi och ge exempel på båda."
+        },
+        {
+          "id": "q_kart2_a_02",
+          "typ": "grund",
+          "fraga": "Vad är skillnaden mellan ett naturlandskap och ett kulturlandskap? Ge exempel från trakten där du bor."
+        },
+        {
+          "id": "q_kart2_b_01",
+          "typ": "grund",
+          "fraga": "Vad undersöker en geolog, en meteorolog, en klimatolog och en demograf? Förklara hur geografen har nytta av dem, till exempel vid en vulkan."
+        },
+        {
+          "id": "q_kart2_c_01",
+          "typ": "grund",
+          "fraga": "Du ska i egna arbeten kunna skriva en frågeställning och använda referatmarkörer."
+        },
+        {
+          "id": "q_kart2_c_02",
+          "typ": "grund",
+          "fraga": "Du ska kunna använda källkritiska frågor på ditt källmaterial: äkthet, aktualitet, beroende och tendens."
+        },
+        {
+          "id": "q_kart2_d_01",
+          "typ": "grund",
+          "fraga": "Du ska kunna förklara ordet mönster samt se och förklara olika mönster på jordytan."
+        },
+        {
+          "id": "q_kart2_d_02",
+          "typ": "grund",
+          "fraga": "Du ska kunna förklara ordet modell och använda modeller för att förklara geografiska företeelser."
+        },
+        {
+          "id": "q_kart2_d_03",
+          "typ": "grund",
+          "fraga": "Du ska kunna förklara orden teori och paradigmskifte och använda teorier för att förklara geografiska företeelser."
+        },
+        {
+          "id": "q_kart2_e_01",
+          "typ": "grund",
+          "fraga": "Du ska kunna redogöra för vad en fältstudie är och kunna genomföra en egen."
+        },
+        {
+          "id": "q_kart2_f_01",
+          "typ": "grund",
+          "fraga": "Redogör för hur man tar flygbilder och satellitbilder och hur de används av geografer och av andra i samhället."
+        },
+        {
+          "id": "q_kart2_g_01",
+          "typ": "grund",
+          "fraga": "När passar ett stapeldiagram, ett linjediagram och ett cirkeldiagram? Förklara också hur ett diagram kan lura ögat."
+        }
+      ]
+    }
+  ]
+}

@@ -32,7 +32,8 @@ Bok.niva('standard', {
       {"typ":"text","text":"En *felkälla* är något som kan ha påverkat resultatet utan att det var meningen. Om det regnade den morgonen kanske fler åkte bil än vanligt. När många cyklar kommer samtidigt är det svårt att hinna räkna alla."},
       {"typ":"text","text":"En enda mätning visar bara hur det var just då. För att veta om det brukar vara så behöver klassen räkna flera morgnar och jämföra."},
       {"typ":"text","text":"I en fältstudie är det du som är källan. Därför ska du berätta hur du gjorde och vilka felkällor som fanns, så att andra kan bedöma hur säkert resultatet är. Ofta slutar fältstudien med en ny fråga. Varför cyklar så få vid infarten?"},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En fältstudie är en undersökning på den plats man vill veta något om.","Du kan observera, mäta, intervjua och dokumentera. Metoden ska passa frågan.","Planera i förväg, och se till att alla mäter på samma sätt.","Resultatet är det du har mätt. Slutsatsen är hur du tolkar det.","Berätta hur du gjorde och vilka felkällor som fanns."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En fältstudie är en undersökning på den plats man vill veta något om.","Du kan observera, mäta, intervjua och dokumentera. Metoden ska passa frågan.","Planera i förväg, och se till att alla mäter på samma sätt.","Resultatet är det du har mätt. Slutsatsen är hur du tolkar det.","Berätta hur du gjorde och vilka felkällor som fanns."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

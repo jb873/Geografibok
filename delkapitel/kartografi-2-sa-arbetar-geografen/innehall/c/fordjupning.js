@@ -33,7 +33,8 @@ Bok.niva('fordjupning', {
       {"typ":"rubrik","text":"Orden ska visa hur säkert något är"},
       {"typ":"text","text":"Referatmarkörer kan också visa hur säker en uppgift är. \"Mycket tyder på att sjön kommer att växa\" är försiktigare än \"det är säkert att sjön kommer att växa\". Välj de ord som passar till hur starkt stöd uppgiften har."},
       {"typ":"text","text":"I ett bra arbete är orden lika säkra som källorna. Den som skriver att något är bevisat när källan bara säger att det är troligt har ändrat på innehållet, även om alla andra uppgifter är rätt."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En uppgift kan vara sann för en del av ett område men inte för hela.","Fråga alltid vad en siffra jämförs med.","Primärkällor kommer direkt från ursprunget. Sekundärkällor bygger på andra källor, och många kan ha samma ursprung.","En källa kan vara kunnig och ändå ha en tendens.","Undvik ledande frågor, och låt orden visa hur säker en uppgift är."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["En uppgift kan vara sann för en del av ett område men inte för hela.","Fråga alltid vad en siffra jämförs med.","Primärkällor kommer direkt från ursprunget. Sekundärkällor bygger på andra källor, och många kan ha samma ursprung.","En källa kan vara kunnig och ändå ha en tendens.","Undvik ledande frågor, och låt orden visa hur säker en uppgift är."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

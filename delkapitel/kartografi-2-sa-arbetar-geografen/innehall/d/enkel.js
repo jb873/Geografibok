@@ -36,7 +36,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"Wegener sa: Kontinenterna har suttit ihop, och sedan har de glidit isär. Nästan ingen trodde på honom. Hur skulle en hel kontinent kunna flytta sig? Det kunde Wegener inte förklara."},
       {"typ":"text","text":"På 1960-talet undersökte forskare havets botten, och då hittade de nya bevis. Jordens yta är uppdelad i stora *plattor* som rör sig mycket långsamt. Teorin om det kallas *plattektonik*. De flesta jordbävningar sker där två plattor möts. Därför ligger prickarna på kartan i band."},
       {"typ":"text","text":"Förut trodde forskarna att kontinenterna låg stilla. Nu vet vi att de rör sig. När forskare byter ut hela sitt sätt att förklara något kallas det ett *paradigmskifte*. Det är ett svårt ord, men det betyder bara att man börjar se på saken på ett helt nytt sätt."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett mönster är något som upprepas. Det visar var, men inte varför.","Två saker kan hända samtidigt utan att den ena orsakar den andra.","En modell är en förenklad bild av verkligheten.","En teori är en förklaring som forskare har prövat många gånger.","Vid ett paradigmskifte byter forskare ut hela sin förklaring."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Ett mönster är något som upprepas. Det visar var, men inte varför.","Två saker kan hända samtidigt utan att den ena orsakar den andra.","En modell är en förenklad bild av verkligheten.","En teori är en förklaring som forskare har prövat många gånger.","Vid ett paradigmskifte byter forskare ut hela sin förklaring."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

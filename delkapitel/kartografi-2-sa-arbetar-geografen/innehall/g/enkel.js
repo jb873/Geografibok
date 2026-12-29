@@ -43,7 +43,8 @@ Bok.niva('enkel', {
       {"typ":"text","text":"Men om y-axeln börjar på 78 i stället för på noll händer något konstigt. Då blir den ena stapeln tre gånger så hög som den andra! Det ser ut som en jättestor skillnad, fast det bara är fyra bilar."},
       {"typ":"text","text":"Titta därför alltid på vilken siffra y-axeln börjar med. Någon kan vilja att det ska se mer ut än det är."},
       {"typ":"text","text":"Nu vet du hur en geograf arbetar. Geografen frågar, undersöker, letar mönster och visar vad hen har kommit fram till."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Läs rubriken först, och ta reda på vad siffrorna räknar.","En rad går från sida till sida och en kolumn uppifrån och ner.","Staplar jämför, linjer visar tid och cirklar visar delar.","Säg först vad du ser. Säg sedan varför du tror att det är så.","Titta på var y-axeln börjar, så att du inte blir lurad."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Läs rubriken först, och ta reda på vad siffrorna räknar.","En rad går från sida till sida och en kolumn uppifrån och ner.","Staplar jämför, linjer visar tid och cirklar visar delar.","Säg först vad du ser. Säg sedan varför du tror att det är så.","Titta på var y-axeln börjar, så att du inte blir lurad."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

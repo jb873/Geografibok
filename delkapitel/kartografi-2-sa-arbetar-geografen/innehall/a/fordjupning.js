@@ -32,7 +32,8 @@ Bok.niva('fordjupning', {
       {"typ":"text","text":"I resten av landet, som mest är öken, bor det i genomsnitt bara omkring 6 invånare per kvadratkilometer. Genomsnittet för hela landet är rätt räknat, men det döljer den stora skillnaden mellan floden och öknen."},
       {"typ":"rubrik","text":"Därför måste geografen välja skala"},
       {"typ":"text","text":"Den som bara studerar hela landet missar att nästan alla bor på en smal remsa. Den som bara studerar en by vid Nilen missar att vattnet kommer från länder långt söderut, och att fler länder vill använda det. Geografen behöver därför växla mellan skalor och alltid ange vilket område ett resultat gäller för."},
-      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Absolut läge anger var på jorden en plats ligger. Relativt läge anger var den ligger i förhållande till annat.","Naturdeterminism säger att naturen bestämmer. Possibilism säger att naturen ger möjligheter och att människan väljer.","När människor förändrar naturen kan det få följder som ingen hade tänkt sig.","Ett genomsnitt kan dölja stora skillnader. Därför spelar valet av skala stor roll."]}
+      {"typ":"ruta","rubrik":"Det viktigaste","punkter":["Absolut läge anger var på jorden en plats ligger. Relativt läge anger var den ligger i förhållande till annat.","Naturdeterminism säger att naturen bestämmer. Possibilism säger att naturen ger möjligheter och att människan väljer.","När människor förändrar naturen kan det få följder som ingen hade tänkt sig.","Ett genomsnitt kan dölja stora skillnader. Därför spelar valet av skala stor roll."]},
+      {"typ":"lank","till":["ova","sjalvskattning","elevbok"]}
     ] }
   ]
 });

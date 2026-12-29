@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Öva för Så arbetar geografen: plattformens flipcards (js/flipcards.js). Fliken Öva visar sidan inbäddad (?embed=1) under övningsböckernas kort. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Öva – Så arbetar geografen</title>
+<script>
+  // Inbäddad i fliken: bara innehållet – klassen sätts innan sidan ritas
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('inbaddad');
+</script>
+<link rel="stylesheet" href="../../css/geografi.css">
+<link rel="stylesheet" href="../../css/flipcards.css">
+<style>
+.inbaddad .hero-banner, .inbaddad .footnote { display: none; }
+.inbaddad .sida { padding-top: 1rem; }
+/* Så arbetar geografen har bara begreppskort: valen för modellkort och stora frågor visas inte */
+.lage-niva2, .lage-niva3 { display: none; }
+</style>
+</head>
+<body>
+<header class="hero-banner">
+  <div class="hero-inner">
+    <nav class="brodsmulor" aria-label="Brödsmulor">
+      <a href="../../index.html">Geografi</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="../kartografi/index.html">Kartografi &amp; vår värld</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="index.html">2. Så arbetar geografen</a><span class="skiljare" aria-hidden="true">›</span>
+      <span class="aktuell" aria-current="page">Öva</span>
+    </nav>
+    <span class="avsnitt-label">Avsnitt II</span>
+    <h1>Öva</h1>
+    <p class="subtitel">— Så arbetar geografen —</p>
+  </div>
+</header>
+<main class="sida">
+  <div class="flipcards-mount"
+       data-fil="../../data/flipcards/kartografi/avsnitt-2-sa-arbetar-geografen.json"
+       data-avsnitt="a2_kartografi_sa_arbetar_geografen">
+    <p class="flipcards-fel">Laddar flipcards …</p>
+  </div>
+  <p class="footnote">© 2026 Joachim Björkman</p>
+</main>
+<script>
+  const AVSNITT_ID = 'a2_kartografi_sa_arbetar_geografen';
+  const DELKAPITEL_ID = 'geografi-kartografi-2-sa-arbetar-geografen';
+</script>
+<script src="../../js/elevbok.js"></script>
+<script src="../../js/avsnitt.js"></script>
+<script src="../../js/bildmodal.js" defer></script>
+<script src="../../js/textbyggar-stodlarare.js" defer></script>
+<script src="../../js/flipcards.js" defer></script>
+</body>
+</html>
