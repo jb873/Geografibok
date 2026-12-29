@@ -23,3 +23,10 @@ Tillagt till delkapitel 3, Kartan (december 2026). Allt är ritat för boken:
 - kustlinjeparadoxen.webp: kusten från Natural Earth, längderna mätta på den kartan.
 - sverige-kartogram.webp: länen från Natural Earth, invånare per län 31 december 2025 från SCB. Länens storlek är uträknad med Dougeniks metod och är ungefärlig.
 - mental-och-ritad-karta, tre-skalor, fyra-kartor, hojdkurvor-berg, fem-satt och tva-granser är egna modeller. Orterna, kusten, berget och siffrorna är påhittade.
+
+Tillagt till delkapitel 4, Kartan och jorden (december 2026). Allt är ritat för boken:
+
+- latitud-longitud, cylinder-kon-plan, mercator-equal-earth och vagen-till-new-york (.webp): Natural Earth. Avstånden till New York är uträknade på ett klot med radien 6 371 km.
+- tidszoner-varlden.webp: länder och regioner från Natural Earth, tiderna från IANA:s tidsdatabas för januari 2027. Regioner med flera tider har fått en enda.
+- svensk-tid-fore-1879.webp: Natural Earth, dagens gränser. Tiderna är uträknade ur orternas längdgrad.
+- gps-avstand, gis-ny-skola och gis-buffert är egna modeller. Orterna är påhittade.
