@@ -45,6 +45,31 @@ Gäller allt som byggs i plattformen: alla böcker (kemi, matematik, fysik, hist
 
 
 
+## Regel: Öva och Plugg till prov (Joachim 2026-12-29–30, gäller alla ämnen i plattformen)
+
+**Öva i varje delkapitel** har alltid samma delar:
+- Begreppskort (flipcards).
+- Färdighetsträning: högst fem uppgifter, en grunduppgift per viktig färdighet. Alla delkapitel har färdighetsträning, också de som har ett verktyg.
+- Interaktiva verktyg och modeller där de finns, till exempel Atombyggaren i kemi och namngeografin i geografi. Ett verktyg får ett eget kort efter Färdighetsträning.
+Öva har inga bokfrågor och inga NP-liknande frågor. De ligger i Plugg till prov eller i frågebanken.
+
+**Plugg till prov** står sist på kapitelsidan, med en stjärna i stället för nummer och en rad som beskriver innehållet. Sidan har pluggböcker där några delkapitel slås ihop, i ordning I, II, III. En pluggbok heter det den handlar om, utan nummer i namnet.
+
+**En pluggbok** byggs som en temasida i samhällskunskapens Inför slutprovet, med korten:
+- Läsa: en sammanfattning av delkapitlen.
+- Podd: senare. Kortet är dimmat tills podden finns.
+- Uppgifter: cirka 15 NP-liknande frågor. Det är huvudboken.
+- Färdighetsträning: en egen bok med resten av delkapitlens färdighetsuppgifter, som extra träning. Den får vara längre.
+Under korten står beskrivning, centralt innehåll och kärnbegrepp. Pluggboken har inga NP-originaluppgifter.
+
+**Repetition:** senare kapitel får en sista pluggbok utan siffra med de tidigare kapitlens sammanfattningar och cirka 15 NP-liknande frågor ur frågebanken. Eleven stannar i sitt kapitel: den tidigare sammanfattningen öppnas inne i repetitionsboken, och Stäng leder tillbaka till repetitionsboken, aldrig till det tidigare kapitlet. Varje text finns bara i en fil.
+
+**Plugg inför slutprov** (åk 9) har NP-originaluppgifter och egna NP-liknande frågor, som inte är desamma som pluggböckernas.
+
+**Frågebanken** (frågor som inte kom med i urvalen) är lärarens och ligger inte i boken eller i repot.
+
+---
+
 ## Sektions-typ: DELAD vs ÄMNESEGET
 
 Dokumentet innehåller både **delad plattform** (identisk över alla ämnen — gör att eleven känner igen *plattformen*) och **ämneseget** (får skilja sig per ämne — gör att eleven känner igen *ämnet*). Geografi = **blå hero-banner** (samma banner-struktur som Historia, egen signaturfärg).
