@@ -754,6 +754,159 @@ const SCENARIO = String.raw`async (helskarmLage) => {
   return k;
 }`;
 
+/* ---------- En sida med bara fristående böcker (pluggböckerna; order 37) ----------
+ * NG_PROV, FRISTAENDE och BOKHUBB är Samhällsbokens (verktyg/bok-grind.js, commit 124ef7a), ordagrant: ändra dem inte här.
+ * figurKoll är geografins egen (FIGURKOLL ovan). kor() väljer BOKHUBB när sidan inte har någon nivå. */
+const NG_PROV = String.raw`if (spar.some(x => x.rk && x.rk.antal)) prova('figur: resulterande kraft – kraftpilarnas längder i proportion och resultanten summan med tecken (en kedja: från första början till sista spets), pilarna på rutat papper i rutnätets hörn och den flyttade pilen med samma komposanter, resultantens längd vid varje vinkel (±1 px), komposanterna längs rutlinjerna och snörkrafternas delar (sidodelarna tar ut varandra, uppåtdelarna = tyngden), inga texter utanför eller över varandra (' + spar.map(x => x.rk.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.rk.typer))].join(', ') + ')',
+    spar.every(x => !x.rk.fel.length), spar.flatMap(x => x.rk.fel).join(' | '));
+  if (spar.some(x => x.ng && x.ng.antal)) prova('figur: diagram och vektorer – punkterna på sina koordinater och grafen genom dem, de skuggade ytorna under grafen, pilarna efter varandra och resultanten från början till spets, ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.ng.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.ng.typer))].join(', ') + ')',
+    spar.every(x => !x.ng.fel.length), spar.flatMap(x => x.ng.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.ng.antal).map(x => x.ng.minPx)).toFixed(1) + ' px');
+  if (spar.some(x => x.kc && x.kc.antal)) prova('figur: kaströrelse och cirkelrörelse – bollarna på samma höjd vid varje tidpunkt, den släppta rakt ned och den kastade lika långt framåt varje steg, de vågräta pilarna lika långa och de lodräta lika mycket längre varje sekund, 45° längst, 30° och 60° på samma ställe (±1 px) och 60° högst, hoppets tyngdpunkter på en kastbana, kraftpilen mot mitten och den raka banan längs tangenten, ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.kc.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.kc.typer))].join(', ') + ')',
+    spar.every(x => !x.kc.fel.length), spar.flatMap(x => x.kc.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.kc.antal).map(x => x.kc.minPx)).toFixed(1) + ' px');
+  if (spar.some(x => x.tb && x.tb.antal)) prova('figur: tyngdpunkt, balans och krock – lodlinjen lodrät från tyngdpunkten, stödytan under lådan eller mellan hjulen, lådans tyngdpunkt i mitten, texten (välter eller inte) som lodlinjen och fysiken säger, höjdhopparens tyngdpunkt under ribban och kroppen över, deformationszonens sträcka minst dubbelt så lång och kupén lika lång, ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.tb.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.tb.typer))].join(', ') + ')',
+    spar.every(x => !x.tb.fel.length), spar.flatMap(x => x.tb.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.tb.antal).map(x => x.tb.minPx)).toFixed(1) + ' px');
+  if (spar.some(x => x.tr && x.tr.antal)) prova('figur: tryck – tyngdpilarna lika långa, den större sulan minst dubbelt så lång och den mindre sjunker djupare; den stora kolven minst dubbelt så bred och pilen vid den längre, oljan förbinder cylindrarna, kolvarna på samma höjd och samma p i båda; tryckpilarna i proportion till djupet, sidopilarna parvis lika, lyftkraften = undersidans − ovansidans pil; sträckorna utskrivna, samma oljevolym och samma kraft gånger väg, de ritade sträckorna i areornas kvot; ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.tr.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.tr.typer))].join(', ') + ')',
+    spar.every(x => !x.tr.fel.length), spar.flatMap(x => x.tr.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.tr.antal).map(x => x.tr.minPx)).toFixed(1) + ' px');
+  if (spar.some(x => x.en && x.en.antal)) prova('figur: energi och arbete – varje studs lägre än den förra och bollen hoptryckt bara vid golvet, en våg vid varje studs; kraftpilen uppåt i alla tre panelerna, rörelsepilen uppåt i den första, ingen i den mittersta och vågrät i den tredje, ordet arbete ensamt bara vid den första; repets vinkel som den utskrivna, delarna framåt och uppåt från pilens början till spetsen och talen vid dem = kraften gånger delarnas andel (±1 N); staplarna lika höga tillsammans och lägesenergins i proportion till höjden; gungans ytterlägen på samma höjd och mitten lägst; staven böjd bara i stavhoppets mittläge och lägena i ordning; rampens och bordets höjd lika, rampens längd och kraft gånger sträcka; gungbrädan vågrät, momenten lika, avstånden i skala och vridpilarna lika stora och motriktade; taljans två bärande repdelar, lyftet och det indragna repet, dragkraften halva tyngden; kraftpilarna och deras tal guld; rörelsepilarna i annan färg och streckade; ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.en.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.en.typer))].join(', ') + ')',
+    spar.every(x => !x.en.fel.length), spar.flatMap(x => x.en.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.en.antal).map(x => x.en.minPx)).toFixed(1) + ' px');
+  if (spar.some(x => x.lj && x.lj.antal)) prova('figur: ljud och ljus – förloppen med stegen 1 … N, en mening intill varje ring och "börja här" vid steg 1, strukturerna utan nummer; normalen streckad och vinkelrät mot ytan och vinklarna mätta mot den; membranet fram–bak–fram, molekylen på sin plats och förtätningarna som vandrar bort; axeln märkt "tryck" och vågtopparna under förtätningarna; dopplerns fronter tätare framför; tonhöjden olika våglängd och samma amplitud, ljudstyrkan samma våglängd (också i prickarna) och olika amplitud; resonanslådan samma våglängd och större amplitud; ekolodets signal ned och eko upp; isoleringen svagare våg ut; reflektionslagen, spegelbilden lika långt bakom, brännpunkterna och brännvidden, Snells lag med n = 1,33 och vågfronterna tätare i vattnet, pennans spets högre, totalreflektionen vid gränsvinkeln, bilden upp och ned, synfelen, prismats och spektrumets ordning, bara det röda ljuset till ögat, två kolumner utan pilar; kapitel 2: linjalen upp och ned, samma prickar som inte följer med vågen åt höger, det röda varvet tillbaka på sin plats, luften och ljudet i vakuumförsöket och klockan i en tråd, dubbelpilarna längs och på tvären, vågtopp under förtätning och vågdal under förtunning med samma våglängd i båda modellerna, samma amplitud för hög och låg frekvens, den logaritmiska axeln med hörselområdena och lätena för sig, ljuset över hela sträckan och fronterna vid 1, 2 och 3 km, staplarna i proportion, örats delar i sina klammer och i ordning, öronen och skuggan, snäckans frekvenser; rörelsepilarna indigo och streckade; ingen text under 14 px, utanför eller överlappande (' + spar.map(x => x.lj.antal).join(' + ') + ' figurer: ' + [...new Set(spar.flatMap(x => x.lj.typer))].join(', ') + ')',
+    spar.every(x => !x.lj.fel.length), spar.flatMap(x => x.lj.fel).join(' | ') || 'minsta texten ' + Math.min(...spar.filter(x => x.lj.antal).map(x => x.lj.minPx)).toFixed(1) + ' px');`;
+const FRISTAENDE = String.raw`
+  const fsKort = sel => $$(sel + ' .fordj-kort[data-oppna]');
+  const nastaSek = $('section[data-flik="laes"] > .vill-veta-mer.nasta-steg:not([hidden])');
+  const ovaSek = $('section[data-flik="ova"] > .vill-veta-mer.ovningsbocker:not([hidden])');
+  const stodSek = $('section[data-flik="laes"] > .vill-veta-mer.stodbocker:not([hidden])');
+  if (nastaSek) {
+    const synligaILas = [...nastaSek.parentElement.children].filter(e => !e.hidden && e.offsetParent !== null);
+    prova('nästa steg: blocket "Nästa steg – gymnasiets fysik" står sist i Läs, under djupdykningarna, med ett kort per bok (' + fsKort('.nasta-steg').length + ')',
+      synligaILas[synligaILas.length - 1] === nastaSek && nastaSek.querySelector('h2').textContent === 'Nästa steg – gymnasiets fysik' && fsKort('.nasta-steg').length > 0,
+      synligaILas.map(e => e.className || e.tagName).join(' | '));
+  }
+  if (ovaSek) {
+    const flik = $('.flik[data-flik="ova"]');
+    prova('öva: fliken Öva går att välja och har övningsbokens kort', flik && flik.getAttribute('aria-disabled') !== 'true' && fsKort('.ovningsbocker').length > 0,
+      flik && flik.getAttribute('aria-disabled'));
+  }
+  const fsFel = [], fsBocker = [];
+  for (const [sel, flik, overrad] of [['.nasta-steg', 'laes', 'NÄSTA STEG'], ['.ovningsbocker', 'ova', 'NÄSTA STEG'], ['.stodbocker', 'laes', null], ['.repetitionsbocker', 'laes', 'REPETITION']]) {
+    for (let i = 0; i < fsKort(sel).length; i++) {
+      const fl = $('.flik[data-flik="' + flik + '"]'); if (fl && !fl.classList.contains('aktiv')) await klicka(fl, 150);
+      // (Samhälle, Joachim 2026-12-07) en bok med boktitel har den i förteckningen, inte kortets titel ("Läsa")
+      const kort = fsKort(sel)[i], titel = kort.dataset.boktitel || kort.querySelector('.fordj-kort-titel').textContent.trim(), t = kort.dataset.text;
+      await gest(kort, 900);
+      const hash = location.hash, utanNiva = getComputedStyle($('.bokapp .niva')).display === 'none';
+      const stod = sel === '.stodbocker';
+      if (!stod) { Bok.gaTill(0); await v(150); }
+      const omslag = $$('.scen .sida.omslag text').map(x => x.textContent).join(' ');
+      Bok.gaTill(1); await v(150);
+      const toc = (synlig('.scen .boktitel') || {}).textContent || '';
+      if (!oppen() || !hash.startsWith('#' + t + '/')) fsFel.push(titel + ': öppnade ' + hash);
+      if (!utanNiva) fsFel.push(titel + ': nivåväljaren syns');
+      if (harOmslag && !stod && !omslag.includes(overrad)) fsFel.push(titel + ': omslaget ”' + omslag.slice(0, 90) + '”');
+      if (stod && omslag) fsFel.push(titel + ': en stödbok ska inte ha något omslag');
+      if (!toc.includes(titel)) fsFel.push(titel + ': förteckningen ”' + toc + '”');
+      spar.push(await figurKoll());
+      fsBocker.push({ t, titel, sel });
+      await klicka(synlig('.bok-stang'), 450);
+      if (!stangd()) fsFel.push(titel + ': Stäng ledde inte tillbaka (' + location.hash + ')');
+    }
+  }
+  const laes = $('.flik[data-flik="laes"]'); if (laes && !laes.classList.contains('aktiv')) await klicka(laes, 150);
+  if (fsBocker.length) prova('fristående böcker: varje kort (Nästa steg, Öva, stödbok, repetitionsbok) öppnar sin bok – adressen, ingen nivåväljare, förteckningen med titeln, omslaget med sortens överrad (inte för en stödbok) – och Stäng leder tillbaka (' + fsBocker.map(b => b.titel).join(', ') + ')',
+    !fsFel.length, fsFel.join(' | '));
+  // Länkarna mellan böckerna: i varje bok den första länken till en annan bok – den öppnar den boken vid avsnittet, och
+  // "Tillbaka till …" leder tillbaka
+  const lFel = [], lProv = [];
+  for (const b of fsBocker) {
+    const fl = $('.flik[data-flik="' + (b.sel === '.ovningsbocker' ? 'ova' : 'laes') + '"]'); if (fl && !fl.classList.contains('aktiv')) await klicka(fl, 150);
+    const kort = fsKort(b.sel).find(k => k.dataset.text === b.t); if (!kort) continue;
+    await gest(kort, 900);
+    const n = $$('.lr-sida').length;
+    // den första länken av varje slag: i en rad "Matematik du behöver:"/"Används i" (bokref) och en boklänk
+    const forstaPa = {};
+    for (let s = 1; s <= n; s++) { Bok.gaTill(s); await v(40);
+      for (const sl of ['.b-bokref', '.b-boklank']) if (!(sl in forstaPa) && $$('.scen ' + sl + ' a.bok-lank').some(a => a.offsetParent !== null)) forstaPa[sl] = s; }
+    for (const [sl, s] of Object.entries(forstaPa)) {
+      Bok.gaTill(s); await v(80);
+      const lank = $$('.scen ' + sl + ' a.bok-lank').find(a => a.offsetParent !== null);
+      if (!lank) continue;
+      const fore = { plats: Bok.plats, hash: location.hash }, mal = lank.dataset.bok, ankare = lank.dataset.ankare, text = lank.textContent.trim();
+      await klicka(lank, 400);
+      const dit = location.hash, chip = synlig('.tillbaka-chip:not([hidden])'), chipText = chip ? chip.textContent : '';
+      if (!oppen() || !dit.startsWith('#' + mal + '/') || (ankare && dit !== '#' + mal + '/' + ankare)) lFel.push(b.titel + ' → ”' + text + '”: ' + dit + ' (väntat #' + mal + '/' + ankare + ')');
+      if (!chipText.includes('Tillbaka till') || !chipText.includes(b.titel.slice(0, 12))) lFel.push(b.titel + ': chipet ”' + chipText + '”');
+      if (chip) await klicka(chip, 400);
+      if (Bok.plats !== fore.plats || location.hash.split('/')[0] !== fore.hash.split('/')[0]) lFel.push(b.titel + ': tillbaka hamnade ' + location.hash + ' / ' + Bok.plats + ' (väntat ' + fore.hash + ' / ' + fore.plats + ')');
+      lProv.push(b.titel.slice(0, 24) + ' → ' + text);
+    }
+    await klicka(synlig('.bok-stang'), 450);
+  }
+  if (laes && !laes.classList.contains('aktiv')) await klicka(laes, 150);
+  if (lProv.length) prova('länkar: en länk till en annan bok öppnar den vid avsnittet, och "↩ Tillbaka till <boken>" leder tillbaka till samma ställe (' + lProv.join('; ') + ')',
+    !lFel.length && stangd(), lFel.join(' | '));
+`;
+const BOKHUBB = String.raw`async (helskarmLage, utanFonster) => {
+  // Utan fönster (arbetsorder 36): själva helskärmen hoppas över; boken ska ändå begära helskärm när den öppnas
+  const helskHoppas = helskarmLage && utanFonster;
+  const hoppa = namn => k.push({ namn, ok: true, hoppat: 'inget fönsterläge', detalj: '' });
+  let begard = 0; const rf0 = Element.prototype.requestFullscreen;
+  if (helskHoppas && rf0) Element.prototype.requestFullscreen = function () { begard++; return rf0.apply(this, arguments); };
+  const v = ms => new Promise(r => setTimeout(r, ms));
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const synlig = s => $$(s).find(e => e.offsetParent !== null);
+  const k = [];
+  const prova = (namn, ok, detalj) => k.push({ namn, ok: !!ok, detalj: detalj == null ? '' : String(detalj) });
+  const syns = () => $$('.scen .uppslag > .sida[data-nr]').map(e => +e.dataset.nr);
+  const tangent = t => document.dispatchEvent(new KeyboardEvent('keydown', { key: t, bubbles: true }));
+  const oppen = () => !$('.bokapp').hidden;
+  const helsk = () => !!document.fullscreenElement;
+  const klicka = async (e, ms = 120) => { e.click(); await v(ms); };
+  const gest = async (e, ms = 650) => {
+    e.scrollIntoView({ block: 'center' }); await v(60);
+    const r = e.getBoundingClientRect();
+    __gest(JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2 })); await v(ms);
+  };
+  const stangd = () => !oppen() && location.hash === '' && !helsk();
+  const sidaMed = id => $$('.scen .uppslag > .sida[data-nr]').find(s => s.querySelector('[data-post="' + id + '"]'));
+  const harOmslag = JSON.parse(document.body.dataset.kontroll).omslag;
+  ${FIGURKOLL}
+  if ($('.kontrollpanel')) $('.kontrollpanel').style.display = 'none';
+  const spar = [];
+  const hero = $('body > header.hero-banner > .hero-inner');
+  prova('hubb (bara fristående böcker): hero-banner med brödsmulor och titel', hero && hero.querySelector('nav.brodsmulor > span.aktuell') && hero.querySelector('h1'),
+    hero && [...hero.children].map(e => e.textContent.trim()).join(' | '));
+  prova('hubb (bara fristående böcker): inga texter, nivåer eller läsläge', !synlig('.underdel-knapp') && !synlig('.niva-valjare') && !synlig('section[data-flik="laes"] .intro:not([data-inledning])'));   // (Samhälle 2026-12-07: temasidans inledningsmening är ingen läslägesrad)
+  prova('hubb (bara fristående böcker): sidan är inte bredare än skärmen', document.documentElement.scrollWidth <= innerWidth, document.documentElement.scrollWidth + ' > ' + innerWidth);
+  const kort = $$('.fordj-kort[data-oppna]');
+  prova('hubb (bara fristående böcker): minst ett kort öppnar en bok', kort.length > 0, kort.map(b => b.textContent.trim()).join(' | '));
+  // den första boken: bläddra, innehåll, hopp och tillbaka, Home/End, Esc
+  if (kort.length) {
+    await gest(kort[0], 900);
+    if (helskHoppas) { prova('öppna: boken öppnas', oppen()); hoppa('öppna: boken öppnas i helskärm'); prova('öppna: boken begär helskärm när den öppnas (inget fönsterläge)', begard > 0, 'begäranden=' + begard); }
+    else prova(helskarmLage ? 'öppna: boken öppnas i helskärm' : 'öppna: boken öppnas (i fönstret, eller i helskärm om inställningen säger så)', oppen() && (!helskarmLage || helsk()), 'helskärm=' + helsk());
+    Bok.gaTill(1); await v(100);
+    const s0 = syns()[0], steg = syns().length;
+    tangent('ArrowRight'); await v(80);
+    prova('bläddra: → visar nästa ' + (steg > 1 ? 'uppslag' : 'sida'), syns()[0] === s0 + steg, syns());
+    tangent('ArrowLeft'); await v(80);
+    await klicka(synlig('.bok-innehall'));
+    const till = $$('.meny .toc-knapp').map(b => +b.dataset.till).find(n => !syns().includes(n));
+    if (till) await klicka($('.meny .toc-knapp[data-till="' + till + '"]')); else { tangent('Escape'); await v(80); }
+    prova('hoppa: en rad i innehållet går till sidan', !till || syns().includes(till), syns() + ' (mål ' + till + ')');
+    tangent('End'); await v(80);
+    prova('bläddra: End går till sista sidan', syns().includes($$('.lr-sida').length), syns());
+    tangent('Home'); await v(80);
+    if (helsk()) await document.exitFullscreen(); else tangent('Escape');
+    await v(450);
+    prova('stäng: Esc går tillbaka till sidan', stangd(), 'hash=' + location.hash);
+  }
+  ${FRISTAENDE}
+  ${NG_PROV}
+  if (spar.length) prova('text: tal och enhet (och tusental) står med hårt mellanslag på varje sida (' + spar.length + ' böcker)',
+    spar.every(x => !x.tal.length), spar.flatMap(x => x.tal).slice(0, 6).join(' | '));
+  return k;
+}`;
+
 // Provboken: det som Materia inte använder än (texter som egna böcker, hjälpmedel med adress, begreppslänkar,
 // djupdykning, kraftpilar).
 const PROVSCENARIO = String.raw`async () => {
@@ -1078,7 +1231,7 @@ async function brytningMedBilder(c, ladda, url, blockerad) {
   await ladda(url);
   return c.ev(`(async () => {
     const v = ms => new Promise(r => setTimeout(r, ms));
-    const t = document.querySelector('.underdel-knapp[data-oppna]');
+    const t = document.querySelector('.underdel-knapp[data-oppna]') || document.querySelector('.fordj-kort[data-oppna]');
     if (!t) return { sidor: [], bilder: [] };
     t.click(); await v(700);
     const st = document.querySelector('.scen').style;
@@ -1109,7 +1262,10 @@ async function kor(dk, lage, felkod) {
     await ladda(url);
     res.kontroll = JSON.parse(await c.ev('document.body.dataset.kontroll || "null"'));
     if (BILDER) await bild(c, dk, lage, 'hubb');
-    res.kontroller = await c.ev(`(${SCENARIO})(${lage.helskarm})`);
+    // en sida utan nivåer, med bara fristående böcker: ett eget scenario (Samhällsbokens). Chrome körs utan fönster, så
+    // provet att boken går i helskärm redovisas där som hoppat, och i stället prövas att boken begär helskärm
+    res.bokhubb = !!res.kontroll && !res.kontroll.niva;
+    res.kontroller = await c.ev(res.bokhubb ? `(${BOKHUBB})(${lage.helskarm}, true)` : `(${SCENARIO})(${lage.helskarm})`);
     if (dk.prov && !lage.mobil) res.kontroller.push(...await c.ev(`(${PROVSCENARIO})()`));
     // villVetaMer (order 18): korten längst ned i Läs går till sidor som finns (på disken, eller under BAS med --webb)
     const vvm = await c.ev(`[...document.querySelectorAll('.vill-veta-mer a.fordj-kort')].map(a => a.href)`);
@@ -1154,9 +1310,11 @@ async function kor(dk, lage, felkod) {
 
     // Läsplatsen är ett block: läs till ett ställe, stäng, byt sidmått (fönster ↔ helskärm ↔ mobil) – samma block syns
     const alt = lage.mobil ? { B: 1366, H: 633, namn: '1366×633' } : lage.H === 633 ? { B: 1366, H: 768, namn: '1366×768' } : { B: 390, H: 664, mobil: true, namn: 'mobil 390×664' };
+    // (en sida med bara fristående böcker: det första kortet)
+    const oppnaren = `(document.querySelector('.underdel-knapp.aktiv') || document.querySelector('.fordj-kort[data-oppna]'))`;
     const minne = await c.ev(`(async () => {
       const v = ms => new Promise(r => setTimeout(r, ms));
-      document.querySelector('.underdel-knapp.aktiv').click(); await v(600);
+      ${oppnaren}.click(); await v(600);
       Bok.gaTill(Math.max(2, Math.round(document.querySelectorAll('.lr-sida').length * 0.6))); await v(200);
       const p = Bok.plats;
       [...document.querySelectorAll('.bok-stang')].find(e => e.offsetParent).click(); await v(450);
@@ -1166,7 +1324,7 @@ async function kor(dk, lage, felkod) {
     await vanta(400);
     const igen = await c.ev(`(async () => {
       const v = ms => new Promise(r => setTimeout(r, ms));
-      document.querySelector('.underdel-knapp.aktiv').click(); await v(700);
+      ${oppnaren}.click(); await v(700);
       const sidor = [...document.querySelectorAll('.scen .uppslag > .sida[data-nr]')];
       const id = ${JSON.stringify(minne)};
       const ok = !!id && sidor.some(s => s.querySelector('[data-post="' + id + '"]'));
@@ -1185,7 +1343,7 @@ async function kor(dk, lage, felkod) {
     const over = res.brytTid ? res.brytTid.bocker.filter(b => !(b.median < 200)) : [{ bok: '(ingen bok)', median: NaN, max: NaN }];
     res.kontroller.push({ namn: 'prestanda: brytningen under 200 ms med CPU:n strypt 6 gånger (medianen av 5 varv efter uppvärmning, varje bok)',
       ok: !over.length, detalj: over.map(b => `${b.bok} median ${b.median} ms (max ${b.max})`).join(', ') });
-    if (BILDER) { await c.ev(`document.querySelector('.underdel-knapp').click()`); await vanta(500); await bild(c, dk, lage, 'bok'); }
+    if (BILDER) { await c.ev(`${oppnaren}.click()`); await vanta(500); await bild(c, dk, lage, 'bok'); }
     res.fel = (await c.ev('window.__fel')).concat(c.undantag.map(u => 'undantag: ' + u));
     res.fel = [...new Set(res.fel)];
   } catch (e) {
@@ -1387,6 +1545,7 @@ async function jamforWebben(lista) {
       if (matt && lage === LAGEN[0]) console.log(`       text: ${matt}`);
       if (r.brytTid) console.log(`       brytningen (CPU×6, median/max av 5 varv): ` + r.brytTid.bocker.map(b => `${b.bok || 'boken'} ${b.median}/${b.max}`).join(' · ') + ' ms');
       if (r.bladTid) console.log(`       bladvändningen (CPU×6, median/max av 3 efter uppvärmning): ${r.bladTid.total}/${r.bladTid.max} ms från tangenten (sidbytet högst ${r.bladTid.upplagt} ms), längsta glapp ${r.bladTid.maxGlapp} ms`);
+      r.kontroller.filter(x => x.hoppat).forEach(x => console.log(`       hoppat (${x.hoppat}): ${x.namn}`));
       r.kontroller.filter(x => !x.ok).forEach(x => console.log(`       ✗ ${x.namn}${x.detalj ? ' – ' + x.detalj : ''}`));
       r.fel.forEach(f => console.log(`       JS-fel: ${f}`));
       if (r.kontroll) r.kontroll.problem.forEach(p => console.log(`       problem: ${p}`));
