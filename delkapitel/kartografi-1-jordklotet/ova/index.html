@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Öva-sidan för delkapitlet: korten i fliken Öva, som visar sidan inbäddad (?embed=1). Byggd som Kemibokens Öva-sidor. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Öva – Jordklotet</title>
+<script>
+  // Inbäddad (fliken Öva): bara korten och böckerna – klassen sätts innan sidan ritas
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('inbaddad');
+</script>
+<link rel="stylesheet" href="../../../bokskal/bok.css">
+<link rel="stylesheet" href="../../../css/bok-geografi.css">
+<link rel="stylesheet" href="../../../js/bok-geografi/ova.css">
+<script>
+  // Namngeografi öppnas i hela fönstret, så att kartan blir så stor som möjligt
+  window.OVA_LANKKORT = [{ titel: 'Begreppskort', href: '../ova.html' },
+    { titel: 'Namngeografi', href: '../namngeografi/index.html', helt: true }];
+</script>
+<script src="../../../js/bok-geografi/ova-lankkort.js"></script>
+</head>
+<body>
+<header class="hero-banner">
+  <div class="hero-inner">
+    <nav class="brodsmulor" aria-label="Brödsmulor">
+      <a href="../../../index.html">Geografi</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="../../kartografi/index.html">Kartografi &amp; vår värld</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="../index.html"><span class="nr">1</span>. Jordklotet</a><span class="skiljare" aria-hidden="true">›</span>
+      <span class="aktuell" aria-current="page">Öva</span>
+    </nav>
+    <h1>Öva</h1>
+    <p class="subtitel">— Jordklotet —</p>
+  </div>
+</header>
+<main class="sida">
+  <!-- Jordklotet har ingen bok i Öva. Motorn ritar kortraden bara när det finns en, så den står här med motorns klasser. -->
+  <section class="flik-innehall" aria-label="Öva">
+    <section class="vill-veta-mer repetitionsbocker"><div class="fordj-kort-grid"></div></section>
+  </section>
+</main>
+</body>
+</html>

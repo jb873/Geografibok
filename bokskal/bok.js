@@ -2659,7 +2659,7 @@
       // och titel)
       const vid = b.typ === 'vidare' ? `rutan ”${VIDARE_RUBRIK}”: ` : '';
       // (och länkarna i löptexten, [text](#bok/ankare), 2026-11-11)
-      const iText = [...JSON.stringify(b).matchAll(BOKLANK_INLINE)].map(m => ({ text: m[1], bok: m[2], ankare: m[3] || null }));
+      const iText = [...JSON.stringify(b, (k, v) => k === 'grupp' ? undefined : v).matchAll(BOKLANK_INLINE)].map(m => ({ text: m[1], bok: m[2], ankare: m[3] || null }));
       iText.forEach(l => (ut.textlankar || (ut.textlankar = [])).push({ text: bok.text, niva: bok.niva, mal: l.bok, ankare: l.ankare, lanktext: l.text }));
       [].concat(b.typ === 'bokref' ? b.lankar.filter(l => l.bok) : b.typ === 'boklank' ? [{ bok: b.bok, text: b.bok }] : b.typ === 'vidare' ? b.lankar.filter(l => !l.href) : [], iText).forEach(l => {
         const ex = extraFor(l.bok);

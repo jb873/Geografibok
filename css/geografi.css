@@ -206,6 +206,9 @@ a.kapitel-kort:hover {
   line-height: 1;
 }
 
+/* Stjärnan i kortet Plugg till prov (som kemins css/kapitelstart.css) */
+.kapitel-kort .romersk.bakgrund-markor { color: var(--brass-text); font-size: 1.4rem; }
+
 /* Dimmade (ej byggda) kapitel */
 .kapitel-kort.dimmad {
   opacity: 0.55;

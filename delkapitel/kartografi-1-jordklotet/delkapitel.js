@@ -1,5 +1,5 @@
 /* Kartografi & vår värld, delkapitel 1 Jordklotet – en bok per text (A–E), bokmotorn i bokskal/.
- * Kapitlets sida är delkapitel/kartografi/index.html. Bara data här: titel, texter, övningsböcker och hjälpmedel.
+ * Kapitlets sida är delkapitel/kartografi/index.html. Bara data här: titel, texter och hjälpmedel.
  * Innehållet ligger i innehall/<text>/<nivå>.js, ordagrant ur kallor/<text>-<nivå>.md. */
 Bok.delkapitel({
   id: 'geografi-kartografi-1-jordklotet',
@@ -16,11 +16,6 @@ Bok.delkapitel({
     { id: 'd', titel: "Norden" },
     { id: 'e', titel: "Sverige" }
   ],
-  // Fliken Öva: två övningsböcker, och under dem flipcards (ova.html)
-  ovningsbocker: [
-    { id: 'fragor', titel: 'Frågor', fil: 'innehall/ovningar/fragor.js' },
-    { id: 'namngeografi', titel: 'Namngeografi', fil: 'innehall/ovningar/namngeografi.js' }
-  ],
   villVetaMer: [
     { href: 'djupdykning-jordaxeln.html', ikon: '🌍', titel: "Tänk om jordaxeln inte lutade?", sammanfattning: "Utan lutning försvinner årstiderna. Med 45 graders lutning får till och med Skåne midnattssol." },
     { href: 'djupdykning-eratosthenes.html', ikon: '📐', titel: "Mannen som mätte jorden med hjälp av skuggor", sammanfattning: "För mer än 2 000 år sedan räknade Eratosthenes ut hur stor jorden är, utan att lämna Egypten." },
@@ -30,7 +25,7 @@ Bok.delkapitel({
   ],
   hjalpmedel: {
     forelasning:    { href: null },
-    ova:            { href: 'ova.html' },
+    ova:            { href: 'ova/index.html' },
     sjalvskattning: { href: null },
     begreppslista:  { href: null },
     elevbok:        { href: 'elevbok.html' }

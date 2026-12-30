@@ -12,6 +12,7 @@ Tillagt till delkapitel 2, Så arbetar geografen (december 2026). Allt är ritat
 - vastervik-tva-lagen.webp: kustlinjen från GSHHG (LGPL), Sverigekartan Natural Earth.
 - egypten-befolkningstathet.webp: Natural Earth. Talen är textens räkneexempel, avrundade.
 - aralsjon-1960-och-i-dag.webp: Natural Earth, dagens och historiska sjöar och floder.
+- aralsjon-1960-och-i-dag-utan-rubrik.webp: samma karta utan rubrik. Natural Earth, dagens och historiska sjöar och floder.
 - jordbavningar-monster.webp: jordbävningar från USGS (public domain) 2007–2016, via plotly/datasets. Kusterna Natural Earth.
 - kolerakartan-1854.webp: John Snows uppgifter i digital form, R-paketen HistData och cholera (lindbrook/cholera). Fattighusets läge är ungefärligt.
 - utslapp-land-och-person.webp: Global Carbon Budget via Our World in Data (CC BY), år 2024, hämtat 2026-12-28.
