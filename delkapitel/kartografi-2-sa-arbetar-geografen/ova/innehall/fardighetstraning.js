@@ -166,6 +166,10 @@ Bok.niva('repetitionsbok', {
      ]
     },
     {
+     "typ": "sidbrytning",
+     "till": "vanster"
+    },
+    {
      "typ": "underrubrik",
      "text": "3b"
     },
@@ -200,6 +204,9 @@ Bok.niva('repetitionsbok', {
        "svar": 1
       }
      ]
+    },
+    {
+     "typ": "sidbrytning"
     },
     {
      "typ": "underrubrik",

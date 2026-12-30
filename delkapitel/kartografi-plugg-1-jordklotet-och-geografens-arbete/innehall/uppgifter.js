@@ -204,6 +204,9 @@ Bok.niva('repetitionsbok', {
      ]
     },
     {
+     "typ": "sidbrytning"
+    },
+    {
      "typ": "text",
      "text": "b) Använd tabellen. Förklara varför dagens längd skiljer sig så mycket mellan städerna. Använd begreppen ekvatorn, halvklot, jordaxeln och polcirkel."
     },
@@ -245,6 +248,7 @@ Bok.niva('repetitionsbok', {
   {
    "id": "uppgift-4",
    "titel": "Karta med siffror: Norden",
+   "till": "vanster",
    "block": [
     {
      "typ": "text",
@@ -693,6 +697,9 @@ Bok.niva('repetitionsbok', {
        "svar": 0
       }
      ]
+    },
+    {
+     "typ": "sidbrytning"
     },
     {
      "typ": "text",

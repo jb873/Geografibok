@@ -36,3 +36,10 @@ body {
 a.begrepp { text-decoration-color: rgba(30, 92, 122, .45); }
 /* Länkarna mellan böckerna (motorn från Samhällsboken, dec 2026): samma sak */
 .bok-lank, .bok-lank-sida { text-decoration-color: rgba(30, 92, 122, .45); }
+
+/* Övningarnas tabeller på mobilen: smalare luft mellan kolumnerna och ingen efter den sista, så att en tabell med fyra
+ * kolumner ryms innanför marginalen (Joachim 2026-12-30, Skräp på tre platser i pluggbok I) */
+@media (max-width: 599px) {
+  .upg-tabell .b-tabell th, .upg-tabell .b-tabell td { padding-right: .7em; }
+  .upg-tabell .b-tabell th:last-child, .upg-tabell .b-tabell td:last-child { padding-right: 0; }
+}
