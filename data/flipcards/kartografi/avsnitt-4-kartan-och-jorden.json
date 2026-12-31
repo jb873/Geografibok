@@ -1,0 +1,142 @@
+{
+  "avsnitt": 4,
+  "titel": "Kartan och jorden",
+  "delkapitel": "kartografi",
+  "version": "2.0",
+  "kort_totalt": 19,
+  "begreppskort": [
+    {
+      "id": "kart4-b1",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med RELATIVT LÄGE?",
+      "svar": "Var en plats ligger i förhållande till något annat."
+    },
+    {
+      "id": "kart4-b2",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ABSOLUT LÄGE?",
+      "svar": "En bestämd plats på jordytan, angiven med siffror."
+    },
+    {
+      "id": "kart4-b3",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GRADNÄT?",
+      "svar": "Ett rutnät av tänkta linjer runt jorden."
+    },
+    {
+      "id": "kart4-b4",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LATITUD?",
+      "svar": "Breddgrad. Visar hur långt norr eller söder om ekvatorn en plats ligger."
+    },
+    {
+      "id": "kart4-b5",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LONGITUD?",
+      "svar": "Längdgrad. Visar hur långt öster eller väster om nollmeridianen en plats ligger."
+    },
+    {
+      "id": "kart4-b6",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NOLLMERIDIANEN?",
+      "svar": "Linjen genom Greenwich i London. Därifrån räknas longituden."
+    },
+    {
+      "id": "kart4-b7",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KOORDINATER?",
+      "svar": "Latitud och longitud tillsammans. Latituden skrivs först."
+    },
+    {
+      "id": "kart4-b8",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GPS?",
+      "svar": "Ett system där mottagaren räknar ut var den är med hjälp av signaler från satelliter."
+    },
+    {
+      "id": "kart4-b9",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TIDSZON?",
+      "svar": "Ett område där alla har samma tid."
+    },
+    {
+      "id": "kart4-b10",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DATUMGRÄNSEN?",
+      "svar": "En tänkt linje genom Stilla havet där man byter dag."
+    },
+    {
+      "id": "kart4-b11",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KARTPROJEKTION?",
+      "svar": "Ett sätt att föra över jordens runda yta till en platt karta."
+    },
+    {
+      "id": "kart4-b12",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med CYLINDERPROJEKTION?",
+      "svar": "Papperet rullas runt jordgloben. Kartan blir bäst nära ekvatorn."
+    },
+    {
+      "id": "kart4-b13",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KONISK PROJEKTION?",
+      "svar": "Papperet formas som en strut. Kartan blir bäst längs en breddgrad."
+    },
+    {
+      "id": "kart4-b14",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med PLANPROJEKTION?",
+      "svar": "Papperet hålls platt mot en punkt. Kartan blir bäst runt den punkten."
+    },
+    {
+      "id": "kart4-b15",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MERCATORS KARTA?",
+      "svar": "Visar rätt kompassriktning men gör områden långt från ekvatorn för stora."
+    },
+    {
+      "id": "kart4-b16",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med YTRIKTIG KARTA?",
+      "svar": "En karta där alla områden har rätt storlek jämfört med varandra."
+    },
+    {
+      "id": "kart4-b17",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GIS?",
+      "svar": "Geografiska informationssystem. Kopplar ihop kartor med fakta om platser."
+    },
+    {
+      "id": "kart4-b18",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GEODATA?",
+      "svar": "Information som hör till en bestämd plats."
+    },
+    {
+      "id": "kart4-b19",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SAMHÄLLSPLANERING?",
+      "svar": "Att bestämma hur mark ska användas, till exempel till bostäder, skolor och natur."
+    }
+  ]
+}

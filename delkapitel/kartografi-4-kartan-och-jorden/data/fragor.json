@@ -1,0 +1,48 @@
+{
+  "delkapitel": "geografi-kartografi-4-kartan-och-jorden",
+  "_kommentar": "Elevboken för Kartan och jorden, ur kallor/elevbok.md (godkänd av Joachim 2026-12-29). Id:na är nycklar för elevernas svar – byt dem aldrig.",
+  "avsnitt": [
+    {
+      "id": "a4_kartografi_kartan_och_jorden",
+      "nummer": 4,
+      "titel": "Kartan och jorden",
+      "fragor": [
+        {
+          "id": "q_kart4_a_01",
+          "typ": "grund",
+          "fraga": "Redogör för hur jordklotet är uppdelat i ett gradnät med längd- och breddgrader samt kunna begreppen latitud och longitud. Du ska även kunna göra enkla beräkningar med gradnätet."
+        },
+        {
+          "id": "q_kart4_a_02",
+          "typ": "grund",
+          "fraga": "Vad är skillnaden mellan relativt och absolut läge? Beskriv var din skola ligger på båda sätten."
+        },
+        {
+          "id": "q_kart4_a_03",
+          "typ": "grund",
+          "fraga": "Redogör för hur GPS fungerar och vilka användningsområden GPS har."
+        },
+        {
+          "id": "q_kart4_b_01",
+          "typ": "grund",
+          "fraga": "Redogör för hur tidszonerna är uppbyggda. Du ska kunna Greenwichlinjen och datumgränsen samt göra enkla beräkningar med tidszonerna och tider."
+        },
+        {
+          "id": "q_kart4_c_01",
+          "typ": "grund",
+          "fraga": "Redogör för hur människan gör kartor med hjälp av olika projektioner. Vilka fel kan det bli på olika projektioner samt när använder vi de olika projektionerna?"
+        },
+        {
+          "id": "q_kart4_c_02",
+          "typ": "grund",
+          "fraga": "Jämför cylinderprojektion, konisk projektion och planprojektion. Var blir varje karta bäst?"
+        },
+        {
+          "id": "q_kart4_d_01",
+          "typ": "grund",
+          "fraga": "Vad är GIS? Förklara hur en kommun kan använda GIS i samhällsplaneringen."
+        }
+      ]
+    }
+  ]
+}

@@ -31,3 +31,8 @@ Tillagt till delkapitel 4, Kartan och jorden (december 2026). Allt är ritat fö
 - tidszoner-varlden.webp: länder och regioner från Natural Earth, tiderna från IANA:s tidsdatabas för januari 2027. Regioner med flera tider har fått en enda.
 - svensk-tid-fore-1879.webp: Natural Earth, dagens gränser. Tiderna är uträknade ur orternas längdgrad.
 - gps-avstand, gis-ny-skola och gis-buffert är egna modeller. Orterna är påhittade.
+
+Tillagt till Öva i delkapitel 3 och 4 och till pluggbok II (december 2026). Allt är ritat för boken:
+
+- ovning-gradnat.webp och ovning-nodsignal.webp: Natural Earth.
+- ovning-hojdkurvor, ovning-fyra-kartor, ovning-on-tva-skalor och ovning-nytt-sjukhus är egna modeller. Platserna, höjderna och siffrorna är påhittade.

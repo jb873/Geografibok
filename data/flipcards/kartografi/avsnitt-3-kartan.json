@@ -1,0 +1,184 @@
+{
+  "avsnitt": 3,
+  "titel": "Kartan",
+  "delkapitel": "kartografi",
+  "version": "2.0",
+  "kort_totalt": 25,
+  "begreppskort": [
+    {
+      "id": "kart3-b1",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MENTAL KARTA?",
+      "svar": "Den bild av en plats eller av världen som du har i huvudet."
+    },
+    {
+      "id": "kart3-b2",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KARTA?",
+      "svar": "En förenklad och förminskad bild av ett område, oftast sedd rakt uppifrån."
+    },
+    {
+      "id": "kart3-b3",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TECKENFÖRKLARING?",
+      "svar": "Rutan som förklarar vad kartans färger och symboler betyder."
+    },
+    {
+      "id": "kart3-b4",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SYMBOL?",
+      "svar": "Ett tecken på kartan som står för något i verkligheten, till exempel en badplats."
+    },
+    {
+      "id": "kart3-b5",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NORRPIL?",
+      "svar": "Pilen som visar åt vilket håll norr ligger på kartan."
+    },
+    {
+      "id": "kart3-b6",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKALA?",
+      "svar": "Förhållandet mellan en sträcka på kartan och samma sträcka i verkligheten."
+    },
+    {
+      "id": "kart3-b7",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKALA 1:10 000?",
+      "svar": "1 centimeter på kartan är 100 meter i verkligheten."
+    },
+    {
+      "id": "kart3-b8",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKALA 1:50 000?",
+      "svar": "1 centimeter på kartan är 500 meter i verkligheten."
+    },
+    {
+      "id": "kart3-b9",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SKALSTRECK?",
+      "svar": "Ett streck på kartan som visar hur långt till exempel 100 meter är."
+    },
+    {
+      "id": "kart3-b10",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med STOR SKALA?",
+      "svar": "Visar ett litet område med många detaljer, till exempel 1:10 000."
+    },
+    {
+      "id": "kart3-b11",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LITEN SKALA?",
+      "svar": "Visar ett stort område med få detaljer, till exempel 1:1 000 000."
+    },
+    {
+      "id": "kart3-b12",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GENERALISERING?",
+      "svar": "Att förenkla kartan genom att ta bort eller slå ihop detaljer."
+    },
+    {
+      "id": "kart3-b13",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TOPOGRAFISK KARTA?",
+      "svar": "En karta som visar hur landskapet ser ut, med höjder, natur, vägar och hus."
+    },
+    {
+      "id": "kart3-b14",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ORIENTERINGSKARTA?",
+      "svar": "En karta som visar stenar, stigar, branter och hur tät skogen är."
+    },
+    {
+      "id": "kart3-b15",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SJÖKORT?",
+      "svar": "En karta för båtar som visar djup, grund, farleder och fyrar."
+    },
+    {
+      "id": "kart3-b16",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DIGITAL KARTA?",
+      "svar": "En karta i mobilen eller datorn där du kan söka och zooma."
+    },
+    {
+      "id": "kart3-b17",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HÖJDKURVA?",
+      "svar": "En linje på kartan genom platser som ligger lika högt över havet."
+    },
+    {
+      "id": "kart3-b18",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med EKVIDISTANS?",
+      "svar": "Höjdskillnaden mellan två höjdkurvor bredvid varandra."
+    },
+    {
+      "id": "kart3-b19",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med ISOLINJE?",
+      "svar": "En linje genom platser som har samma värde."
+    },
+    {
+      "id": "kart3-b20",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med ISOTERM?",
+      "svar": "En linje genom platser med samma temperatur."
+    },
+    {
+      "id": "kart3-b21",
+      "type": "begrepp",
+      "niva": "fordjupning",
+      "fraga": "Vad menas med ISOBAR?",
+      "svar": "En linje genom platser med samma lufttryck."
+    },
+    {
+      "id": "kart3-b22",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TEMATISK KARTA?",
+      "svar": "En karta som visar ett bestämt ämne, till exempel befolkning eller klimat."
+    },
+    {
+      "id": "kart3-b23",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KLIMATKARTA?",
+      "svar": "En tematisk karta som visar hur vädret brukar vara under lång tid."
+    },
+    {
+      "id": "kart3-b24",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med BEFOLKNINGSKARTA?",
+      "svar": "En tematisk karta som visar hur tätt människor bor."
+    },
+    {
+      "id": "kart3-b25",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med GEOLOGISK KARTA?",
+      "svar": "En tematisk karta som visar vilka bergarter och jordarter som finns."
+    }
+  ]
+}

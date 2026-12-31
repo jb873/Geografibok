@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Öva-sidan för delkapitlet: korten i fliken Öva, som visar sidan inbäddad (?embed=1). Byggd som Kemibokens Öva-sidor. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Geografi</title>
+<script>
+  // Inbäddad (fliken Öva): bara korten och böckerna – klassen sätts innan sidan ritas
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('inbaddad');
+</script>
+<link rel="stylesheet" href="../../../bokskal/bok.css">
+<link rel="stylesheet" href="../../../css/bok-geografi.css">
+<link rel="stylesheet" href="../../../js/bok-geografi/ova.css">
+<script src="../../../bokskal/bok.js"></script>
+<script src="../../../js/bok-geografi/rubriknummer.js"></script>
+<script src="../../../js/bok-geografi/ova-lankkort.js"></script>
+</head>
+<body>
+<script src="delkapitel.js"></script>
+</body>
+</html>
