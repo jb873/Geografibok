@@ -43,3 +43,7 @@ a.begrepp { text-decoration-color: rgba(30, 92, 122, .45); }
   .upg-tabell .b-tabell th, .upg-tabell .b-tabell td { padding-right: .7em; }
   .upg-tabell .b-tabell th:last-child, .upg-tabell .b-tabell td:last-child { padding-right: 0; }
 }
+
+/* Övningarnas svarsrader: en kort text ("Plats A", "Karta C") står på samma rad som sitt val, så att
+ * svaren ryms bredvid kartan. Långa texter bryts som förut (Joachim 2026-12-31) */
+.upg-rad .upg-text { max-width: max-content; }

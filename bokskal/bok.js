@@ -588,10 +588,21 @@
       onerror: () => anmal(`bilden ”${d.fil}” finns inte`) }),
     d.bildtext && h('figcaption', { html: inline(d.bildtext) }));
   // uppgiftens bild (slag 'bild'): bredden räknas ur sidhöjden och måtten, så att höjden är känd utan att bilden laddats
-  blocktyper.uppgiftsbild = d => h('figure', { class: 'upg-bild', style: `--kvot: ${(d.bild.bredd / d.bild.hojd).toFixed(4)}` },
-    h('img', { src: d.bild.fil, width: d.bild.bredd, height: d.bild.hojd, alt: d.bild.beskrivning, decoding: 'async',
-      onerror: () => anmal(`uppgiftens bild ”${d.bild.fil}” finns inte`) }),
-    d.bild.kalla && h('figcaption', { class: 'upg-bild-kalla', html: inline(d.bild.kalla) }));
+  // Klickbar till större, som bildfiguren i lästexten (visaBild; Joachim 2026-12-31, geografins motorkopia): knappen är lika
+  // bred som bilden (--bild-b, samma uttryck som .upg-bild img i bok.css), så att storleken på sidan inte ändras.
+  blocktyper.uppgiftsbild = d => {
+    const id = 'bildbesk-' + (++bildNr), kalla = d.bild.kalla && h('figcaption', { class: 'upg-bild-kalla', html: inline(d.bild.kalla) });
+    let fig;
+    fig = h('figure', { class: 'upg-bild', style: `--kvot: ${(d.bild.bredd / d.bild.hojd).toFixed(4)}`,
+      'data-bild': d.bild.fil, 'data-bredd': d.bild.bredd, 'data-hojd': d.bild.hojd },
+      h('button', { type: 'button', class: 'figur-knapp', 'aria-label': 'Visa större bild', 'aria-describedby': id,
+        style: '--bild-b: min(100%, calc(var(--sh) * .45 * var(--kvot, 1))); margin: 0 auto', onclick: () => visaBild(fig) },
+        h('span', { class: 'figur-bild' },
+          h('img', { src: d.bild.fil, width: d.bild.bredd, height: d.bild.hojd, alt: d.bild.beskrivning, decoding: 'async',
+            onerror: () => anmal(`uppgiftens bild ”${d.bild.fil}” finns inte`) }))),
+      h('span', { class: 'sr-only', id }, bindTal(d.bild.beskrivning || '')), kalla);
+    return fig;
+  };
   // Hela svaret ur de två fälten (svaret över uppslaget): vänster, och höger på raden efter om det inte är tomt
   const helaSvaret = f => {
     const v1 = f[1] ? f[1].value : '', v2 = f[2] ? f[2].value : '';

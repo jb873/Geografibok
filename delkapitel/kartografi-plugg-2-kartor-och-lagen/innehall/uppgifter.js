@@ -169,6 +169,9 @@ Bok.niva('repetitionsbok', {
      ]
     },
     {
+     "typ": "sidbrytning"
+    },
+    {
      "typ": "text",
      "text": "c) En familj ska vandra från orten till toppen av berget. De har bara karta A. Förklara vad de missar, och vilken karta som hade passat bättre."
     },
@@ -377,6 +380,9 @@ Bok.niva('repetitionsbok', {
        "svar": 2
       }
      ]
+    },
+    {
+     "typ": "sidbrytning"
     },
     {
      "typ": "text",
