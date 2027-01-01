@@ -20,6 +20,6 @@ Bok.delkapitel({
     ova:            { href: 'ova/index.html' },
     sjalvskattning: { href: null },
     begreppslista:  { href: null },
-    elevbok:        { href: null }
+    elevbok:        { href: 'elevbok.html' }
   }
 });

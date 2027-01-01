@@ -1,0 +1,43 @@
+{
+  "delkapitel": "geografi-kartografi-5-varlden",
+  "_kommentar": "Elevboken för Världen, ur kallor/elevbok.md (godkänd av Joachim 2027-01-01). Id:na är nycklar för elevernas svar – byt dem aldrig.",
+  "avsnitt": [
+    {
+      "id": "a5_kartografi_varlden",
+      "nummer": 5,
+      "titel": "Världen",
+      "fragor": [
+        {
+          "id": "q_kart5_a_01",
+          "typ": "grund",
+          "fraga": "Redogör för hur människan skapar gränser, till exempel nationer och regioner."
+        },
+        {
+          "id": "q_kart5_a_02",
+          "typ": "grund",
+          "fraga": "Jämför naturliga och raka gränser. Hur kom många av Afrikas gränser till, och vad har de lett till?"
+        },
+        {
+          "id": "q_kart5_b_01",
+          "typ": "grund",
+          "fraga": "Vad är en region? Förklara skillnaden mellan naturregion, kulturregion och samarbetsregion, med exempel."
+        },
+        {
+          "id": "q_kart5_b_02",
+          "typ": "grund",
+          "fraga": "Förklara hur ett land kan tillhöra flera regioner, med Egypten som exempel."
+        },
+        {
+          "id": "q_kart5_c_01",
+          "typ": "grund",
+          "fraga": "Du ska kunna hitta de viktigaste innanhaven, öknarna, bergskedjorna, floderna och städerna i Europa, Asien och Afrika på kartan."
+        },
+        {
+          "id": "q_kart5_d_01",
+          "typ": "grund",
+          "fraga": "Du ska kunna hitta de viktigaste bergskedjorna, floderna, haven, länderna och städerna i Nord- och Sydamerika och Oceanien på kartan."
+        }
+      ]
+    }
+  ]
+}
