@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="sv">
+<!-- Begreppskorten för Världen: plattformens flipcards (js/flipcards.js). Öppnas från kortet Begreppskort på Öva-sidan (ova/index.html),
+     inbäddad (?embed=1) i fliken Öva. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Begreppskort – Världen</title>
+<script>
+  // Inbäddad i fliken: bara innehållet – klassen sätts innan sidan ritas
+  if (/[?&]embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('inbaddad');
+</script>
+<link rel="stylesheet" href="../../css/geografi.css">
+<link rel="stylesheet" href="../../css/flipcards.css">
+<link rel="stylesheet" href="../../js/bok-geografi/ova.css">
+<style>
+.inbaddad .hero-banner, .inbaddad .footnote { display: none; }
+.inbaddad .sida { padding-top: 1rem; }
+/* Världen har bara begreppskort: valen för modellkort och stora frågor visas inte */
+.lage-niva2, .lage-niva3 { display: none; }
+</style>
+</head>
+<body class="ova-begreppskort">
+<header class="hero-banner">
+  <div class="hero-inner">
+    <nav class="brodsmulor" aria-label="Brödsmulor">
+      <a href="../../index.html">Geografi</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="../kartografi/index.html">Kartografi &amp; vår värld</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="index.html">5. Världen</a><span class="skiljare" aria-hidden="true">›</span>
+      <a href="ova/index.html">Öva</a><span class="skiljare" aria-hidden="true">›</span>
+      <span class="aktuell" aria-current="page">Begreppskort</span>
+    </nav>
+    <span class="avsnitt-label">Avsnitt V</span>
+    <h1>Begreppskort</h1>
+    <p class="subtitel">— Världen —</p>
+  </div>
+</header>
+<main class="sida">
+  <p class="ova-tillbaka"><a href="ova/index.html" data-inbaddad>Tillbaka till Öva</a></p>
+  <div class="flipcards-mount"
+       data-fil="../../data/flipcards/kartografi/avsnitt-5-varlden.json"
+       data-avsnitt="a5_kartografi_varlden">
+    <p class="flipcards-fel">Laddar flipcards …</p>
+  </div>
+  <p class="footnote">© 2026 Joachim Björkman</p>
+</main>
+<script>
+  // Inbäddad: länken tillbaka stannar i fliken
+  if (document.documentElement.classList.contains('inbaddad'))
+    document.querySelectorAll('a[data-inbaddad]').forEach(a => { a.href += '?embed=1'; });
+</script>
+<script>
+  const AVSNITT_ID = 'a5_kartografi_varlden';
+  const DELKAPITEL_ID = 'geografi-kartografi-5-varlden';
+</script>
+<script src="../../js/elevbok.js"></script>
+<script src="../../js/avsnitt.js"></script>
+<script src="../../js/bildmodal.js" defer></script>
+<script src="../../js/textbyggar-stodlarare.js" defer></script>
+<script src="../../js/flipcards.js" defer></script>
+</body>
+</html>

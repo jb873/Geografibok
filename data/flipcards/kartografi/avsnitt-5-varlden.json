@@ -1,0 +1,177 @@
+{
+  "avsnitt": 5,
+  "titel": "Världen",
+  "delkapitel": "kartografi",
+  "version": "2.0",
+  "kort_totalt": 24,
+  "begreppskort": [
+    {
+      "id": "kart5-b1",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med LAND (STAT)?",
+      "svar": "Ett område med gränser, en befolkning och en regering som bestämmer själv."
+    },
+    {
+      "id": "kart5-b2",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MINORITET?",
+      "svar": "En folkgrupp som är mindre än den största gruppen i landet."
+    },
+    {
+      "id": "kart5-b3",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NATURLIG GRÄNS?",
+      "svar": "En gräns som följer något i landskapet, till exempel en flod eller en bergskedja."
+    },
+    {
+      "id": "kart5-b4",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med RAK GRÄNS?",
+      "svar": "En gräns som dragits rakt på kartan, till exempel längs en breddgrad."
+    },
+    {
+      "id": "kart5-b5",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KOLONI?",
+      "svar": "Ett område som styrs av en främmande stat."
+    },
+    {
+      "id": "kart5-b6",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med TERRITORIALHAV?",
+      "svar": "Havet närmast kusten, där landet bestämmer. Högst 12 sjömil, ungefär 22 kilometer."
+    },
+    {
+      "id": "kart5-b7",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med OMSTRIDD GRÄNS?",
+      "svar": "En gräns som länderna inte är överens om."
+    },
+    {
+      "id": "kart5-b8",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med REGION?",
+      "svar": "Ett område som har något gemensamt."
+    },
+    {
+      "id": "kart5-b9",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med NATURREGION?",
+      "svar": "En region där naturen är ungefär likadan, till exempel Sahel."
+    },
+    {
+      "id": "kart5-b10",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KULTURREGION?",
+      "svar": "En region där människor har till exempel språk eller historia gemensamt."
+    },
+    {
+      "id": "kart5-b11",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SAMARBETSREGION?",
+      "svar": "En region av länder som har bestämt sig för att arbeta tillsammans, till exempel EU."
+    },
+    {
+      "id": "kart5-b12",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HALVÖ?",
+      "svar": "Land som till stor del omges av vatten men sitter ihop med fastlandet."
+    },
+    {
+      "id": "kart5-b13",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med INNANHAV?",
+      "svar": "Ett hav som nästan helt omges av land, till exempel Östersjön."
+    },
+    {
+      "id": "kart5-b14",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med FLODMYNNING?",
+      "svar": "Platsen där en flod når havet."
+    },
+    {
+      "id": "kart5-b15",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med DELTA?",
+      "svar": "Lågt land vid en flodmynning, uppbyggt av sand och lera som floden fört med sig."
+    },
+    {
+      "id": "kart5-b16",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med SLÄTTLAND?",
+      "svar": "Ett stort område där marken är ganska platt."
+    },
+    {
+      "id": "kart5-b17",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HÖGLAND?",
+      "svar": "Ett stort område som ligger högt över havet, till exempel Tibet."
+    },
+    {
+      "id": "kart5-b18",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÖRIKE?",
+      "svar": "Ett land som helt eller till största delen består av öar."
+    },
+    {
+      "id": "kart5-b19",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med BIFLOD?",
+      "svar": "En flod som rinner ut i en större flod."
+    },
+    {
+      "id": "kart5-b20",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med KORALLREV?",
+      "svar": "Ett rev som byggs upp av små djur med hårda kalkskelett."
+    },
+    {
+      "id": "kart5-b21",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med ÖGRUPP?",
+      "svar": "Flera öar som ligger ganska nära varandra."
+    },
+    {
+      "id": "kart5-b22",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med HAVSIS?",
+      "svar": "Is som bildas när havsvatten fryser. Den flyter på havet."
+    },
+    {
+      "id": "kart5-b23",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med INLANDSIS?",
+      "svar": "Ett tjockt istäcke på land, till exempel på Antarktis."
+    },
+    {
+      "id": "kart5-b24",
+      "type": "begrepp",
+      "niva": "grundlaggande",
+      "fraga": "Vad menas med MAGNETISKA POLERNA?",
+      "svar": "De platser som en kompass pekar mot. De ligger inte på samma plats som Nordpolen och Sydpolen."
+    }
+  ]
+}

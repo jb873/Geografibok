@@ -43,3 +43,8 @@ Tillagt till delkapitel 5, Världen (januari 2027). Allt är ritat för boken. L
 - fyra-regioner och egypten-fyra-regioner (.webp): arabvärlden visas som länderna i Arabförbundet. Gränserna för Sahel och Amazonas är ungefärliga och egna.
 - europa-, asien-, afrika-, nordamerika-, sydamerika- och oceanien-natur-och-stader (.webp): färgade områden är ungefärliga och egna. Genomskärningen av Anderna är en egen modell.
 - arktis-och-antarktis.webp: havsisens utbredning är en ungefärlig vinterbild. De magnetiska polernas läge är från BGS (IGRF, 2025).
+
+Tillagt till Öva i delkapitel 5 (januari 2027), kartdata från Natural Earth:
+
+- ovning-granser.webp: fyra gränser, ritad för boken. Bergen är en förenkling.
+- Kartorna i delkapitel/kartografi-5-varlden/namngeografi/data/: områden för öknar, berg och regnskog är ungefärliga. Krim ritas som en del av Ukraina. Västsahara är grått och går inte att välja, eftersom området är omstritt. Kartdatan visade båda på ett annat sätt.

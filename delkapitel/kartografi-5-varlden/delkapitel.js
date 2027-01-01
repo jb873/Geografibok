@@ -17,7 +17,7 @@ Bok.delkapitel({
   ],
   hjalpmedel: {
     forelasning:    { href: null },
-    ova:            { href: null },
+    ova:            { href: 'ova/index.html' },
     sjalvskattning: { href: null },
     begreppslista:  { href: null },
     elevbok:        { href: null }
