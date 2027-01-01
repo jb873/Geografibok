@@ -47,4 +47,4 @@ Tillagt till delkapitel 5, Världen (januari 2027). Allt är ritat för boken. L
 Tillagt till Öva i delkapitel 5 (januari 2027), kartdata från Natural Earth:
 
 - ovning-granser.webp: fyra gränser, ritad för boken. Bergen är en förenkling.
-- Kartorna i delkapitel/kartografi-5-varlden/namngeografi/data/: områden för öknar, berg och regnskog är ungefärliga. Krim ritas som en del av Ukraina. Västsahara är grått och går inte att välja, eftersom området är omstritt. Kartdatan visade båda på ett annat sätt.
+- Kartorna i delkapitel/kartografi-5-varlden/namngeografi/data/: områden för öknar, berg och regnskog är ungefärliga. Krim ritas som en del av Ukraina. Västsahara är grått och går inte att välja, eftersom området är omstritt. Kartdatan visade båda på ett annat sätt. Huvudstadsomgångarna saknar Andorra, Liechtenstein, San Marino, Monaco, Vatikanstaten och Singapore (för små på kartan) samt Israel och Palestina (Jerusalems ställning är omstridd).
