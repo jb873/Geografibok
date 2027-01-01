@@ -324,7 +324,7 @@
       const besk = d.beskrivning || r.beskrivning, id = 'bildbesk-' + (++bildNr);
       let fig;
       fig = h('figure', { class: 'b-figur b-bild', 'data-bild': r.bild.src, 'data-bredd': r.bild.bredd, 'data-hojd': r.bild.hojd,
-        onclick: () => visaBild(fig) },
+        'data-stor': r.bild.stor ? '1' : null, onclick: () => visaBild(fig) },
         h('button', { type: 'button', class: 'figur-knapp', 'aria-label': 'Visa större bild', 'aria-describedby': id },
           h('span', { class: 'figur-bild', html: r.html })),
         h('span', { class: 'sr-only', id }, bindTal(besk)),            // samma typografi som texten (hårda mellanslag)
@@ -1150,6 +1150,9 @@
    * inte beror på bilden), sedan sätts bredden (--bild-b) på varje figur. Bredderna sparas med brytningen (bildB) och
    * sätts igen när brytningen används (layout), eftersom samma element används för alla sidmått. */
   const BILD_ANDEL = 0.35;
+  // (order 39, Geografibok, Joachims beslut 2027-01-01) stor: true i data: bilden fyller spaltens bredd, högst
+  // BILD_ANDEL_STOR av sidhöjden med bildtexten. För kartor där namnen ska gå att läsa utan att bilden förstoras.
+  const BILD_ANDEL_STOR = 0.8;
   function bildMatt(figurer_, g) {
     const ut = new Map();
     if (!figurer_.length) return ut;
@@ -1160,7 +1163,7 @@
     });
     for (const { e, spalt, cap } of las) {
       const kvot = +e.dataset.bredd / +e.dataset.hojd;
-      const hojd = Math.max(0, Math.min(spalt / kvot, BILD_ANDEL * g.sh - cap));
+      const hojd = Math.max(0, Math.min(spalt / kvot, (e.dataset.stor ? BILD_ANDEL_STOR : BILD_ANDEL) * g.sh - cap));
       ut.set(e, Math.floor(10 * Math.min(spalt, hojd * kvot)) / 10);
     }
     sattBildB(ut);

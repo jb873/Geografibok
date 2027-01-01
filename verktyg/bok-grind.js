@@ -276,15 +276,15 @@ const FIGURKOLL = String.raw`const figurKoll = async () => {
         const id = f.dataset.post;
         if (bb.has(id)) return;
         const sh = parseFloat($('.scen').style.getPropertyValue('--sh')), r = f.getBoundingClientRect(), i = f.querySelector('.figur-bild img').getBoundingClientRect();
-        bb.set(id, { sida: n, andel: r.height / sh, b: i.width, h: i.height, spalt: f.clientWidth, kvot: f.dataset.bredd / f.dataset.hojd,
+        bb.set(id, { sida: n, andel: r.height / sh, tak: f.dataset.stor ? 0.8 : 0.35, b: i.width, h: i.height, spalt: f.clientWidth, kvot: f.dataset.bredd / f.dataset.hojd,
           href: new URL(f.dataset.bild, location.href).href, text: !!f.querySelector('figcaption') });
       });
     }
-    // bildfiguren: högst 35 % av sidhöjden med bildtexten, högst spaltens bredd, bildens proportioner (data), bilden laddas
+    // bildfiguren: högst 35 % av sidhöjden med bildtexten (stor: true: 80 %, order 39), högst spaltens bredd, bildens proportioner (data), bilden laddas
     const bbFel = [], bbLaddad = {};
     for (const [id, x] of bb) {
       const f_ = [];
-      if (!(x.andel <= 0.35 + 0.001)) f_.push('figuren är ' + (100 * x.andel).toFixed(1) + ' % av sidhöjden (högst 35)');
+      if (!(x.andel <= x.tak + 0.001)) f_.push('figuren är ' + (100 * x.andel).toFixed(1) + ' % av sidhöjden (högst ' + 100 * x.tak + ')');
       if (x.b > x.spalt + 0.5) f_.push('bilden är bredare än spalten: ' + x.b.toFixed(1) + ' > ' + x.spalt);
       if (Math.abs(x.b / x.h - x.kvot) > 0.01) f_.push('proportionerna ' + (x.b / x.h).toFixed(3) + ' mot ' + x.kvot.toFixed(3) + ' i data');
       if (!(x.href in bbLaddad)) bbLaddad[x.href] = await new Promise(ok => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok(null); i.src = x.href; });
@@ -740,7 +740,7 @@ const SCENARIO = String.raw`async (helskarmLage) => {
   if (spar.some(x => x.rf.antal)) prova('ruta: fundera står kursiv och sist i rutan, efter punkterna (' + spar.map(x => x.rf.antal).join(' + ') + ' rutor)',
     spar.every(x => !x.rf.fel.length), spar.flatMap(x => x.rf.fel).join(' | '));
   if (spar.some(x => x.bb.antal)) {
-    prova('figur: bildfiguren – högst 35 % av sidhöjden med bildtexten, högst spaltens bredd, i bildens proportioner, bilden laddas (' + spar.map(x => x.bb.antal).join(' + ') + ' bilder)',
+    prova('figur: bildfiguren – högst 35 % av sidhöjden med bildtexten (stor: 80 %), högst spaltens bredd, i bildens proportioner, bilden laddas (' + spar.map(x => x.bb.antal).join(' + ') + ' bilder)',
       spar.every(x => !x.bb.fel.length), spar.flatMap(x => x.bb.fel).join(' | ') || 'högst ' + (100 * Math.max(...spar.filter(x => x.bb.antal).map(x => x.bb.andel))).toFixed(1) + ' % av sidhöjden');
     const pr = spar.map(x => x.bb.prov).filter(Boolean);
     prova('figur: bildfiguren större – ett klick öppnar lagret på mörk botten, bilden minst lika stor som i texten och högst 90 % × 85 % av fönstret, tangenterna bläddrar inte, Esc stänger och fokus går tillbaka till figuren, läsplatsen är densamma, klick utanför och Stäng stänger',

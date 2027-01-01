@@ -552,13 +552,14 @@
      till större: motorn (bok.js) gör hela figuren till en knapp och räknar storleken i texten ur bredd och hojd (högst
      35 % av sidhöjden med bildtexten, högst spaltens bredd), så att brytningen inte beror på när bilden laddas. Ett
      klick visar bilden i dess egen storlek, högst 90 % av fönstrets bredd och 85 % av dess höjd, aldrig mindre än i
-     texten. Bilden kan inte beskrivas ur data: beskrivning krävs. */
+     texten. Bilden kan inte beskrivas ur data: beskrivning krävs.
+     stor: true (order 39): spaltens hela bredd i texten, högst 80 % av sidhöjden med bildtexten. */
   Bok.figur('bild', d => {
     if (!d.bild || !(d.bredd > 0) || !(d.hojd > 0)) fel('bild behöver bild, bredd och hojd (bildens pixlar)');
     if (!d.beskrivning) fel('bild behöver en beskrivning – bilden kan inte beskrivas ur data');
     return {
       html: `<img src="${esc(d.bild)}" alt="" width="${d.bredd}" height="${d.hojd}" decoding="async" style="aspect-ratio: ${d.bredd} / ${d.hojd}">`,
-      beskrivning: d.beskrivning, bild: { src: d.bild, bredd: d.bredd, hojd: d.hojd }
+      beskrivning: d.beskrivning, bild: { src: d.bild, bredd: d.bredd, hojd: d.hojd, stor: d.stor === true }
     };
   });
 

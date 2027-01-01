@@ -36,3 +36,10 @@ Tillagt till Öva i delkapitel 3 och 4 och till pluggbok II (december 2026). All
 
 - ovning-gradnat.webp och ovning-nodsignal.webp: Natural Earth.
 - ovning-hojdkurvor, ovning-fyra-kartor, ovning-on-tva-skalor och ovning-nytt-sjukhus är egna modeller. Platserna, höjderna och siffrorna är påhittade.
+
+Tillagt till delkapitel 5, Världen (januari 2027). Allt är ritat för boken. Länder, floder och sjöar kommer från Natural Earth:
+
+- granser-naturlig-och-rak, kashmir och bir-tawil-och-halaib (.webp): omstridda områden från Natural Earth. Kashmir visar vem som styr, inte vem som har rätt. Linjen från 1902 är förenklad: svängen vid Nilen är inte med.
+- fyra-regioner och egypten-fyra-regioner (.webp): arabvärlden visas som länderna i Arabförbundet. Gränserna för Sahel och Amazonas är ungefärliga och egna.
+- europa-, asien-, afrika-, nordamerika-, sydamerika- och oceanien-natur-och-stader (.webp): färgade områden är ungefärliga och egna. Genomskärningen av Anderna är en egen modell.
+- arktis-och-antarktis.webp: havsisens utbredning är en ungefärlig vinterbild. De magnetiska polernas läge är från BGS (IGRF, 2025).
