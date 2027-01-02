@@ -48,3 +48,15 @@ Tillagt till Öva i delkapitel 5 (januari 2027), kartdata från Natural Earth:
 
 - ovning-granser.webp: fyra gränser, ritad för boken. Bergen är en förenkling.
 - Kartorna i delkapitel/kartografi-5-varlden/namngeografi/data/: områden för öknar, berg och regnskog är ungefärliga. Krim ritas som en del av Ukraina. Västsahara är grått och går inte att välja, eftersom området är omstritt. Kartdatan visade båda på ett annat sätt. Huvudstadsomgångarna saknar Andorra, Liechtenstein, San Marino, Monaco, Vatikanstaten och Singapore (för små på kartan) samt Israel och Palestina (Jerusalems ställning är omstridd).
+
+Tillagt till delkapitel 6, Förutsättningar för liv (januari 2027). Allt är ritat för boken. Länder, kuster och floder i kartorna kommer från Natural Earth:
+
+- sfarer-landskap och vattnets-kretslopp (.webp): egna modeller.
+- damm-sahara-amazonas.webp: dammets väg är förenklad. Mängderna i texten är från Yu m.fl. 2015 (Nasa).
+- kust-till-djuphav.webp: egen modell. Mount Everest och Marianergraven har samma höjdskala, kontinentalsockeln och solljuset är överdrivna.
+- havet-sommar-och-vinter.webp: egen modell.
+- doggerland.webp: den gamla kusten (omkring 11 000 år sedan) är ungefärlig och egen, inte hämtad från en forskarkarta.
+- allt-vatten-100-liter.webp: mängderna är från USGS, avrundade.
+- sandjord-och-lerjord, hus-pa-permafrost, terrassodling och qanat (.webp): egna modeller, inte skalenliga.
+- klimatzoner.webp: gränserna är egna och starkt förenklade, inte hämtade från en färdig klimatkarta.
+- vattnet-under-sahara.webp: vattenlagrets gräns och vattenledningen är ungefärliga och egna.
